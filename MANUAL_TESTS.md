@@ -86,3 +86,15 @@ Prices and messages come from `POST /api/configurations/quote`; the automated ch
 | G-7 (NFR-03) | In DevTools → Console run `Storage.prototype.setItem = () => { throw new Error('full'); }`, then change a Cart Quantity and try Remove. Reload afterwards. | "Your Cart could not be saved. Please try again." at that line; the Cart Quantity and lines stay as they were. |
 | G-8 (NFR-06) | With two lines of the same Product, use only the keyboard; with a screen reader, listen to the Remove buttons. | Cart Quantity and Remove are reachable with visible focus; each Remove button names the Product and its configuration. |
 | G-9 (NFR-04) | View the Cart at 360px and 1280px. | Cart Quantity and Remove wrap without horizontal scrolling. |
+
+## S-07 Cart Availability Recheck (FR-10, BR-11, BR-12, BR-17, EC-13, EC-19, EC-21)
+
+| # | Steps | Expected |
+|---|---|---|
+| R-1 | Open `/cart` with items, wait for the check, press "Recheck availability" (DevTools → Network open). | A new `POST /api/cart/check` with every Cart line; "Checking availability…" and the button is disabled while it runs; line totals, Subtotal and readiness are shown again. |
+| R-2 (Example 8, AC-CA-06) | With Example 1 in the Cart and the Cart open, set P1 `basePrice` to 1300 in MongoDB, press "Recheck availability". Re-seed afterwards. | That line shows Rs. 1,300 with "Price updated from Rs. 1,200 to Rs. 1,300"; other lines have no notice; `coffeeCraftCart` in Local Storage now holds 1300 for that line. |
+| R-3 (Example 7, AC-AV-02) | With the Example 6 Cart open (Rs. 12,800, "Ready for confirmation"), set Arabica–Robusta of P1 to unavailable in MongoDB, press "Recheck availability". Re-seed afterwards. | Line 2 shows "Unavailable" and "Arabica–Robusta is currently unavailable for Classic Blend."; Subtotal Rs. 7,600; "Needs attention"; the line stays in the Cart. |
+| R-4 (EC-13) | Set P6 `available` to true in MongoDB, add Decaf Smooth to the Cart, then set P6 `available` back to false and press "Recheck availability". Re-seed afterwards. | "Unavailable" and "Decaf Smooth is currently unavailable." on that line; not counted in the Subtotal. |
+| R-5 (BR-12) | After R-3, set Arabica–Robusta back to available and press "Recheck availability". | The flag clears; Subtotal Rs. 12,800; "Ready for confirmation". |
+| R-6 (EC-21) | Stop the server, press "Recheck availability". | "Availability could not be checked." with "Retry"; lines show "Saved price", no line total, no Subtotal, no "Ready for confirmation". Start the server, press "Retry" or "Recheck availability": the results appear. |
+| R-7 (NFR-06) | Use only the keyboard. | "Recheck availability" is reachable with a visible focus; the readiness text is announced as a status. |

@@ -61,6 +61,27 @@ export function removeLine(lines, lineId) {
 }
 
 /**
+ * BR-17 / EC-19: compares the stored prices with the prices of a Cart check. No price is
+ * calculated: the new price is the one the server sent. Lines without a price (invalid,
+ * no longer offered) keep their stored price.
+ * @returns {{ prices: Object<string, number>, notices: Object<string, { from: number, to: number }> }}
+ *   both keyed by lineId, only for lines whose price changed
+ */
+export function findPriceChanges(storedLines, checkedLines) {
+  const prices = {};
+  const notices = {};
+  for (const checked of checkedLines) {
+    const stored = storedLines.find((line) => line.lineId === checked.lineId);
+    if (!stored || checked.packagePrice === null || checked.packagePrice === undefined) continue;
+    if (checked.packagePrice !== stored.packagePrice) {
+      prices[checked.lineId] = checked.packagePrice;
+      notices[checked.lineId] = { from: stored.packagePrice, to: checked.packagePrice };
+    }
+  }
+  return { prices, notices };
+}
+
+/**
  * Adds a checked line, or merges it into the line with the same configuration (BR-16).
  * A merged line keeps its lineId, gets the larger Cart Quantity and the price just shown.
  * @returns {Array} the new list of lines (the old list is not changed)

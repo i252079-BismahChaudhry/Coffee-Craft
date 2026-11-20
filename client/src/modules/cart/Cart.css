@@ -62,3 +62,16 @@
 .cart-page h1:focus {
   outline: none;
 }
+
+/* "Recheck availability" with the loading text next to it (S-07). */
+.cart-recheck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.cart-recheck .status {
+  margin: 0;
+}
