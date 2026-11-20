@@ -27,7 +27,10 @@ export default function ProductScreen() {
           <AvailabilityLabel available={product.available} />
           <StartingPrice basePrice={product.basePrice} />
           <p>{orNotAvailable(product.description)}</p>
-          <nav aria-label="Product information">
+          <nav aria-label="Product information" className="product-links">
+            <Link to={`/products/${encodeURIComponent(product.productId)}/customize`}>
+              Customize
+            </Link>
             <Link to={`/products/${encodeURIComponent(product.productId)}/details`}>
               Product Details
             </Link>

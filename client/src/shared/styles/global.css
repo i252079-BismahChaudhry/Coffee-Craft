@@ -119,3 +119,10 @@ button {
 .facts__row {
   display: contents;
 }
+
+/* Links from the Product page to its other views (Customization, Product Details). */
+.product-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}

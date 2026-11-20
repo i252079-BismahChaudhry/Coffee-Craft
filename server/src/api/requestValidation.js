@@ -40,3 +40,41 @@ export function parseProductFilters(query) {
     availableOnly: availableOnly === 'true',
   };
 }
+
+const SELECTION_KEYS = ['beanType', 'roastLevel', 'grind', 'amount'];
+
+function isPlainObject(value) {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+// Body of POST /api/configurations/quote (ADR-005 Amendment 2, operation 3).
+// Technical checks only: an absent, null or empty selection is NOT malformed — Customization
+// reports it as MISSING_SELECTION. Unknown option names are left to Customization as well.
+export function parseQuoteRequest(body) {
+  if (!isPlainObject(body)) {
+    throw new BadRequestError('The request body must be a JSON object.');
+  }
+
+  const { productId, cartQuantity } = body;
+  if (typeof productId !== 'string' || productId.trim() === '') {
+    throw new BadRequestError('"productId" is required and must be text.');
+  }
+
+  const configuration = { productId };
+  for (const key of SELECTION_KEYS) {
+    const value = body[key];
+    if (value !== undefined && value !== null && typeof value !== 'string') {
+      throw new BadRequestError(`"${key}" must be text.`);
+    }
+    configuration[key] = value ?? null;
+  }
+
+  if (cartQuantity !== undefined && cartQuantity !== null) {
+    if (!Number.isInteger(cartQuantity) || cartQuantity < 1 || cartQuantity > 10) {
+      throw new BadRequestError('"cartQuantity" must be a whole number from 1 to 10.');
+    }
+    configuration.cartQuantity = cartQuantity;
+  }
+
+  return configuration;
+}
