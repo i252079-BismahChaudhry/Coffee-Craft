@@ -19,9 +19,9 @@ describe('seed catalogue (PRD 6.5)', () => {
     ]);
   });
 
-  it('passes the Product model validation for every record', () => {
+  it('passes the Product model validation for every record', async () => {
     for (const product of seedProducts) {
-      expect(new Product(product).validateSync()).toBeUndefined();
+      await expect(new Product(product).validate()).resolves.toBeUndefined();
     }
   });
 
