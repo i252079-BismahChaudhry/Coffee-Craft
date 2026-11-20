@@ -24,6 +24,12 @@ export function calculateLineTotal(packagePrice, cartQuantity) {
   return packagePrice * cartQuantity;
 }
 
+// Cart subtotal = sum of the line totals it is given (BR-15). The Cart check decides which
+// lines count (status ok); Pricing only adds (ADR-005 Amendment 2, rule 8).
+export function calculateSubtotal(lineTotals) {
+  return lineTotals.reduce((sum, lineTotal) => sum + lineTotal, 0);
+}
+
 // Price fields of the quote (ADR-005 Amendment 2, operation 3): the line total only when a
 // Cart Quantity was sent.
 export function quotePrice(product, configuration) {

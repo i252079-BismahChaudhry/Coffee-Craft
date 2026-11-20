@@ -59,3 +59,8 @@
 .customize-page__links {
   margin-top: 1rem;
 }
+
+/* Messages about an Add to Cart attempt (EC-11, EC-20). */
+.cart-add__message {
+  margin-top: 0.75rem;
+}
