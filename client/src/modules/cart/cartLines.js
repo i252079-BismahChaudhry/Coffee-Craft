@@ -39,6 +39,27 @@ export class CartLimitError extends Error {
   }
 }
 
+export function isCartQuantity(value) {
+  return Number.isInteger(value) && value >= 1 && value <= CART_QUANTITY_MAX;
+}
+
+/**
+ * Sets the Cart Quantity of one line (BR-16: a whole number from 1 to 10; EC-20 blocks others).
+ * @returns {Array} the new list of lines (the old list is not changed)
+ */
+export function changeCartQuantity(lines, lineId, cartQuantity) {
+  if (!isCartQuantity(cartQuantity)) throw new CartLimitError(CART_QUANTITY_LIMIT_MESSAGE);
+  if (!lines.some((line) => line.lineId === lineId)) {
+    throw new Error(`No Cart line with id ${lineId}.`);
+  }
+  return lines.map((line) => (line.lineId === lineId ? { ...line, cartQuantity } : line));
+}
+
+/** Removes one line (BR-16). Other lines are not changed. */
+export function removeLine(lines, lineId) {
+  return lines.filter((line) => line.lineId !== lineId);
+}
+
 /**
  * Adds a checked line, or merges it into the line with the same configuration (BR-16).
  * A merged line keeps its lineId, gets the larger Cart Quantity and the price just shown.

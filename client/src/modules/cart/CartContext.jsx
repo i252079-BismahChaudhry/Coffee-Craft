@@ -4,7 +4,11 @@
 // never shows a Cart that was not kept (EC-11, EC-18).
 import { createContext, useCallback, useContext, useMemo, useReducer, useRef } from 'react';
 import { loadCart, saveCart } from './cartStorage.js';
-import { addLine as addLineToList } from './cartLines.js';
+import {
+  addLine as addLineToList,
+  changeCartQuantity as changeQuantityInList,
+  removeLine as removeLineFromList,
+} from './cartLines.js';
 
 const CartContext = createContext(null);
 
@@ -38,6 +42,16 @@ export function CartProvider({ children }) {
   // Adds a line the server checked as ok. Throws CartLimitError or a save error.
   const addLine = useCallback((line) => commit(addLineToList(linesRef.current, line)), [commit]);
 
+  // BR-16 Cart management. Both throw (CartLimitError or a save error) and then change nothing.
+  const setCartQuantity = useCallback(
+    (lineId, cartQuantity) => commit(changeQuantityInList(linesRef.current, lineId, cartQuantity)),
+    [commit],
+  );
+  const removeLine = useCallback(
+    (lineId) => commit(removeLineFromList(linesRef.current, lineId)),
+    [commit],
+  );
+
   // BR-17: after a Cart check the stored price is replaced by the current one.
   // If saving fails here the new prices are still shown; the next check replaces them again.
   const replacePrices = useCallback(
@@ -56,8 +70,15 @@ export function CartProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ lines: state.lines, restoreFailed: state.restoreFailed, addLine, replacePrices }),
-    [state, addLine, replacePrices],
+    () => ({
+      lines: state.lines,
+      restoreFailed: state.restoreFailed,
+      addLine,
+      setCartQuantity,
+      removeLine,
+      replacePrices,
+    }),
+    [state, addLine, setCartQuantity, removeLine, replacePrices],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
