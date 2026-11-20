@@ -11,7 +11,8 @@ const STRENGTH_LABELS = {
   5: 'Very Strong',
 };
 
-function toStrength(value) {
+// Exported for other modules that need the same label (S-03).
+export function strengthOf(value) {
   return { value, label: STRENGTH_LABELS[value] ?? null };
 }
 
@@ -32,7 +33,7 @@ function toProductSummary(product) {
     productId: product.productId,
     name: product.name,
     basePrice: product.basePrice,
-    strength: toStrength(product.strength),
+    strength: strengthOf(product.strength),
     tasteTags: [...product.tasteTags],
     origin: emptyToNull(product.origin),
     available: product.available,

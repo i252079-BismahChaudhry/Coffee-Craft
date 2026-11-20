@@ -1,4 +1,7 @@
-// REST routes under /api (ADR-005 Amendment 1). Still to come in later slices:
+// REST routes under /api (ADR-005 Amendment 1).
+//   GET  /api/products                 (S-02, filters added in S-03)
+//   GET  /api/products/:productId      (S-02)
+// Still to come in later slices:
 //   POST /api/configurations/quote
 //   POST /api/cart/check
 import { Router } from 'express';

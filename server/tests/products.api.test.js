@@ -6,7 +6,8 @@ import seedProducts from '../src/db/seedProducts.js';
 
 const catalog = { products: [] };
 
-vi.mock('../src/modules/catalog/catalogRepository.js', () => ({
+vi.mock('../src/modules/catalog/catalogRepository.js', async (importOriginal) => ({
+  ...(await importOriginal()),
   findAllProducts: vi.fn(async () => structuredClone(catalog.products)),
   findProductById: vi.fn(async (productId) =>
     structuredClone(catalog.products.find((p) => p.productId === productId) ?? null),

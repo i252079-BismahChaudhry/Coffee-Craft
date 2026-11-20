@@ -1,4 +1,4 @@
-// Error responses: { "error": { "code", "message" } } (ADR-005 Amendment 2, rule 5 and 9).
+// Error responses: { "error": { "code", "message" } } (ADR-005 Amendment 2, rules 5 and 9).
 // Details and stack traces are only logged on the server.
 
 export function sendError(res, status, code, message) {
@@ -14,6 +14,11 @@ export function notFoundHandler(req, res) {
 export function errorHandler(error, req, res, next) {
   if (error.type === 'entity.parse.failed') {
     sendError(res, 400, 'BAD_REQUEST', 'The request body is not valid JSON.');
+    return;
+  }
+  if (error.status === 400) {
+    const message = error.name === 'BadRequestError' ? error.message : 'The request is not valid.';
+    sendError(res, 400, 'BAD_REQUEST', message);
     return;
   }
   console.error(error);

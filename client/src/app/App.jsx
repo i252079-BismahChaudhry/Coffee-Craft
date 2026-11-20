@@ -3,8 +3,9 @@
 //   /products/:productId/taste         Taste Information
 //   /cart                              Cart
 import { Routes, Route, Link } from 'react-router';
-import { ProductListScreen, ProductScreen, ProductDetailsScreen } from '../modules/catalog/index.js';
+import { ProductScreen, ProductDetailsScreen } from '../modules/catalog/index.js';
 import NotFoundPage from '../shared/components/NotFoundPage.jsx';
+import HomePage from './pages/HomePage.jsx';
 
 export default function App() {
   return (
@@ -15,7 +16,8 @@ export default function App() {
         </Link>
       </header>
       <Routes>
-        <Route path="/" element={<ProductListScreen />} />
+        {/* Home / Coffee Selection: Product list with the filter panel (S-02 list + S-03 filters). */}
+        <Route path="/" element={<HomePage />} />
         <Route path="/products/:productId" element={<ProductScreen />} />
         <Route path="/products/:productId/details" element={<ProductDetailsScreen />} />
         <Route path="*" element={<NotFoundPage />} />

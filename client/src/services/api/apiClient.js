@@ -10,11 +10,13 @@ export class ApiError extends Error {
   }
 }
 
-export async function getJson(path) {
+// `signal` (optional) cancels the request; a cancelled request rejects with the AbortError itself.
+export async function getJson(path, { signal } = {}) {
   let response;
   try {
-    response = await fetch(path, { headers: { Accept: 'application/json' } });
-  } catch {
+    response = await fetch(path, { signal, headers: { Accept: 'application/json' } });
+  } catch (error) {
+    if (error?.name === 'AbortError') throw error;
     throw new ApiError('The server could not be reached.', 0);
   }
 
@@ -33,7 +35,7 @@ export async function getJson(path) {
     );
   }
   if (body === null) {
-    throw new ApiError('The server sent an unreadable response.', response.status);
+    throw new ApiError('The server sent an unreadable response.', response.status, 'BAD_RESPONSE');
   }
   return body;
 }
