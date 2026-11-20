@@ -1,0 +1,36 @@
+.home-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.home-page__header h1 {
+  margin: 0 0 0.25rem;
+}
+
+.home-page__header p {
+  margin: 0 0 1rem;
+  color: var(--color-muted);
+}
+
+.home-page__layout {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .home-page__layout {
+    grid-template-columns: 240px 1fr;
+    align-items: start;
+  }
+}
+
+.home-page__results {
+  min-width: 0;
+}
+
+.home-page__count {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}

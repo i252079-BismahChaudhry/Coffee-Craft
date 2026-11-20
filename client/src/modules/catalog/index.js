@@ -1,2 +1,2 @@
-// catalog module (client). Implemented in a later slice.
-export {};
+// Product Catalog module (client).
+export { default as ProductList } from './ProductList.jsx';

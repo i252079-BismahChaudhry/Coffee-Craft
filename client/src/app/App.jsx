@@ -8,11 +8,12 @@
 //   *                                  Page not found
 import { Routes, Route } from 'react-router';
 import NotFoundPage from './NotFoundPage.jsx';
+import HomePage from './pages/HomePage.jsx';
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<h1>Coffee Craft</h1>} />
+      <Route path="/" element={<HomePage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

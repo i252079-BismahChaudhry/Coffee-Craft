@@ -1,2 +1,2 @@
-// filtering module — public surface. Implemented in a later slice.
-export {};
+// Filtering module — public surface. Other modules import only from this file.
+export { filterProducts, findMatchingProducts, STRENGTH_GROUPS } from './filteringService.js';
