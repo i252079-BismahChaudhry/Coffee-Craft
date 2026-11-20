@@ -33,3 +33,24 @@ Checks that are not automated (components, layout, accessibility). Run with the 
 | F-10 | Stop the server, open `/` with no filters. | "Products could not be loaded." with "Retry" (EC-08). |
 | F-11 | Use only the keyboard (Tab, Space). | Every checkbox and button can be reached and used; focus is clearly visible (NFR-06). |
 | F-12 | View at 360px and 1280px widths. | No horizontal scrolling; at 360px the filter panel sits above the list (NFR-04). |
+
+## S-04 Customization and Price Quote (FR-05 to FR-07, BR-14, BR-15, EC-06, EC-07, EC-10)
+
+Prices and messages come from `POST /api/configurations/quote`; the automated checks are in `server/tests/quote.api.test.js`.
+
+| # | Steps | Expected |
+|---|---|---|
+| C-1 (AC-05) | Open Classic Blend, click "Customize". | `/products/P1/customize`; Arabica, Medium, Whole Bean, 250g are selected; Robusta is shown with "Not offered"; Package price Rs. 1,200; Line total (1 package) Rs. 1,200; "Add to Cart" is enabled. |
+| C-2 (AC-CU-02) | Choose Arabica–Robusta, Dark, Espresso, 500g; set Cart Quantity 2. | "Calculating price…" briefly, then Package price Rs. 2,600 and Line total (2 packages) Rs. 5,200. |
+| C-3 (AC-06) | Open Espresso Blend's Customize screen, choose Light. | Light shows "Not offered"; "Light Roast is not offered for Espresso Blend." under Roast Level; no price; "Add to Cart" disabled. Choose Medium: Rs. 1,400 appears and the button is enabled. |
+| C-4 (AC-CU-03) | Espresso Blend: choose French Press grind. | "French Press is not offered for Espresso Blend."; "Add to Cart" disabled. |
+| C-5 (AC-CU-07) | Open Midnight Dark's Customize screen. | Roast Level shows "Dark" with "Fixed" and no other Roast Level choices. |
+| C-6 (AC-CU-08) | Highland Single Origin: choose 1kg. | 1kg carries "Not offered"; "1kg is not offered for Highland Single Origin."; "Add to Cart" disabled. |
+| C-7 (AC-AV-04) | Highland Single Origin: choose Dark. | Dark carries "Unavailable"; "Dark Roast is currently unavailable for Highland Single Origin."; the price is shown (Rs. 1,800) but "Add to Cart" stays disabled until Light or Medium is chosen. |
+| C-8 (AC-AV-03) | Open Decaf Smooth's Customize screen. | "Decaf Smooth is currently unavailable." in the summary; "Add to Cart" disabled. |
+| C-9 (EC-10) | On Classic Blend choose Dark and 500g, open "Product Details", then press Back (and also return through the Product page's "Customize" link). | Dark and 500g are still selected and the same price is shown. Selections are kept per Product: Espresso Blend still shows its own choices. |
+| C-10 (BR-19) | Change selections, then reload the page. | Selections quietly return to the defaults; no "selections were lost" message. |
+| C-11 | Stop the server, change an option. | "The price could not be calculated. Please try again." with "Retry"; no price; "Add to Cart" disabled. Start the server, press Retry: the price appears. |
+| C-12 (EC-17) | Open `/products/P99/customize`. | "Page not found" with "Go to Home". |
+| C-13 (NFR-06) | Use only the keyboard (Tab, arrow keys, Space). | Every option, Cart Quantity, Retry and "Add to Cart" can be reached and used; focus is visible; "Not offered", "Unavailable" and "Fixed" are text, not colour only. |
+| C-14 (NFR-04) | View the Customize screen at 360px and 1280px. | No horizontal scrolling; at 360px the summary sits below the options. |
