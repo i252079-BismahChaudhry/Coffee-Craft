@@ -47,34 +47,71 @@ function isPlainObject(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+const MAX_CART_LINES = 20;
+
+function isCartQuantity(value) {
+  return Number.isInteger(value) && value >= 1 && value <= 10;
+}
+
+// productId and the four selections of one configuration. Technical checks only: an absent,
+// null or empty selection is NOT malformed — Customization reports it as MISSING_SELECTION.
+// Unknown option names are left to Customization as well.
+function parseConfiguration(source, where = '') {
+  const { productId } = source;
+  if (typeof productId !== 'string' || productId.trim() === '') {
+    throw new BadRequestError(`${where}"productId" is required and must be text.`);
+  }
+
+  const configuration = { productId };
+  for (const key of SELECTION_KEYS) {
+    const value = source[key];
+    if (value !== undefined && value !== null && typeof value !== 'string') {
+      throw new BadRequestError(`${where}"${key}" must be text.`);
+    }
+    configuration[key] = value ?? null;
+  }
+  return configuration;
+}
+
 // Body of POST /api/configurations/quote (ADR-005 Amendment 2, operation 3).
-// Technical checks only: an absent, null or empty selection is NOT malformed — Customization
-// reports it as MISSING_SELECTION. Unknown option names are left to Customization as well.
 export function parseQuoteRequest(body) {
   if (!isPlainObject(body)) {
     throw new BadRequestError('The request body must be a JSON object.');
   }
 
-  const { productId, cartQuantity } = body;
-  if (typeof productId !== 'string' || productId.trim() === '') {
-    throw new BadRequestError('"productId" is required and must be text.');
-  }
-
-  const configuration = { productId };
-  for (const key of SELECTION_KEYS) {
-    const value = body[key];
-    if (value !== undefined && value !== null && typeof value !== 'string') {
-      throw new BadRequestError(`"${key}" must be text.`);
-    }
-    configuration[key] = value ?? null;
-  }
-
+  const configuration = parseConfiguration(body);
+  const { cartQuantity } = body;
   if (cartQuantity !== undefined && cartQuantity !== null) {
-    if (!Number.isInteger(cartQuantity) || cartQuantity < 1 || cartQuantity > 10) {
+    if (!isCartQuantity(cartQuantity)) {
       throw new BadRequestError('"cartQuantity" must be a whole number from 1 to 10.');
     }
     configuration.cartQuantity = cartQuantity;
   }
 
   return configuration;
+}
+
+// Body of POST /api/cart/check (ADR-005 Amendment 2, operation 4 and rule 6):
+// at most 20 lines; every line has a lineId and a cartQuantity from 1 to 10.
+export function parseCartCheckRequest(body) {
+  if (!isPlainObject(body) || !Array.isArray(body.lines)) {
+    throw new BadRequestError('The request body must be a JSON object with a "lines" list.');
+  }
+  if (body.lines.length > MAX_CART_LINES) {
+    throw new BadRequestError(`"lines" can hold at most ${MAX_CART_LINES} lines.`);
+  }
+
+  return body.lines.map((line, index) => {
+    const where = `lines[${index}]: `;
+    if (!isPlainObject(line)) {
+      throw new BadRequestError(`${where}each line must be a JSON object.`);
+    }
+    if (typeof line.lineId !== 'string' || line.lineId.trim() === '') {
+      throw new BadRequestError(`${where}"lineId" is required and must be text.`);
+    }
+    if (!isCartQuantity(line.cartQuantity)) {
+      throw new BadRequestError(`${where}"cartQuantity" must be a whole number from 1 to 10.`);
+    }
+    return { lineId: line.lineId, ...parseConfiguration(line, where), cartQuantity: line.cartQuantity };
+  });
 }

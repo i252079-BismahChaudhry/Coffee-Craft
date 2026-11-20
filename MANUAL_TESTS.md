@@ -54,3 +54,21 @@ Prices and messages come from `POST /api/configurations/quote`; the automated ch
 | C-12 (EC-17) | Open `/products/P99/customize`. | "Page not found" with "Go to Home". |
 | C-13 (NFR-06) | Use only the keyboard (Tab, arrow keys, Space). | Every option, Cart Quantity, Retry and "Add to Cart" can be reached and used; focus is visible; "Not offered", "Unavailable" and "Fixed" are text, not colour only. |
 | C-14 (NFR-04) | View the Customize screen at 360px and 1280px. | No horizontal scrolling; at 360px the summary sits below the options. |
+
+## S-05 Add to Cart (FR-08, FR-09, FR-10, BR-16, BR-17, BR-19)
+
+| # | Steps | Expected |
+|---|---|---|
+| A-1 (AC-CU-01, AC-08) | Open `/products/P1/customize`, keep the defaults, Cart Quantity 1, press "Add to Cart". | You go to `/cart`; one line Classic Blend, Arabica, Medium, Whole Bean, 250g, Cart Quantity 1, Package price Rs. 1,200, Line total Rs. 1,200; Subtotal Rs. 1,200; "Ready for confirmation". No order or payment wording. |
+| A-2 (AC-CA-01) | Add the same configuration again. | Still one line, Cart Quantity 2, Line total Rs. 2,400. |
+| A-3 (AC-CA-02) | Add Classic Blend with Roast Level Dark. | A second, separate line. |
+| A-4 (Example 6) | Empty the Cart (DevTools → Application → Local Storage → delete `coffeeCraftCart`, reload), then add Examples 1, 2 and 4 (PRD 9.1). | Line totals Rs. 1,200, Rs. 5,200, Rs. 6,400; Subtotal Rs. 12,800. |
+| A-5 (AC-CA-04, EC-12) | Reload `/cart`. | The same Cart is shown. |
+| A-6 (AC-CA-05, EC-18) | In DevTools set `coffeeCraftCart` to `{broken`, reload. | "Your saved Cart could not be restored." and "Your Cart is empty." with a link to Home. |
+| A-7 (AC-AV-02, Example 7) | With the Example 6 Cart, set Arabica–Robusta of P1 to unavailable in MongoDB, open `/cart`. Re-seed afterwards. | Line 2 shows "Unavailable" and "Arabica–Robusta is currently unavailable for Classic Blend."; no line total for it; Subtotal Rs. 7,600; "Needs attention"; the line stays. |
+| A-8 (AC-CA-06, Example 8) | With Example 1 in the Cart, set P1 `basePrice` to 1300 in MongoDB, open `/cart`. Re-seed afterwards. | Rs. 1,300 with "Price updated from Rs. 1,200 to Rs. 1,300". |
+| A-9 (AC-CA-03, EC-20) | Add Example 1 with Cart Quantity 10 when the Cart already has it with Cart Quantity 1. | "Cart Quantity must be between 1 and 10."; the Cart is unchanged. |
+| A-10 (EC-11) | Open a Customization screen, stop the server, press "Add to Cart". | "The item was not added to your Cart. Please try again." with "Retry"; you stay on the screen; the Cart is unchanged. Start the server, press Retry: you go to the Cart. |
+| A-11 (EC-21) | With items in the Cart, stop the server, open `/cart`. | "Availability could not be checked." with "Retry"; each line shows "Saved price" and Cart Quantity; no line total, no subtotal, no "Ready for confirmation". |
+| A-12 (EC-22) | With an empty Cart open `/cart` (DevTools → Network). | "Your Cart is empty." with a link to Home; no request to `/api/cart/check`. |
+| A-13 (NFR-04, NFR-06) | At 360px and 1280px, and with the keyboard only, add an item and view the Cart. | No horizontal scrolling; every control reachable with a visible focus; "Unavailable" and the readiness are text, not colour alone. |

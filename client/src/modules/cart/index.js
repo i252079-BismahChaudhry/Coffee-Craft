@@ -1,4 +1,7 @@
-// Cart module (client). S-04 adds the controls shown on the Customization screen; Cart state,
-// screens and Local Storage come in later slices.
+// Cart module (client): Cart state and Local Storage, the Add to Cart action, the controls shown on
+// the Customization screen, and the Cart screen.
 export { default as CartQuantityControl, CART_QUANTITY_MIN, CART_QUANTITY_MAX } from './CartQuantityControl.jsx';
 export { default as AddToCartButton } from './AddToCartButton.jsx';
+export { CartProvider, useCart } from './CartContext.jsx';
+export { useAddToCart } from './useAddToCart.js';
+export { default as CartScreen } from './CartScreen.jsx';

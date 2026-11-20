@@ -2,8 +2,8 @@
 // Composes parts from several modules (AGENTS.md section 3): the option fields and quote from
 // Customization, the price display from Pricing, and Cart Quantity / Add to Cart from Cart.
 // Every change asks the server for a quote; the browser only shows the answer (ADR-006).
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { useProduct, OPTION_CATEGORIES } from '../../modules/catalog/index.js';
 import {
   useSelections,
@@ -13,7 +13,7 @@ import {
   SELECTION_FIELDS,
 } from '../../modules/customization/index.js';
 import { ConfiguredPrice } from '../../modules/pricing/index.js';
-import { CartQuantityControl, AddToCartButton } from '../../modules/cart/index.js';
+import { CartQuantityControl, AddToCartButton, useAddToCart } from '../../modules/cart/index.js';
 import LoadingState from '../../shared/components/LoadingState.jsx';
 import ErrorState from '../../shared/components/ErrorState.jsx';
 import NotFoundPage from '../../shared/components/NotFoundPage.jsx';
@@ -29,6 +29,13 @@ export default function CustomizationPage() {
   );
   const [cartQuantity, setCartQuantity] = useState(1);
   const quoteState = useQuote(product?.productId, selections, cartQuantity);
+  const addState = useAddToCart();
+  const navigate = useNavigate();
+
+  // A message about an earlier add attempt no longer applies once the configuration changes.
+  const { reset: resetAdd } = addState;
+  const configurationKey = JSON.stringify({ selections, cartQuantity });
+  useEffect(() => resetAdd(), [configurationKey, resetAdd]);
 
   if (notFound) return <NotFoundPage />;
 
@@ -38,6 +45,17 @@ export default function CustomizationPage() {
   const productProblems = problems.filter((problem) => problem.field === 'product');
   // Add to Cart only for a configuration the server found valid and available (BR-14(h)).
   const canAdd = Boolean(quote?.valid && quote?.available && quote.packagePrice !== null);
+
+  // FR-08: the Cart checks the one new line again on the server, then adds it; then go to the Cart.
+  const addToCart = async () => {
+    const added = await addState.add({
+      productId: product.productId,
+      name: product.name,
+      ...selections,
+      cartQuantity,
+    });
+    if (added) navigate('/cart');
+  };
 
   return (
     <main className="customize-page">
@@ -85,7 +103,32 @@ export default function CustomizationPage() {
                 />
                 <div className="customize-page__cart">
                   <CartQuantityControl value={cartQuantity} onChange={setCartQuantity} />
-                  <AddToCartButton enabled={canAdd} />
+                  <AddToCartButton
+                    enabled={canAdd && addState.status !== 'adding'}
+                    onAdd={addToCart}
+                    describedBy="add-to-cart-message"
+                  />
+                </div>
+                <div id="add-to-cart-message" className="cart-add__message">
+                  {addState.status === 'adding' && (
+                    <p className="status" role="status">
+                      Adding to your Cart…
+                    </p>
+                  )}
+                  {addState.status === 'blocked' && (
+                    <p className="status-message status-message--error" role="alert">
+                      {addState.message}
+                    </p>
+                  )}
+                  {addState.status === 'rejected' && <QuoteProblems problems={addState.problems} />}
+                  {addState.status === 'error' && (
+                    <div className="status-message status-message--error" role="alert">
+                      <p>{addState.message}</p>
+                      <button type="button" className="button" onClick={addToCart}>
+                        Retry
+                      </button>
+                    </div>
+                  )}
                 </div>
                 <nav aria-label="Product information" className="customize-page__links">
                   <Link to={`/products/${encodeURIComponent(product.productId)}/details`}>

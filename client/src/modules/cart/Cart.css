@@ -1,0 +1,46 @@
+/* Cart screen. Plain CSS; one column at every width, no horizontal scrolling (NFR-04). */
+.cart-lines {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.cart-line {
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.cart-line__name {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+/* Problems are text with a border, never colour alone (NFR-06). */
+.cart-line__problems {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem 0.5rem 1.75rem;
+  border-left: 4px solid var(--color-danger);
+  background: var(--color-bg);
+}
+
+.cart-line__notice {
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+}
+
+.cart-summary {
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.cart-summary__readiness {
+  margin: 0.75rem 0 0;
+  font-weight: 700;
+}
+
