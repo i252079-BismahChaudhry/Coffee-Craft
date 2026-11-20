@@ -3,8 +3,9 @@
 // check; the browser never multiplies or adds (ADR-006).
 // S-06: Cart Quantity can be changed (1 to 10) and a line removed (BR-16). Each change is saved to
 // Local Storage first and then the whole Cart is checked again, because the check runs whenever
-// a line's Cart Quantity or the set of lines changes. Editing a line's configuration and
-// "Recheck availability" come in a later slice.
+// a line's Cart Quantity or the set of lines changes.
+// S-07: "Recheck availability" runs the same check again on request (FR-10, BR-11).
+// Editing a line's configuration comes in a later slice.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { checkCart } from '../../services/api/cartApi.js';
@@ -12,7 +13,7 @@ import { formatPrice } from '../../shared/format/formatPrice.js';
 import LoadingState from '../../shared/components/LoadingState.jsx';
 import { useCart } from './CartContext.jsx';
 import CartQuantityControl from './CartQuantityControl.jsx';
-import { CartLimitError } from './cartLines.js';
+import { CartLimitError, findPriceChanges } from './cartLines.js';
 import './Cart.css';
 
 const READINESS_TEXT = { ready: 'Ready for confirmation', needs_attention: 'Needs attention' };
@@ -155,6 +156,8 @@ export default function CartScreen() {
 
   const checkKey = checkKeyOf(lines);
   const isEmpty = lines.length === 0;
+  // FR-10: "Recheck availability" and "Retry" run the same check of every current line again.
+  const recheck = () => setAttempt((count) => count + 1);
 
   useEffect(() => {
     // EC-22: an empty Cart does not call the server and shows no readiness status.
@@ -167,19 +170,11 @@ export default function CartScreen() {
 
     checkCart(lines, { signal: controller.signal }).then(
       (result) => {
-        // BR-17: show and keep the current price where it changed.
-        const changed = {};
-        const notices = {};
-        for (const checked of result.lines) {
-          const stored = lines.find((line) => line.lineId === checked.lineId);
-          if (stored && checked.packagePrice !== null && checked.packagePrice !== stored.packagePrice) {
-            changed[checked.lineId] = checked.packagePrice;
-            notices[checked.lineId] = { from: stored.packagePrice, to: checked.packagePrice };
-          }
-        }
-        if (Object.keys(changed).length > 0) {
+        // BR-17: show and keep the current price where it changed (saved to Local Storage).
+        const { prices, notices } = findPriceChanges(lines, result.lines);
+        if (Object.keys(prices).length > 0) {
           setPriceNotices((previous) => ({ ...previous, ...notices }));
-          replacePrices(changed);
+          replacePrices(prices);
         }
         setCheck({ status: 'success', result });
       },
@@ -217,11 +212,21 @@ export default function CartScreen() {
         </div>
       ) : (
         <>
-          {check.status === 'loading' && <LoadingState text="Checking availability…" />}
+          <div className="cart-recheck">
+            <button
+              type="button"
+              className="button button--secondary"
+              onClick={recheck}
+              disabled={check.status === 'loading'}
+            >
+              Recheck availability
+            </button>
+            {check.status === 'loading' && <LoadingState text="Checking availability…" />}
+          </div>
           {check.status === 'error' && (
             <div className="status-message status-message--error" role="alert">
               <p>Availability could not be checked.</p>
-              <button type="button" className="button" onClick={() => setAttempt((n) => n + 1)}>
+              <button type="button" className="button" onClick={recheck}>
                 Retry
               </button>
             </div>

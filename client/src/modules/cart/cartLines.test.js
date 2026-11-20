@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  findPriceChanges,
   changeCartQuantity,
   removeLine,
   addLine,
@@ -102,5 +103,37 @@ describe('removeLine (BR-16)', () => {
 
   it('removing the last line gives an empty Cart', () => {
     expect(removeLine([EXAMPLE_1], 'a')).toEqual([]);
+  });
+});
+
+describe('findPriceChanges (BR-17, EC-19)', () => {
+  const checked = (lineId, status, packagePrice) => ({ lineId, status, problems: [], packagePrice, lineTotal: null });
+
+  it('Example 8: Rs. 1,200 → Rs. 1,300 is reported for that line only', () => {
+    const lines = [EXAMPLE_1, { ...EXAMPLE_1, lineId: 'b', amount: '500g', packagePrice: 2400 }];
+    expect(findPriceChanges(lines, [checked('a', 'ok', 1300), checked('b', 'ok', 2400)])).toEqual({
+      prices: { a: 1300 },
+      notices: { a: { from: 1200, to: 1300 } },
+    });
+  });
+
+  it('an unavailable line that is still priced gets its new price too', () => {
+    expect(findPriceChanges([EXAMPLE_1], [checked('a', 'unavailable', 1250)]).prices).toEqual({ a: 1250 });
+  });
+
+  it('a line with no price (invalid, no longer offered) keeps its stored price', () => {
+    expect(findPriceChanges([EXAMPLE_1], [checked('a', 'invalid', null)])).toEqual({ prices: {}, notices: {} });
+    expect(findPriceChanges([EXAMPLE_1], [checked('a', 'no_longer_offered', null)])).toEqual({
+      prices: {},
+      notices: {},
+    });
+  });
+
+  it('no change gives no notice', () => {
+    expect(findPriceChanges([EXAMPLE_1], [checked('a', 'ok', 1200)])).toEqual({ prices: {}, notices: {} });
+  });
+
+  it('ignores lines the Cart no longer has', () => {
+    expect(findPriceChanges([], [checked('a', 'ok', 1300)])).toEqual({ prices: {}, notices: {} });
   });
 });
