@@ -44,3 +44,21 @@
   font-weight: 700;
 }
 
+
+/* Cart Quantity and Remove on each line (S-06). Wraps at 360px (NFR-04). */
+.cart-line__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.cart-line__error {
+  margin: 0.75rem 0 0;
+}
+
+/* The heading takes focus after a line is removed; it needs no focus ring of its own. */
+.cart-page h1:focus {
+  outline: none;
+}

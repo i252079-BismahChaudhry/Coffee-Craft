@@ -72,3 +72,17 @@ Prices and messages come from `POST /api/configurations/quote`; the automated ch
 | A-11 (EC-21) | With items in the Cart, stop the server, open `/cart`. | "Availability could not be checked." with "Retry"; each line shows "Saved price" and Cart Quantity; no line total, no subtotal, no "Ready for confirmation". |
 | A-12 (EC-22) | With an empty Cart open `/cart` (DevTools → Network). | "Your Cart is empty." with a link to Home; no request to `/api/cart/check`. |
 | A-13 (NFR-04, NFR-06) | At 360px and 1280px, and with the keyboard only, add an item and view the Cart. | No horizontal scrolling; every control reachable with a visible focus; "Unavailable" and the readiness are text, not colour alone. |
+
+## S-06 Cart Management (FR-09, BR-16, EC-20, EC-22)
+
+| # | Steps | Expected |
+|---|---|---|
+| G-1 (Example 2) | Add Example 2 (PRD 9.1) with Cart Quantity 1, then in the Cart set its Cart Quantity to 2. | DevTools → Network shows a new `POST /api/cart/check`; Line total Rs. 5,200; the Subtotal updates. |
+| G-2 (AC-CA-04) | Reload `/cart`. | The changed Cart Quantity is kept (`coffeeCraftCart` in DevTools → Local Storage shows it). |
+| G-3 | Open the Cart Quantity list of a line. | It offers only 1 to 10 (EC-20). |
+| G-4 (Example 6) | With the Example 6 Cart (Rs. 12,800), remove the Example 4 line. | A new Cart check; Subtotal Rs. 6,400; the other lines are unchanged; focus moves to "Your Cart". |
+| G-5 (EC-22) | Remove every line. | "Your Cart is empty." with a link to Home; no further `POST /api/cart/check`; no readiness status; after a reload the Cart is still empty. |
+| G-6 (AC-AV-02) | With an unavailable line in the Cart (see A-7), remove it. | The Cart shows "Ready for confirmation" when every remaining line is ok. |
+| G-7 (NFR-03) | In DevTools → Console run `Storage.prototype.setItem = () => { throw new Error('full'); }`, then change a Cart Quantity and try Remove. Reload afterwards. | "Your Cart could not be saved. Please try again." at that line; the Cart Quantity and lines stay as they were. |
+| G-8 (NFR-06) | With two lines of the same Product, use only the keyboard; with a screen reader, listen to the Remove buttons. | Cart Quantity and Remove are reachable with visible focus; each Remove button names the Product and its configuration. |
+| G-9 (NFR-04) | View the Cart at 360px and 1280px. | Cart Quantity and Remove wrap without horizontal scrolling. |

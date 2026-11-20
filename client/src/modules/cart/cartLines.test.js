@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
+  changeCartQuantity,
+  removeLine,
   addLine,
   addLimitProblem,
   isSameConfiguration,
@@ -62,5 +64,43 @@ describe('addLine (BR-16)', () => {
     const full = Array.from({ length: 20 }, (_, i) => ({ ...EXAMPLE_1, lineId: `l${i}`, productId: `P${i}` }));
     expect(addLimitProblem(full, { ...EXAMPLE_1, productId: 'P99' })).toBe(CART_LINES_LIMIT_MESSAGE);
     expect(addLimitProblem(full, { ...EXAMPLE_1, productId: 'P3' })).toBeNull();
+  });
+});
+
+describe('changeCartQuantity (BR-16, EC-20)', () => {
+  const lines = [EXAMPLE_1, { ...EXAMPLE_1, lineId: 'b', roastLevel: 'Dark' }];
+
+  it('changes only that line', () => {
+    expect(changeCartQuantity(lines, 'b', 3)).toEqual([EXAMPLE_1, { ...lines[1], cartQuantity: 3 }]);
+  });
+
+  it('accepts the limits 1 and 10', () => {
+    expect(changeCartQuantity(lines, 'a', 1)[0].cartQuantity).toBe(1);
+    expect(changeCartQuantity(lines, 'a', 10)[0].cartQuantity).toBe(10);
+  });
+
+  it.each([0, 11, 2.5, '3', null])('blocks %s with the limit message (AC-CA-03)', (value) => {
+    expect(() => changeCartQuantity(lines, 'a', value)).toThrow(CartLimitError);
+    expect(() => changeCartQuantity(lines, 'a', value)).toThrow(CART_QUANTITY_LIMIT_MESSAGE);
+  });
+
+  it('does not change the list it was given', () => {
+    changeCartQuantity(lines, 'a', 5);
+    expect(lines[0].cartQuantity).toBe(1);
+  });
+
+  it('throws for an unknown line instead of silently doing nothing', () => {
+    expect(() => changeCartQuantity(lines, 'nope', 2)).toThrow();
+  });
+});
+
+describe('removeLine (BR-16)', () => {
+  it('removes only that line and keeps the order of the others', () => {
+    const lines = [EXAMPLE_1, { ...EXAMPLE_1, lineId: 'b' }, { ...EXAMPLE_1, lineId: 'c' }];
+    expect(removeLine(lines, 'b').map((l) => l.lineId)).toEqual(['a', 'c']);
+  });
+
+  it('removing the last line gives an empty Cart', () => {
+    expect(removeLine([EXAMPLE_1], 'a')).toEqual([]);
   });
 });
