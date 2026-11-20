@@ -1,8 +1,7 @@
 // App shell and routes (AGENTS.md section 3). Still to come in later slices:
-//   /products/:productId/taste         Taste Information
 //   ?lineId= on the Customization route to edit a Cart line
 import { Routes, Route, Link } from 'react-router';
-import { ProductScreen, ProductDetailsScreen } from '../modules/catalog/index.js';
+import { ProductScreen, ProductDetailsScreen, TasteInformationScreen } from '../modules/catalog/index.js';
 import { CustomizationProvider } from '../modules/customization/index.js';
 import { CartProvider, CartScreen } from '../modules/cart/index.js';
 import NotFoundPage from '../shared/components/NotFoundPage.jsx';
@@ -29,6 +28,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/products/:productId" element={<ProductScreen />} />
             <Route path="/products/:productId/customize" element={<CustomizationPage />} />
+            <Route path="/products/:productId/taste" element={<TasteInformationScreen />} />
             <Route path="/products/:productId/details" element={<ProductDetailsScreen />} />
             <Route path="/cart" element={<CartScreen />} />
             <Route path="*" element={<NotFoundPage />} />

@@ -31,6 +31,9 @@ export default function ProductScreen() {
             <Link to={`/products/${encodeURIComponent(product.productId)}/customize`}>
               Customize
             </Link>
+            <Link to={`/products/${encodeURIComponent(product.productId)}/taste`}>
+              Taste Information
+            </Link>
             <Link to={`/products/${encodeURIComponent(product.productId)}/details`}>
               Product Details
             </Link>
