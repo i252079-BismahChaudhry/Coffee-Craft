@@ -2,5 +2,6 @@
 export { default as ProductList } from './ProductList.jsx';
 export { default as ProductScreen } from './ProductScreen.jsx';
 export { default as ProductDetailsScreen } from './ProductDetailsScreen.jsx';
+export { default as TasteInformationScreen } from './TasteInformationScreen.jsx';
 export { useProduct } from './useProduct.js';
 export { OPTION_CATEGORIES, OPTION_EXPLANATIONS } from './optionExplanations.js';

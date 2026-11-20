@@ -130,7 +130,11 @@ export default function CustomizationPage() {
                     </div>
                   )}
                 </div>
-                <nav aria-label="Product information" className="customize-page__links">
+                {/* Selections are kept while visiting these screens and coming back (EC-10). */}
+                <nav aria-label="Product information" className="customize-page__links product-links">
+                  <Link to={`/products/${encodeURIComponent(product.productId)}/taste`}>
+                    Taste Information
+                  </Link>
                   <Link to={`/products/${encodeURIComponent(product.productId)}/details`}>
                     Product Details
                   </Link>

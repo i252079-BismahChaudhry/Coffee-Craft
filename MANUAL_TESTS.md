@@ -98,3 +98,17 @@ Prices and messages come from `POST /api/configurations/quote`; the automated ch
 | R-5 (BR-12) | After R-3, set Arabica–Robusta back to available and press "Recheck availability". | The flag clears; Subtotal Rs. 12,800; "Ready for confirmation". |
 | R-6 (EC-21) | Stop the server, press "Recheck availability". | "Availability could not be checked." with "Retry"; lines show "Saved price", no line total, no Subtotal, no "Ready for confirmation". Start the server, press "Retry" or "Recheck availability": the results appear. |
 | R-7 (NFR-06) | Use only the keyboard. | "Recheck availability" is reachable with a visible focus; the readiness text is announced as a status. |
+
+## S-08 Taste Information (FR-03, AC-03, EC-03, EC-10, EC-17)
+
+| # | Steps | Expected |
+|---|---|---|
+| T-1 (AC-03) | Open `/products/P1`, click "Taste Information". | `/products/P1/taste`: Taste "Nutty, Caramel"; Strength "3 — Medium"; the strength scale text; Bean Type Arabica and Arabica–Robusta with their PRD 6.5 explanations; Roast Level Medium, Light, Dark with their explanations. |
+| T-2 | Open `/products/P4/taste`. | Strength "5 — Very Strong"; Bean Types Arabica–Robusta, Robusta, Arabica; Roast Level only Dark. |
+| T-3 | Open `/products/P5/taste`. | Roast Level "Dark (Unavailable)"; Bean Type only Arabica. |
+| T-4 (EC-10) | On `/products/P1/customize` choose Arabica–Robusta, Dark, Espresso, 500g. Click "Taste Information", then "Back". | Back on Customization with Arabica–Robusta, Dark, Espresso, 500g still selected; price Rs. 2,600; no "selections were lost" message. |
+| T-5 (EC-10) | Repeat T-4 but go Customization → Taste Information → Customize link. | Same selections kept. |
+| T-6 | Open `/products/P2/taste` directly in a new tab, press "Back". | Goes to the Espresso Blend Product page (not out of the app). |
+| T-7 (EC-17) | Open `/products/P99/taste`. | "Page not found" with "Go to Home". |
+| T-8 (EC-08) | Stop the server, open `/products/P1/taste`. | "Products could not be loaded." with "Retry". |
+| T-9 (NFR-04, NFR-06) | At 360px and 1280px, keyboard only. | No horizontal scrolling; Back and the links are reachable with visible focus. |
