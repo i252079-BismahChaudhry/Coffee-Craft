@@ -40,7 +40,7 @@ Not classified as ASRs (they do not change the structure): FR-01, FR-04 display,
 
 ## 3. Evaluation of the AI-proposed structure (D3 steps 6 and 7)
 
-**Method.** An empty workspace was created containing only `PRD.md`, `architecture.md`, `AGENTS.md`, and the ADR files. A fresh AI agent with no other conversation context was asked to read them and propose an initial project structure, without building anything. This was repeated three times, after each refinement (proposals saved as `evidence/AI_Proposal_Round1.md`, `Round2.md`, `Round3.md`). Each proposal was checked against the D3 evaluation questions.
+**Method.** An empty workspace was created containing only `PRD.md`, `architecture.md`, `AGENTS.md`, and the ADR files. A fresh AI agent with no other conversation context was asked to read them and propose an initial project structure, without building anything. This was repeated three times, after each refinement (the three proposals are in the group's shared AI project, where the runs were made). Each proposal was checked against the D3 evaluation questions.
 
 ### Round 1 (first version of the context)
 | D3 question | Finding |
