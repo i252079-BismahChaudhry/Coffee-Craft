@@ -208,3 +208,26 @@ Every member must be able to explain the whole product, the architecture, the pl
 ## 8. How to Run
 
 See `README.md` for the setup (`server/.env` from `server/.env.example`), how to seed (`npm run seed` and `npm run seed:accessories` in `server/`), how to run (`npm run dev` in `server/` and in `client/`, then open http://localhost:5173) and how to test (`npx vitest run` in each folder).
+
+---
+
+## 9. Quick Answers for the Demo
+
+Where to find the evidence for each item in the D4 Final Demo list. Every answer can be shown live from the repository.
+
+| If the TA asks … | Show | Say in one line |
+|---|---|---|
+| "Show the working product and the main flow." | `npm run seed` and `npm run seed:accessories`, then `npm run dev` in `server/` and `client/`; Home → filter → Product → Customize → Add to Cart → Cart → Recheck → Edit | Everything is checked on the server; the browser only shows the answer (ADR-006) |
+| "Are the promised requirements met?" | PRD 9.5 cases: AC-AV-01, AC-AV-02 / Example 7 (Rs. 7,600 "Needs attention", then edit to Arabica → Rs. 12,400 "Ready for confirmation"), AC-CU-01 to AC-CU-03 (Rs. 1,200; Rs. 2,600 / Rs. 5,200; Espresso Blend + Light Roast invalid) | Automated tests use the same PRD numbers: `server/tests/quote.api.test.js`, `cart.api.test.js` |
+| "How did `plan.md` evolve?" | `git log --oneline -- plan.md`, then `git show <commit>:plan.md`; `plan.md` §5 | v1.0 → v2.6; v1.0 was written after S-01 to S-09, and §5 says so |
+| "Show the vertical slices." | `plan.md` §3.1: S-01 to S-13 with order, dependencies and status | Each slice goes from screen to API to module rule, and each was merged by a PR |
+| "Show one complete implementation loop." | `docs/workflow-evidence.md`, S-05: prompt → agent asks about the Cart shape → team decision → tests (112 + 74) → Accept → PR #6 → v1.0 | The loop is select → context → criteria → mode → AI → tests → review → integrate → update plan |
+| "Show an AI output you revised or rejected." | Section 3 of this report; `docs/workflow-evidence.md` S-01, S-05, S-06 | S-05: the requested Cart shape stored a total in the browser, which breaks ADR-006, so it was rejected |
+| "How did you integrate the slices?" | PRs #1 to #12 (`git log --merges`); `docs/workflow-evidence.md` "Integration check on `main`" | All earlier tests ran again at each merge (Gate 4) |
+| "Show your testing." | `npx vitest run` in `server/` (118) and `client/` (121); `MANUAL_TESTS.md`: EP/BVA table and Results | BVA: Cart Quantity 0/1/10/11, 20 versus 21 lines, merge 10 versus 11 |
+| "How did a slice pass its quality gates?" | The "Quality gates" row of that slice in `docs/workflow-evidence.md` | G1 criteria, G2 tests, G3 ADR check, G4 regression |
+| "Show one CCP trade-off." | Section 5.3 of this report; ADR-006 §6 | Server-only rules cost one request per change, but the price shown is always the price enforced |
+| "Who did what?" | `docs/contribution-log.md`; `git log --format="%h %an %s"` | Each member led their slices and merged their PRs |
+| "Did you review the context for gaps first?" | `plan.md` §2.3; `Architecture_Process_Evidence.md` | Three AI review rounds (33 → 20 → 12 items), all closed before S-01 |
+| "What if the server or the photos are down?" | Stop the server: "Products could not be loaded." / "Accessories could not be loaded." with Retry; block the image hosts (U-1) | Never a false success (NFR-03, EC-08, EC-23) |
+

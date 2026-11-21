@@ -26,8 +26,8 @@ Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `
 - Configured the Express server on port 5000 with CORS and dotenv
 - Connected the MongoDB database `coffeecraft`, collection `products`
 - Wrote the seed script for the six Products of the PRD 6.5 catalogue
-- **Decisions made:** Agreed on the exact Cart line shape: `{ lineId, productId, name, beanType, roastLevel, grind, amount, cartQuantity, packagePrice }`
-- **AI sessions:** Claude Code — project structure, MongoDB connection set-up, seed data format
+- **Decisions made:** Used `server/src/app.js` + `server.js` instead of the `server/src/index.js` asked for in the prompt, because AGENTS.md §3 names those files; seeded exactly the six PRD 6.5 Products with their seed availability
+- **AI sessions:** Claude Code session `38e956fe-380e-4d60-bfe3-4319af647f3c` (Claude Opus 5.5) — project structure, MongoDB connection, seed data
 
 ### S-02 — Browse Products + Product Details — `92aa620`, fix `a0824ac` — PR #1, #3
 - Built the Product list fetching from `GET /api/products`
@@ -35,14 +35,14 @@ Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `
 - Built the Product Details page at `/products/:productId` using `GET /api/products/:productId`
 - Loading state, and an error message with Retry (EC-08); fixed the product card after the S-03 merge
 - **Decisions made:** Show "Not available" for missing optional fields (EC-03); show a clear error if the fetch fails
-- **AI sessions:** Claude Code — React Router routes for the Product pages; fetch with loading and error states; showing the PRD 13.2 fields. `a0824ac` has a Claude co-author trailer
+- **AI sessions:** Claude Code session `38e956fe-380e-4d60-bfe3-4319af647f3c` (Claude Opus 5.5) — React Router routes for the Product pages; loading and error states; the PRD 13.2 fields; the fix after the S-03 merge (`a0824ac`, Claude co-author trailer)
 
 ### S-08 — Taste Information — `84bd4b6` — PR #9
 - Built the Taste Information screen: taste tags, strength (number and label), and the Bean Type and Roast Level options with their explanations
 - "Not available" for any missing value (EC-03)
 - Back button to the previous screen
-- **Decisions made:** Use the Product data already fetched; no extra API call; missing values show "Not available", not hidden
-- **AI sessions:** Claude Code — reading the taste fields from the Product response; "Not available" display
+- **Decisions made:** Use the Product data already fetched (no extra API call); missing values show "Not available"; Back opens the Product page when the screen was opened directly (`useBack`)
+- **AI sessions:** Claude Code session `38e956fe-380e-4d60-bfe3-4319af647f3c` (Claude Opus 5.5)
 
 ### Documents
 - ADR-002 Amendment 4 (`d20aa93`): `plan.md` at the root and the `docs/` folder
@@ -64,31 +64,31 @@ Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `
 - Cart line creation with a unique `lineId` (`crypto.randomUUID()`)
 - Saved the Cart to browser Local Storage under the key `coffeeCraftCart`
 - Calls `POST /api/cart/check` for the new line before adding it
-- **Decisions made:** The server validates before the add; the browser only stores the result. An identical configuration merges into the existing line and adds the Cart Quantities (BR-16)
-- **AI sessions:** Claude Code — Cart line structure, Local Storage read/write, `POST /api/cart/check` request format. The commit has a Claude co-author trailer
+- **Decisions made:** **Rejected** the Cart line shape in the task prompt (`grindType, bagSize, quantity, unitPrice, totalPrice`) and kept the approved format (ADR-002 Amendment 3), so the browser stores no total (ADR-006). The server validates before the add; an identical configuration merges into the existing line (BR-16)
+- **AI sessions:** Claude Code session `38e956fe-380e-4d60-bfe3-4319af647f3c` (Claude Opus 5.5) — Cart line structure, Local Storage, `POST /api/cart/check`. The commit has a Claude co-author trailer
 
 ### S-06 — Cart Management — `eb974ec` — PR #7
 - Built the Cart review screen with all saved lines
 - Cart Quantity change (1–10, BR-16) and Remove per line
 - Used `lineId` (not the array index) to find and update the right line
 - Text "Your Cart could not be saved. Please try again." for a failed save, later confirmed in PRD v1.1 (D3-OI-1)
-- **Decisions made:** `lineId` as the unique identifier, so the order of lines does not matter when updating or removing
-- **AI sessions:** Claude Code — updating one line without changing the rest of the Cart; Local Storage sync after each change. The commit has a Claude co-author trailer
+- **Decisions made:** **Left out "Clear entire Cart"** (asked for in the prompt, but not in PRD v1.0; AGENTS.md §14). `lineId` identifies each line; each Remove button names the configuration (NFR-06)
+- **AI sessions:** Claude Code session `38e956fe-380e-4d60-bfe3-4319af647f3c` (Claude Opus 5.5). The commit has a Claude co-author trailer
 
 ### S-07 — Cart Availability Recheck — `8149ede` — PR #8
 - "Recheck availability" calls `POST /api/cart/check` for all lines
 - Shows the line status from the server: ok, unavailable, invalid, no_longer_offered
 - Shows "Ready for confirmation" or "Needs attention" from the server's answer
 - Shows "Price updated from Rs. X to Rs. Y" when a price changed (BR-17)
-- **Decisions made:** The readiness and every line status come only from the server's answer
-- **AI sessions:** Claude Code — mapping the server statuses to the PRD messages (EC-13, EC-19, EC-21); "Needs attention" versus "Ready for confirmation"
+- **Decisions made:** The readiness and every line status come only from the server's answer; the full Appendix A text "Price updated from Rs. X to Rs. Y" was kept instead of the shorter "Price updated" in the prompt
+- **AI sessions:** Claude Code session `38e956fe-380e-4d60-bfe3-4319af647f3c` (Claude Opus 5.5) — mapping the server statuses to the PRD messages (EC-13, EC-19, EC-21)
 
 ### Documents
 - Wrote `AGENTS.md` with the AI coding guidelines and security rules
 - Wrote the final `PRD.md` after team validation
 - Wrote and updated the ADRs (ADR-001 to ADR-006) from the team decisions (PR #4, `f6b7276`)
 
-### S-12 — Accessories page (lead)
+### S-12 — Accessories page (lead) — `c2f56bb` (committed from Rabbia Akhtar's Git account) — PR #11
 - `/accessories` page after the reference design: hero, category tabs, sort, and the 12 reference accessories; `GET /api/accessories`, the `Accessory` model and `npm run seed:accessories`
 - "Add to Cart" for accessories; accessory lines in the Cart with Cart Quantity, line total and Remove; the subtotal includes them
 - "Add to Cart" stores the accessory's photo with the line, so the Cart shows it
