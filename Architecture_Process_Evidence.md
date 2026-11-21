@@ -99,4 +99,4 @@ Across all three rounds the agent never added an endpoint, a module, a top-level
 ## 6. Notes for the demo
 
 - Each member should be able to explain: the ten ASRs and where they come from (section 1), why the server applies all rules (ADR-006), why the Cart is stored in Local Storage and rechecked by a stateless server check (ADR-003, ADR-006), the five module boundaries and allowed dependencies (ADR-004 Amendment 1), and what the three validation rounds found (section 3).
-- The validation runs were carried out with an AI assistant in the group's shared AI project on 19–20 November 2026; the proposals are kept as evidence in the `evidence/` folder.
+- The validation runs were carried out with an AI assistant in the group's shared AI project on 19–20 November 2026.
