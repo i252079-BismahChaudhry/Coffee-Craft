@@ -169,3 +169,25 @@ Closes the last minor questions from the third validation round.
 | Saved Cart format | A plain list of line objects under `coffeeCraftCart`. "Unreadable" means: not valid JSON; not a list; a line missing a field or with a wrong data type; Cart Quantity not a whole number from 1 to 10; more than 20 lines; or duplicate `lineId`. Option names the catalogue no longer knows are not "damaged"; the server flags them (`invalid`). |
 | Mocking the catalogue in tests | A Vitest module mock of `catalogRepository` returns a changeable copy of `seedProducts.js`, so tests can change availability or a price (PRD Examples 7 and 8). Production code is not changed for tests. |
 
+---
+
+## Amendment 4 — Deliverable 4 Project Documents
+
+**Context:** Deliverable 4 requires a living `plan.md` with a retrievable history, a Workflow Evidence Log, a Group Contribution Log, and a Final Project Report. Amendment 2 allows only `.gitignore`, `README.md` and `MANUAL_TESTS.md` at the root and no new folders, so these documents had no approved place in the repository.
+
+**Decision:**
+
+| Topic | Decision |
+|---|---|
+| Plan | `plan.md` at the root: product objective, assumptions and open issues, vertical slices with priority and order, dependencies, acceptance criteria (or references to PRD criteria), and current slice status. |
+| Plan history | The Git history of `plan.md` is the record of its versions. Each meaningful change is committed on its own, with the version number written at the top of the file. |
+| `docs/` folder | One new top-level folder, `docs/`, holding only `workflow-evidence.md` (Workflow Evidence Log, one entry per slice), `contribution-log.md` (Group Contribution Log) and `final-report.md` (Final Project Report with the CCP Analysis). |
+| Authority | These documents record the plan and the process. They do not add or change requirements, rules, or architecture. If any of them disagrees with `PRD.md`, `architecture.md` or an Accepted ADR, those decide, and the difference is raised with the team. |
+| Code | No source code, tests, data, or configuration goes in `docs/`. The application does not read these files. |
+
+**Alternatives considered:**
+- Put all the documents at the root. Rejected because the root would get crowded alongside the code and the context files.
+- Keep the documents outside the repository. Rejected because their history could not then be retrieved from Git, and D4 requires that history for `plan.md`.
+
+**Consequences:** No change to the stack, the modules, the API, or the persistence. Any other new root file or folder still needs human approval.
+

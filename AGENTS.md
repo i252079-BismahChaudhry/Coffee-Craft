@@ -118,6 +118,8 @@ Do not introduce or replace frameworks, databases, runtimes, state libraries, AP
 ```
 coffee-craft/
   PRD.md  architecture.md  AGENTS.md  ADR/
+  plan.md                      Living plan: slices, order, dependencies, criteria, status (ADR-002 Amendment 4)
+  docs/                        Process documents only: workflow-evidence.md, contribution-log.md, final-report.md
   client/                      React app (Vite)
     src/
       app/                     App shell and routes (React Router), "Page not found"
@@ -146,8 +148,9 @@ Rules for this structure:
 - `api/` routes and controllers only parse the request, call module services, and return the response. They contain no business rules.
 - Server module dependencies: Cart may use Customization, Pricing, and Catalog; Customization, Pricing, and Filtering may use Catalog; Catalog uses no other module; no module uses Cart; Customization and Pricing do not use each other.
 - Allowed extra files (ADR-002 Amendment 2): `.gitignore`, `README.md`, `MANUAL_TESTS.md` at the root; `package.json` in `client/` and `server/`; `vite.config.js`, `index.html`, `src/main.jsx`, `vitest.config.js`, `server/.env.example`; per-module `index.js`, `catalogRepository.js`, `amountMultipliers.js`, `requestValidation.js`, `errorHandler.js`, `routes.js`, `seedProducts.js`, `seed.js`; small components, hooks, and `shared/` subfolders (`components`, `hooks`, `format`, `styles`).
+- Project documents (ADR-002 Amendment 4): `plan.md` at the root; `docs/workflow-evidence.md`, `docs/contribution-log.md` and `docs/final-report.md`. Commit each meaningful change to `plan.md` on its own, with its version number at the top, because the Git history is the plan history. These documents record the plan and the process and never override `PRD.md`, `architecture.md` or the ADRs. Put no code, tests, data or configuration in `docs/`.
 - The workspace itself is the project root; do not create a nested `coffee-craft/` folder. The fixed explanation text lives in `client/src/modules/catalog/optionExplanations.js`. `routes.js`, `requestValidation.js`, `errorHandler.js`, and controllers sit in `server/src/api/`. File names are `<module>Service.js` (server), `db/connection.js`, `db/productModel.js`, `db/seedProducts.js`, `db/seed.js`, `config/index.js` (see ADR-002 Amendment 2).
-- Do not add new top-level folders or new modules.
+- Do not add new top-level folders (other than `docs/`, ADR-002 Amendment 4) or new modules.
 - Client modules may import only from `shared/`, `services/api/`, and their own folder, with one exception: `cart` may import `customization` and `pricing` display components (editing a line opens Customization). `app/` is the only place that composes everything: screens that need parts from several modules live in `app/pages/` and pass data as props (for example the Customization screen shows the price from `pricing` and the Cart Quantity control and Add to Cart button from `cart`). The Cart Quantity control belongs to the `cart` module; the quote hook belongs to `customization`. Client code never imports from the server.
 - Each server module is used by other modules only through its `index.js`; only `catalogRepository.js` imports the Mongoose model.
 - Routes: `/` Home and Coffee Selection (Product list with filters), `/products/:productId`, `/products/:productId/customize` (with `?lineId=` to edit a Cart line), `/products/:productId/taste`, `/products/:productId/details`, `/cart`, and `*` for "Page not found".
