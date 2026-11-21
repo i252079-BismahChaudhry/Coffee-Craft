@@ -1,6 +1,6 @@
 # Coffee Craft — Workflow Evidence Log
 
-**Covers:** slices S-01 to S-10 (`plan.md` v1.2)
+**Covers:** slices S-01 to S-10 (`plan.md` v1.3)
 **Last updated:** 21 November 2026
 
 > This log records how each slice was built (ADR-002 Amendment 4). It does not add or change requirements. `PRD.md`, `architecture.md` and the ADRs decide.
@@ -51,4 +51,6 @@ Manual checks (`MANUAL_TESTS.md`) are not recorded here yet. Record them in the 
 | `11d5898` | `plan.md` v1.0 | Rabbia |
 | `31b04d1` | README setup, run and test instructions | Rabbia |
 | `2758d3a` | This log and `docs/contribution-log.md` | Rabbia |
-| Working copy (not yet committed) | `plan.md` v1.2 (S-10, S-11, OI-7 to OI-10); NFR, EP/BVA and Results sections in `MANUAL_TESTS.md`; S-10 entries in both logs; `docs/final-report.md` draft; ADR-002 Amendment 5 install note corrected | Bismah (with Claude Code) |
+| `c104fe9` (plan), `05da49b` (other files) | `plan.md` v1.2 (S-10, S-11, OI-7 to OI-10); NFR, EP/BVA and Results sections in `MANUAL_TESTS.md`; S-10 entries in both logs; `docs/final-report.md` draft; ADR-002 Amendment 5 install note corrected | Bismah (with Claude Code) |
+| `d5d541a` | Removed `refrence image/` from Git and added it to `.gitignore` (`plan.md` OI-7) | Bismah |
+| Working copy (not yet committed) | `plan.md` v1.3 (OI-7 and OI-10 closed); exact `lucide-react` version restored | Bismah (with Claude Code) |

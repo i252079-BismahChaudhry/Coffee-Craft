@@ -9,7 +9,7 @@
 
 | Member | Slices led | PRs merged | Other contributions |
 |---|---|---|---|
-| Bismah Chaudhry | S-01, S-02, S-08 | #1, #3, #9 | ADR-002 Amendment 4 (`d20aa93`); D4 completeness check and `plan.md` v1.2 (not yet committed). Owner of the GitHub repository. |
+| Bismah Chaudhry | S-01, S-02, S-08 | #1, #3, #9 | ADR-002 Amendment 4 (`d20aa93`); D4 completeness check, `plan.md` v1.2 and v1.3, removal of `refrence image/` (`c104fe9`, `05da49b`, `d5d541a`). Owner of the GitHub repository. |
 | Rabbia Akhtar | S-03, S-04, S-09, S-10 | #2, #5, #10 | Resolved the S-02/S-03 merge conflicts (`65cb696`); `plan.md` v1.0 (`11d5898`); README (`31b04d1`) |
 | Hafza Naz | S-05, S-06, S-07 | #4, #6, #7, #8 | Project documents `AGENTS.md`, `PRD.md`, ADRs (PR #4, `f6b7276`) |
 
@@ -25,7 +25,7 @@ Each slice PR was merged by its lead. S-01 was committed directly to `main` (no 
 | S-02 Browse Products and Product Details | `92aa620`, `a0824ac` | #1 and #3 (Bismah) | To fill | To fill. `a0824ac` has a Claude co-author trailer | `a0824ac`: fixed the product card after the S-03 merge (PR #3) |
 | S-08 Taste Information | `84bd4b6` | #9 (Bismah) | To fill | To fill | — |
 | Documents | `d20aa93` | Direct to `main` | Wrote ADR-002 Amendment 4: `plan.md` at the root and the `docs/` folder for the D4 documents | To fill | — |
-| Documents (D4 completeness check) | Not yet committed | — | `plan.md` v1.2; NFR, EP/BVA and Results sections in `MANUAL_TESTS.md`; S-10 entries in both logs; first draft of `docs/final-report.md` | Claude Code (Claude Opus 5.5), this session | Corrected the ADR-002 Amendment 5 note ("not installed", though `lucide-react` 1.77.0 is used) |
+| Documents (D4 completeness check) | `c104fe9`, `05da49b`, `d5d541a` | — | `plan.md` v1.2; NFR, EP/BVA and Results sections in `MANUAL_TESTS.md`; S-10 entries in both logs; first draft of `docs/final-report.md` | Claude Code (Claude Opus 5.5), this session | Corrected the ADR-002 Amendment 5 note ("not installed", though `lucide-react` 1.77.0 is used) |
 
 ## Rabbia Akhtar
 
