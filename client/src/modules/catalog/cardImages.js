@@ -3,8 +3,7 @@
 // show the Product. The URLs stay here; they are never stored in MongoDB or sent through the API.
 // Used in four places only: the browse cards, the Product Details image column, the Cart line
 // thumbnails and the Taste Information hero. (The Home hero uses a bundled team image.) Unsplash License.
-// Each entry gives the photo ID; its Unsplash page is still to be recorded (see the ADR-005
-// Amendment 3 rule).
+// Each entry gives the photo ID with its Unsplash page and photographer (ADR-005 Amendment 3 rule).
 
 // Every card photo shows roasted coffee beans, so the same alt text fits each one.
 export const CARD_IMAGE_ALT = 'Roasted coffee beans';
@@ -16,9 +15,15 @@ const QUALITY = 'q=90&auto=format&fit=crop';
 const WIDTHS = [600, 1000, 1600];
 
 const CARD_PHOTOS = [
-  'photo-1447933601403-0c6688de566e', // dark roasted beans, full frame
-  'photo-1580933073521-dc49ac0d4e6a', // medium roasted beans, full frame
-  'photo-1587734195503-904fca47e0e9', // roasted beans in a white bowl
+  // Dark roasted beans, full frame. Mike Kenneally:
+  // https://unsplash.com/photos/coffee-bean-lot-TD4DBagg2wE
+  'photo-1447933601403-0c6688de566e',
+  // Medium roasted beans, full frame. Anastasiia Chepinska:
+  // https://unsplash.com/photos/brown-coffee-beans-on-brown-wooden-table-lcfH0p6emhw
+  'photo-1580933073521-dc49ac0d4e6a',
+  // Roasted beans in a white bowl. Alin Luna:
+  // https://unsplash.com/photos/brown-coffee-beans-on-white-ceramic-bowl-lGl3spVIU0g
+  'photo-1587734195503-904fca47e0e9',
 ];
 
 // Photo in a 10:7 crop at a given width.
