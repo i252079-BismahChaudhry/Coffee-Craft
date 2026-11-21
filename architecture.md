@@ -2,8 +2,8 @@
 
 **Document:** `architecture.md`  
 **Project:** Coffee Craft  
-**Date:** 19 November 2026  
-**Architecture status:** Consolidated from the six Accepted ADRs (ADR-002 to ADR-005 carry Amendment 1)  
+**Date:** 19 November 2026 (last updated 21 November 2026 for PRD v1.1 and the later ADR amendments)  
+**Architecture status:** Consolidated from the six Accepted ADRs and their amendments (ADR-002 Amendments 1 to 6, ADR-003 and ADR-004 Amendment 1, ADR-005 Amendments 1 to 3; see section 12)  
 **Source requirements:** `PRD.md` — Final validated PRD, Version 1.1  
 **Scope:** Customer browsing-to-Cart review flow
 
@@ -286,7 +286,7 @@ Cart Local Storage holds, per line: a line identifier, the Product identifier an
 - Local Storage does not prove current Product availability, reserve stock, or confirm an order.
 - Missing, malformed, or unavailable stored Cart data must not be treated as a successful restoration.
 - No account, authentication, order, or payment data model is introduced.
-- Reconciliation is defined (ADR-003 Amendment 1, ADR-006): the Cart check replaces the stored price with the current price and shows "Price updated from Rs. X to Rs. Y"; a Product or option that is no longer offered is flagged and kept for edit or removal.
+- Reconciliation is defined (ADR-003 Amendment 1, ADR-006): the Cart check replaces the stored price with the current price and shows "Price updated from Rs. X to Rs. Y"; a Product or option that is no longer offered is flagged and kept for edit or removal, except that a line whose Product is no longer in the catalogue can only be removed (PRD v1.1 BR-17, D3-OI-4).
 - If the Cart check cannot be completed, the Cart is shown with "Availability could not be checked" and is not shown as "Ready for confirmation" (EC-21).
 
 ## 9. External Systems and Integrations
@@ -405,13 +405,13 @@ flowchart TB
 The six accepted ADRs are the authority for the architectural decisions consolidated here. Relative links assume `architecture.md` is located at the project root alongside the `ADR/` directory.
 
 1. [ADR-001 — Architecture Style](ADR/ADR-001-architecture-style.md) — Accepted Modular Monolith.
-2. [ADR-002 — Technology Stack](ADR/ADR-002-technology-stack.md) — Accepted MERN stack; Amendment 5 adds Lucide React icons (client).
+2. [ADR-002 — Technology Stack](ADR/ADR-002-technology-stack.md) — Accepted MERN stack; Amendment 5 adds Lucide React icons (client); Amendment 6 adds the bundled Home hero image.
 3. [ADR-003 — Data Persistence](ADR/ADR-003-data-persistence.md) — MongoDB catalogue data and Browser Local Storage Cart persistence.
 4. [ADR-004 — Component Boundaries](ADR/ADR-004-component-boundaries.md) — Accepted five functional modules and their responsibilities.
 5. [ADR-005 — Communication and Integration](ADR/ADR-005-communication-and-integration.md) — REST/JSON frontend-backend communication, internal function calls, no external integration; Amendment 1 lists the API operations; Amendment 2 is the full API contract; Amendment 3 allows read-only display services (Google Fonts, Unsplash) for the UI.
 6. [ADR-006 — Responsibility Split and Cart Revalidation](ADR/ADR-006-responsibility-split-and-cart-revalidation.md) — the server applies all business rules; the browser holds state; a stateless Cart check rechecks availability and prices.
 
-ADR-002, ADR-003, ADR-004, and ADR-005 each end with an **Amendment 1 (19 November 2026)** that records supporting tools, final PRD effects, module placement, and API operations. ADR-002 and ADR-005 also have an **Amendment 2** (project set-up details; full API contract) that came out of the validation run described in the process evidence. ADR-002 Amendments 3 to 5 record default values, the D4 project documents and Lucide React icons; ADR-005 Amendment 3 records the read-only display services for the UI.
+ADR-002, ADR-003, ADR-004, and ADR-005 each end with an **Amendment 1 (19 November 2026)** that records supporting tools, final PRD effects, module placement, and API operations. ADR-002 and ADR-005 also have an **Amendment 2** (project set-up details; full API contract) that came out of the validation run described in the process evidence. ADR-002 Amendments 3 to 6 record default values, the D4 project documents, Lucide React icons and the bundled Home hero image; ADR-005 Amendment 3 records the read-only display services for the UI.
 
 ---
 
