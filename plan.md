@@ -1,6 +1,6 @@
 # Coffee Craft — Plan
 
-**Version:** v1.4
+**Version:** v1.5
 **Date:** 21 November 2026
 **Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is on `main`, and its manual checks are not yet run. Final validation (S-11) is in progress.
 
@@ -41,7 +41,7 @@ None of these changes a PRD rule. They are choices made in the code where the PR
 
 | ID | Issue | Current behaviour | Slice | Status |
 |---|---|---|---|---|
-| OI-1 | No Appendix A text exists for a Cart change that cannot be saved (Local Storage refuses it) or for a "Save changes" that fails. | "Your Cart could not be saved. Please try again." (with Retry when saving an edit). The code comments point to "S-06 notes" that do not exist in the repository. | S-06, S-09 | Decided 21 Nov 2026: keep this text; added to PRD v1.1 Appendix A (D3-OI-1) |
+| OI-1 | No Appendix A text exists for a Cart change that cannot be saved (Local Storage refuses it) or for a "Save changes" that fails. | "Your Cart could not be saved. Please try again." (with Retry when saving an edit). | S-06, S-09 | Decided 21 Nov 2026: keep this text; added to PRD v1.1 Appendix A (D3-OI-1) |
 | OI-2 | No rule exists for a Customization address whose `?lineId=` is not in the Cart, or belongs to another Product. | Treated as an unknown page (EC-17): "Page not found". | S-09 | Decided 21 Nov 2026: keep "Page not found"; PRD v1.1 EC-17 (D3-OI-2) |
 | OI-3 | No rule exists for editing a line whose saved option name the catalogue no longer knows. | That field opens empty, and the server's "Please choose a …" message names it. Nothing is substituted. | S-09 | Decided 21 Nov 2026: keep this behaviour; PRD v1.1 BR-17 (D3-OI-3) |
 | OI-4 | "Edit" is shown on a `no_longer_offered` line, but the Product no longer exists, so the edit opens "Page not found". BR-17 keeps the line "for edit or removal". | Edit is hidden on these lines; only Remove is shown. | S-09 | Decided 21 Nov 2026: hide Edit on these lines; PRD v1.1 BR-17 (D3-OI-4) |
@@ -237,3 +237,4 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 | v1.2 | 21 Nov 2026 | Added S-10 (the UI redesign already on `main`) and S-11 (final validation). Added open issues OI-7 to OI-10. Next steps now cover the NFR checks N-1 to N-4, the results table and the final report. |
 | v1.3 | 21 Nov 2026 | OI-7 closed (reference image removed from Git, `d5d541a`) and OI-10 closed (exact `lucide-react` version restored). OI-8 stays open. |
 | v1.4 | 21 Nov 2026 | PRD v1.1 decisions and A-1 to A-6 confirmed by all three members. OI-5 partly done (N-4 passed; NFR-02 API timing measured). OI-8 partly done (hero image source recorded). |
+| v1.5 | 21 Nov 2026 | OI-1: removed the stale remark about "S-06 notes" (no such comment exists in the code). |
