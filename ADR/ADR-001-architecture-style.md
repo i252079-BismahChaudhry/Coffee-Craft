@@ -8,6 +8,8 @@
 
 **Status: Accepted**
 
+> **Reading note:** Where the text of this ADR says a requirement or rule "remains open", is "pending confirmation", or is "candidate evidence" (for example FR-02, FR-08, NFR-03), it is superseded by the final PRD (Version 1.1), where every one of those rules is decided. The architecture decision itself (Modular Monolith) is unchanged.
+
 ## 3. Date
 
 **8 November 2026**

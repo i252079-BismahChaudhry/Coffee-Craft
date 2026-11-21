@@ -8,7 +8,7 @@
 
 **Status: Accepted**
 
-> **Reading note (19 November 2026):** Where the text of this ADR says a rule or tool is "pending", "proposed", "candidate", "open", or "not selected", it is superseded by the final PRD v1.0 and by the Amendments at the end of this ADR. The Amendments and ADR-006 decide.
+> **Reading note:** Where the text of this ADR says a rule or tool is "pending", "proposed", "candidate", "open", or "not selected", it is superseded by the final PRD (Version 1.1) and by the Amendments at the end of this ADR. The Amendments and ADR-006 decide.
 
 ## 3. Date
 
@@ -119,7 +119,7 @@ The five modules also fit the Modular Monolith selected in ADR-001. They are int
 
 ---
 
-## Amendment 1 — 19 November 2026: Module Placement (client and server)
+## Amendment 1 — Module Placement (client and server)
 
 **Status of the original decision:** unchanged (five logical modules, Accepted). Where this ADR says validation, pricing, availability, or Cart rules are "proposed/pending" or that no Availability module exists, PRD v1.0 has finalised the rules and ADR-006 explains where each module runs. **No sixth module is added.**
 

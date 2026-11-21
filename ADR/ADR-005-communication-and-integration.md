@@ -8,7 +8,7 @@
 
 **Status: Accepted**
 
-> **Reading note (19 November 2026):** Where the text of this ADR says a rule or tool is "pending", "proposed", "candidate", "open", or "not selected", it is superseded by the final PRD v1.0 and by the Amendments at the end of this ADR. The Amendments and ADR-006 decide.
+> **Reading note:** Where the text of this ADR says a rule or tool is "pending", "proposed", "candidate", "open", or "not selected", it is superseded by the final PRD (Version 1.1) and by the Amendments at the end of this ADR. The Amendments and ADR-006 decide.
 
 ## 3. Date
 
@@ -126,7 +126,7 @@ The approach also provides a place to handle operation outcomes accurately. Back
 
 ---
 
-## Amendment 1 — 19 November 2026: Required API Operations
+## Amendment 1 — Required API Operations
 
 **Status of the original decision:** unchanged (REST with JSON; internal function calls; no external integration). The original text says endpoints are not defined; the four operations below are now required by the final PRD (see ADR-006). Other endpoints need human approval.
 
@@ -146,7 +146,7 @@ The approach also provides a place to handle operation outcomes accurately. Back
 
 ---
 
-## Amendment 2 — 19 November 2026: Full API Contract
+## Amendment 2 — Full API Contract
 
 This amendment closes the questions found when the context was tested with a fresh AI agent (see the process evidence). Field names and values below are final. Anything not listed here needs human approval.
 
@@ -190,9 +190,9 @@ This amendment closes the questions found when the context was tested with a fre
 
 ---
 
-## Amendment 3 — 21 November 2026: Read-Only External Services for the User Interface
+## Amendment 3 — Read-Only External Services for the User Interface
 
-**Status:** Accepted for the Deliverable 4 UI work. Like any change to an Accepted ADR, it needs the agreement of all three team members (AGENTS.md section 16).
+**Status:** Accepted for the Deliverable 4 UI work; agreed by all three team members (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz), as AGENTS.md section 16 requires.
 
 **Status of the original decision:** unchanged for everything that carries application data. REST with JSON between React and Express; internal function calls between modules; no external catalogue, inventory, payment or other business service. This amendment narrows the original rule "no external services" for **presentation only**.
 
@@ -203,7 +203,7 @@ This amendment closes the questions found when the context was tested with a fre
 | # | What | Kind | Allowed use | Rules |
 |---|---|---|---|---|
 | 1 | **Google Fonts**: Playfair Display (headings) and Inter (body text) | External, read-only (font CSS from `fonts.googleapis.com`, font files from `fonts.gstatic.com`) | One `<link>` in `client/index.html` | Use `display=swap` and `referrerpolicy="no-referrer"`. The CSS must name fallback fonts (a serif for headings, the system sans-serif for body text), so every screen stays readable when the fonts cannot be loaded. |
-| 2 | **Unsplash** coffee photographs (decorative) | External, read-only (fixed image URLs on `images.unsplash.com`) | `<img>` elements in five places only: the Product cards on the browse page, the hero background of the Home page, the image column of the Product Details page, the thumbnail of each Cart line, and the hero background of the Taste Information page (extended 21 Nov 2026, see the notes at the end of this amendment) | Fixed URLs kept as display data in `client/src/modules/catalog/cardImages.js` (like `optionExplanations.js`), not in MongoDB and not in the API. Use `referrerpolicy="no-referrer"` and `loading="lazy"`. The card keeps a fixed image area with a background colour, so the layout does not change and no information is lost when an image fails. Use photos under the Unsplash License and record each photo's Unsplash page next to its URL. |
+| 2 | **Unsplash** coffee photographs (decorative) | External, read-only (fixed image URLs on `images.unsplash.com`) | `<img>` elements in five places only: the Product cards on the browse page, the hero background of the Home page, the image column of the Product Details page, the thumbnail of each Cart line, and the hero background of the Taste Information page (extended; see the notes at the end of this amendment) | Fixed URLs kept as display data in `client/src/modules/catalog/cardImages.js` (like `optionExplanations.js`), not in MongoDB and not in the API. Use `referrerpolicy="no-referrer"` and `loading="lazy"`. The card keeps a fixed image area with a background colour, so the layout does not change and no information is lost when an image fails. Use photos under the Unsplash License and record each photo's Unsplash page next to its URL. |
 | 3 | **Lucide React** icons | **Not an external service.** An npm package bundled into the client by Vite; it makes no network request at runtime. | Icons next to existing text, e.g. in the navigation bar and on buttons | It is a new client dependency, approved in ADR-002 Amendment 5, installed at exact version 1.77.0. Icons are `aria-hidden="true"` and never replace a text label (NFR-06). |
 
 **Limits:**
@@ -226,18 +226,18 @@ This amendment closes the questions found when the context was tested with a fre
 
 **Consequences:**
 - `client/index.html` gets the Google Fonts `<link>`, the browse cards get decorative `<img>` elements, and the CSS gets fallback fonts and a fixed image area.
-- `architecture.md` (section 3 constraints, section 9 and the ADR index) and AGENTS.md (sections 3, 6.1, 9, 16 and 17) point to this amendment (updated 21 November 2026).
+- `architecture.md` (section 3 constraints, section 9 and the ADR index) and AGENTS.md (sections 3, 6.1, 9, 16 and 17) point to this amendment.
 - ADR-002 Amendment 5 lists Lucide React as an approved client dependency.
 - Manual tests need a step that runs the main flow with the network blocked (DevTools → Network → Offline, apart from the local server), to show that the app still works without the services.
 
-**Extension — 21 November 2026 (hero and Product Details images):** for the D4 redesign the team extends row 2 to two more places. Everything else in this amendment applies unchanged.
+**Extension (hero and Product Details images):** for the D4 redesign the team extends row 2 to two more places. Everything else in this amendment applies unchanged.
 - **Home hero background:** one decorative photo behind the hero text. It is purely decorative, so it has empty `alt=""`; the hero text carries all the meaning. A dark overlay keeps the text readable (NFR-06), and the hero is readable without the photo.
 - **Product Details image column:** the same decorative bean photo as that Product's card, with `alt="Roasted coffee beans"`. It sits beside the PRD 13.2 fields and does not replace any of them; every field in PRD 13.2 is still shown as text.
-- The URLs stay in `client/src/modules/catalog/cardImages.js`. No other screen may use Unsplash without a further team decision. Like the original amendment, this needs the agreement of all three members.
+- The URLs stay in `client/src/modules/catalog/cardImages.js`. No other screen may use Unsplash without a further team decision. Like the original amendment, this extension was agreed by all three members.
 
-**Second extension — 21 November 2026 (Cart line thumbnails):** each Cart line shows the same decorative bean photo as that Product's card, with `alt="Roasted coffee beans"`. It is not Product information and is not stored in the saved Cart (Local Storage keeps the same line fields as before). The `cart` module does not import `catalog` (AGENTS.md section 3): `app/` passes the photo function to the Cart screen as a prop. The line keeps a fixed tile with a background colour, so nothing changes when the photo cannot load.
+**Second extension (Cart line thumbnails):** each Cart line shows the same decorative bean photo as that Product's card, with `alt="Roasted coffee beans"`. It is not Product information and is not stored in the saved Cart (Local Storage keeps the same line fields as before). The `cart` module does not import `catalog` (AGENTS.md section 3): `app/` passes the photo function to the Cart screen as a prop. The line keeps a fixed tile with a background colour, so nothing changes when the photo cannot load.
 
-**Change — 21 November 2026 (Home hero):** the Home hero no longer uses an Unsplash photo; it uses a bundled team image (ADR-002 Amendment 6). Unsplash is now used in four places: the browse cards, the Product Details image column, the Cart line thumbnails and the Taste Information hero.
+**Change (Home hero):** the Home hero no longer uses an Unsplash photo; it uses a bundled team image (ADR-002 Amendment 6). Unsplash is now used in four places: the browse cards, the Product Details image column, the Cart line thumbnails and the Taste Information hero.
 
-**Third extension — 21 November 2026 (Taste Information hero):** the Taste Information page has a hero with the same decorative bean photo as that Product's card behind the Product name. It is purely decorative (`alt=""`); a dark overlay keeps the text readable and the hero is readable without the photo. Taste notes are shown with icons, not photos.
+**Third extension (Taste Information hero):** the Taste Information page has a hero with the same decorative bean photo as that Product's card behind the Product name. It is purely decorative (`alt=""`); a dark overlay keeps the text readable and the hero is readable without the photo. Taste notes are shown with icons, not photos.
 

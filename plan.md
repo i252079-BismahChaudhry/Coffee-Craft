@@ -1,6 +1,6 @@
 # Coffee Craft — Plan
 
-**Version:** v1.7
+**Version:** v1.8
 **Date:** 21 November 2026
 **Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11): every check passed (21 Nov 2026); only the members' "To fill" entries in `docs/` remain.
 
@@ -224,7 +224,8 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 3. Done: every check in `MANUAL_TESTS.md` passed on the S-10 design (reported 21 Nov 2026, "Results" table).
 4. Done: the Unsplash photo pages are recorded (OI-8). OI-7 to OI-10 are closed.
 5. Each member fills in their "To fill" entries in `docs/workflow-evidence.md` and `docs/contribution-log.md`. Complete the open parts of `docs/final-report.md`, marked "To fill", with the measured results.
-6. Record each change to this plan as its own commit, with a new version number at the top.
+6. Rehearse the demo before 27 Nov: the PRD 9.5 cases (AC-AV-01, AC-AV-02 / Example 7, AC-CU-01 to AC-CU-03), the plan history (`git log plan.md`), one complete slice loop, a revised or rejected AI output (`docs/final-report.md` section 3), and one CCP trade-off. Every member must be able to explain each part.
+7. Record each change to this plan as its own commit, with a new version number at the top.
 
 ---
 
@@ -240,3 +241,4 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 | v1.5 | 21 Nov 2026 | OI-1: removed the stale remark about "S-06 notes" (no such comment exists in the code). |
 | v1.6 | 21 Nov 2026 | OI-8 closed: the Unsplash page and photographer of each card photo are recorded in `cardImages.js`. |
 | v1.7 | 21 Nov 2026 | OI-5 closed and S-10 Done: N-1 to N-3 and every manual check passed (reported by Rabbia, `MANUAL_TESTS.md` Results). S-11 waits only for the members' "To fill" entries in `docs/`. |
+| v1.8 | 21 Nov 2026 | ADR check: ADR-002 Amendments 4 to 6 and ADR-005 Amendment 3 recorded as agreed by all three members; the hero image size accepted for the demo (ADR-002 Amendment 6); a reading note added to ADR-001 (its "open"/"pending" text is superseded by PRD v1.1); the ADR-002 to ADR-005 reading notes point to PRD v1.1; dates removed from the amendment headings. Added a demo rehearsal step (Next Steps 6). |

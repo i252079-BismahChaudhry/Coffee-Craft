@@ -8,7 +8,7 @@
 
 **Status: Accepted**
 
-> **Reading note (19 November 2026):** Where the text of this ADR says a rule or tool is "pending", "proposed", "candidate", "open", or "not selected", it is superseded by the final PRD v1.0 and by the Amendments at the end of this ADR. The Amendments and ADR-006 decide.
+> **Reading note:** Where the text of this ADR says a rule or tool is "pending", "proposed", "candidate", "open", or "not selected", it is superseded by the final PRD (Version 1.1) and by the Amendments at the end of this ADR. The Amendments and ADR-006 decide.
 
 ## 3. Date
 
@@ -120,7 +120,7 @@ The decision also respects the project boundary:
 
 ---
 
-## Amendment 1 — 19 November 2026: Effects of the Final PRD
+## Amendment 1 — Effects of the Final PRD
 
 **Status of the original decision:** unchanged. Where this ADR says a PRD item is "open", "proposed" or "pending" (for example OQ-04, EC-12, ASR-07, availability, pricing), PRD v1.0 has closed it. The points below complete the decision.
 

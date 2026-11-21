@@ -8,7 +8,7 @@
 
 **Status: Accepted**
 
-> **Reading note (19 November 2026):** Where the text of this ADR says a rule or tool is "pending", "proposed", "candidate", "open", or "not selected", it is superseded by the final PRD v1.0 and by the Amendments at the end of this ADR. The Amendments and ADR-006 decide.
+> **Reading note:** Where the text of this ADR says a rule or tool is "pending", "proposed", "candidate", "open", or "not selected", it is superseded by the final PRD (Version 1.1) and by the Amendments at the end of this ADR. The Amendments and ADR-006 decide.
 
 ## 3. Date
 
@@ -112,7 +112,7 @@ The choice supports the architectural concerns in ASR-01 to ASR-03 through the a
 
 ---
 
-## Amendment 1 — 19 November 2026: Supporting Tools for the MERN Stack
+## Amendment 1 — Supporting Tools for the MERN Stack
 
 **Status of the original decision:** unchanged (MERN, Accepted). This amendment records supporting tools that the original ADR left unselected. Earlier text in this ADR that says tools or PRD rules are "not selected" or "pending" is superseded by this amendment and by PRD v1.0.
 
@@ -135,7 +135,7 @@ The choice supports the architectural concerns in ASR-01 to ASR-03 through the a
 
 ---
 
-## Amendment 2 — 19 November 2026: Project Set-up Details
+## Amendment 2 — Project Set-up Details
 
 Closes the set-up questions found when the context was tested with a fresh AI agent.
 
@@ -156,7 +156,7 @@ Closes the set-up questions found when the context was tested with a fresh AI ag
 
 ---
 
-## Amendment 3 — 20 November 2026: Default Values
+## Amendment 3 — Default Values
 
 Closes the last minor questions from the third validation round.
 
@@ -172,6 +172,8 @@ Closes the last minor questions from the third validation round.
 ---
 
 ## Amendment 4 — Deliverable 4 Project Documents
+
+**Status:** Accepted; agreed by all three team members (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz).
 
 **Context:** Deliverable 4 requires a living `plan.md` with a retrievable history, a Workflow Evidence Log, a Group Contribution Log, and a Final Project Report. Amendment 2 allows only `.gitignore`, `README.md` and `MANUAL_TESTS.md` at the root and no new folders, so these documents had no approved place in the repository.
 
@@ -193,9 +195,9 @@ Closes the last minor questions from the third validation round.
 
 ---
 
-## Amendment 5 — 21 November 2026: Lucide React Icons (Client)
+## Amendment 5 — Lucide React Icons (Client)
 
-**Status:** Accepted for the Deliverable 4 UI work. Like any change to an Accepted ADR, it needs the agreement of all three team members (AGENTS.md section 16).
+**Status:** Accepted for the Deliverable 4 UI work; agreed by all three team members (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz), as AGENTS.md section 16 requires.
 
 **Context:** The D4 UI work adds icons, for example in the navigation bar and on buttons. Amendment 1 approves no icon tool, and any tool not in its table needs human approval. ADR-005 Amendment 3 records the related read-only display services (Google Fonts, Unsplash) and refers here for the icon package.
 
@@ -215,11 +217,11 @@ Closes the last minor questions from the third validation round.
 
 ---
 
-## Amendment 6 — 21 November 2026: Home Hero Image File
+## Amendment 6 — Home Hero Image File
 
-**Status:** Accepted for the D4 UI work; needs the agreement of all three team members (AGENTS.md section 16).
+**Status:** Accepted for the D4 UI work; agreed by all three team members (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz), as AGENTS.md section 16 requires.
 
 **Decision:** one image file is added to the client: `client/src/app/pages/home-hero.jpeg`, the Home hero photo supplied by the team (a Coffee Craft cup with coffee beans). Vite bundles it with the app, so it makes no external request. It is decorative (`alt=""`) and is not Product information (PRD 13.1).
 
-**Open points:** the file is 673 × 354 pixels, so it can look soft on large or high-density screens; a larger version (at least 1800 pixels wide) should replace it. **Source (confirmed by the team):** the team generated the image with an AI image tool, so no third-party licence applies. The `refrence image/` folder that held the design reference has been removed from Git and added to `.gitignore`.
+**Size (accepted by the team):** the file is 673 × 354 pixels, so it can look soft on large or high-density screens. The team accepts this size for the demo; a larger version (at least 1800 pixels wide) would be an optional later improvement. **Source (confirmed by the team):** the team generated the image with an AI image tool, so no third-party licence applies. The `refrence image/` folder that held the design reference has been removed from Git and added to `.gitignore`.
 
