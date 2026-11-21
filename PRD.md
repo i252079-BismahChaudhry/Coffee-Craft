@@ -1,9 +1,9 @@
 # Coffee Craft — Product Requirements Document (PRD)
 
-**Document status:** Final validated PRD — Version 1.0  
+**Document status:** Final validated PRD — Version 1.1  
 **Project:** Coffee Craft  
 **Team:** Rabbia Akhtar (25i-2523), Bismah Chaudhry (25i-2079), Hafza Naz (25i-2086) — Section SE-3C  
-**Last updated:** 19 November 2026  
+**Last updated:** 21 November 2026 (Version 1.1: decisions D3-OI-1 to D3-OI-4, Section 10.3)  
 **Supersedes:** Draft 0.3 (Deliverable 2, 23 Oct 2026) and Draft 0.4 (8 Nov 2026)  
 **Source of truth:** Deliverable 1 prototype, Deliverable 2 requirements discovery, the TA/client feedback after the Deliverable 2 demo, and the team decisions recorded in Section 10.  
 **Approval status:** Approved by the project team as the final baseline for Deliverable 3 (architecture) and the final AI-assisted build. Acceptance by the TAs (acting as clients) is shown at the demo using the acceptance criteria in Section 9. See Section 15.
@@ -244,7 +244,7 @@ The catalogue below is the final sample catalogue for this project. The client's
 | ID | Rule |
 |---|---|
 | BR-16 | A Cart line is one Product with one exact configuration (Bean Type, Roast Level, grind, Amount). Adding the same Product with the same configuration increases that line's Cart Quantity; a different configuration creates a new line. Cart Quantity is a whole number from 1 to 10 per line. The Cart holds at most 20 lines. The user can change Cart Quantity, edit a line's configuration (the Customization screen opens with the line's values), and remove a line. If editing a line makes it identical to another line, the two lines merge; if the merged Cart Quantity would be more than 10, the edit is blocked with the message in Appendix A. An empty Cart does not call the server and shows no readiness status. The Cart Quantity (default 1) is chosen on the Customization screen next to the "Add to Cart" button. After a successful add, the user goes to the Cart. To edit a line, the user opens the Customization screen for that line (address `/products/:productId/customize?lineId=...`), the button reads "Save changes", and after saving the user returns to the Cart. "Save changes" first checks the edited line alone (same check as adding, same line identifier); only if it is valid and available does it replace or merge the line. The server Cart check is sent for the whole Cart after the Cart is opened, after "Recheck availability", and after every Cart Quantity change, edit, merge, or removal; before adding, only the one new line is checked. |
-| BR-17 | The price stored with a Cart line is the configured package price shown when the line was added. When the Cart is rechecked, prices are recalculated from the current catalogue. If a line's price changed, the new price is shown with the notice "Price updated from Rs. X to Rs. Y". If a Product is no longer in the catalogue, or a selected option is no longer listed, the line is flagged as no longer available/valid and stays for edit or removal. |
+| BR-17 | The price stored with a Cart line is the configured package price shown when the line was added. When the Cart is rechecked, prices are recalculated from the current catalogue. If a line's price changed, the new price is shown with the notice "Price updated from Rs. X to Rs. Y". If a Product is no longer in the catalogue, or a selected option is no longer listed, the line is flagged as no longer available/valid and stays for edit or removal. A line whose Product is no longer in the catalogue can only be removed: it shows no "Edit", because there is no Product to customize (D3-OI-4). When a line is edited and a saved option name is no longer listed for the Product, that field opens with no selection and the missing-selection message (EC-15) names it; nothing is substituted (D3-OI-3). |
 
 ### 6.7 Product Information and Data Rules (final)
 | ID | Rule |
@@ -295,7 +295,7 @@ All edge cases are decided.
 | EC-14 | User changes an unavailable option to a valid alternative | Revalidate, check availability, recalculate price, replace the line; the flag is cleared if valid. | Decided |
 | EC-15 | Required selection missing | Name the missing selection; do not mark the configuration complete or add it. | Decided |
 | EC-16 | Amount/surcharge boundary | 250g/500g/1kg use multipliers 1/2/4; surcharges scale the same way; no rounding; no extra fees. | Decided |
-| EC-17 | Unknown page address, or a Product address with an unknown Product | Show "Page not found" with a link to Home. | Decided |
+| EC-17 | Unknown page address, or a Product address with an unknown Product, or a Customization address whose `lineId` is not in the Cart or belongs to another Product | Show "Page not found" with a link to Home (D3-OI-2). | Decided |
 | EC-18 | Saved Cart in Local Storage is damaged or unreadable | Start with an empty Cart and tell the user "Your saved Cart could not be restored"; never show a restored Cart that was not restored. If one line is bad, the whole saved Cart is treated as unreadable (no line is silently dropped). If nothing is saved (first visit, or browser data cleared), the Cart is simply empty with no message. If saving to Local Storage fails, the add is treated as failed (EC-11). | Decided |
 | EC-19 | Price or catalogue data changed after Cart addition | At recheck, recalculate; show "Price updated from Rs. X to Rs. Y" (BR-17). | Decided |
 | EC-20 | Cart Quantity outside 1–10, or more than 20 lines | Block the change and show the limit. | Decided |
@@ -433,6 +433,17 @@ The maintainer changes the Classic Blend base price from Rs. 1,200 to Rs. 1,300.
 | D2-OQ-30 Stage 7 acceptance criteria | Sections 5.1 and 9. |
 | D2-OQ-31 Availability source and owner | BR-08, BR-09; availability is a status in the catalogue (CON-04). |
 
+### 10.3 Questions found during the build (plan.md 2.2), prefixed D3-OI
+
+Decided by Rabbia Akhtar on 21 November 2026. Confirmation by Bismah Chaudhry and Hafza Naz is pending (Section 15, change control).
+
+| ID | Question | Decision | Where |
+|---|---|---|---|
+| D3-OI-1 | Which text when a Cart change cannot be saved, or "Save changes" fails? | "Your Cart could not be saved. Please try again.", with "Retry" when saving an edit. | Appendix A |
+| D3-OI-2 | What if a Customization address has a `lineId` that is not in the Cart or belongs to another Product? | "Page not found". | EC-17 |
+| D3-OI-3 | What if an edited line's saved option name is no longer listed? | The field opens with no selection; the missing-selection message names it; no substitution. | BR-17, EC-15 |
+| D3-OI-4 | Should "Edit" show on a line whose Product is no longer in the catalogue? | No; such a line shows only "Remove". | BR-17 |
+
 ---
 
 ## 11. Non-Functional Requirements (final)
@@ -548,6 +559,14 @@ Name, short description, origin, brewing suggestion, options offered, starting p
 | NFRs | 4 candidates | 7 final NFRs with a defined test environment |
 | Stale text | "Do not work on Deliverable 3 yet"; wrong "Section 7" references | Removed and corrected |
 
+### 16.3 Changes from Version 1.0 to Version 1.1
+| Area | Version 1.0 | Version 1.1 |
+|---|---|---|
+| Cart save failure text | No text | "Your Cart could not be saved. Please try again." (Appendix A, D3-OI-1) |
+| Unknown `lineId` | Not covered | "Page not found" (EC-17, D3-OI-2) |
+| Saved option no longer listed | Not covered | Field opens empty with the EC-15 message (BR-17, D3-OI-3) |
+| Edit on a line whose Product is gone | Not covered | No "Edit"; only "Remove" (BR-17, D3-OI-4) |
+
 ---
 
 ## 17. Source and Traceability Notes
@@ -580,6 +599,7 @@ The application shows these texts exactly. `{Option}`, `{Product}`, `{field}`, `
 | Edit would merge above 10 (BR-16) | "An identical item is already in your Cart. Together they would exceed Cart Quantity 10." |
 | Price changed (BR-17, EC-19) | "Price updated from Rs. X to Rs. Y" |
 | Saved Cart unreadable (EC-18) | "Your saved Cart could not be restored." |
+| A Cart change cannot be saved to Local Storage, or "Save changes" fails (D3-OI-1) | "Your Cart could not be saved. Please try again." (with a "Retry" button when saving an edit) |
 | Recheck fails (EC-21) | "Availability could not be checked." with a "Retry" button |
 | Cart is empty (EC-22) | "Your Cart is empty." with a link to Home |
 | Unknown page (EC-17) | "Page not found" with a "Go to Home" link |

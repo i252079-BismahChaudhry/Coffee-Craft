@@ -149,17 +149,23 @@ function CartLine({ line, checked, priceNotice, checkDone, onChangeQuantity, onR
             onChange={(cartQuantity) => onChangeQuantity(line.lineId, cartQuantity)}
             itemLabel={itemLabel}
           />
-          <Link
-            className="cart-line__link"
-            to={`/products/${encodeURIComponent(line.productId)}/customize?lineId=${encodeURIComponent(line.lineId)}`}
-            // Marks an opening from the Cart: the screen starts from the line's current values.
-            state={{ editFromCart: true }}
-            aria-label={`Edit ${itemLabel}`}
-          >
-            <Pencil className="icon" aria-hidden="true" />
-            Edit
-          </Link>
-          <span className="cart-line__divider" aria-hidden="true" />
+          {/* A line whose Product is no longer in the catalogue can only be removed (PRD v1.1
+              BR-17, D3-OI-4): there is no Product to customize. */}
+          {checked?.status !== 'no_longer_offered' && (
+            <>
+              <Link
+                className="cart-line__link"
+                to={`/products/${encodeURIComponent(line.productId)}/customize?lineId=${encodeURIComponent(line.lineId)}`}
+                // Marks an opening from the Cart: the screen starts from the line's current values.
+                state={{ editFromCart: true }}
+                aria-label={`Edit ${itemLabel}`}
+              >
+                <Pencil className="icon" aria-hidden="true" />
+                Edit
+              </Link>
+              <span className="cart-line__divider" aria-hidden="true" />
+            </>
+          )}
           <button
             type="button"
             className="cart-line__link cart-line__link--danger"

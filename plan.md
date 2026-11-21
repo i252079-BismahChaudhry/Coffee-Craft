@@ -1,6 +1,6 @@
 # Coffee Craft — Plan
 
-**Version:** v1.0
+**Version:** v1.1
 **Date:** 21 November 2026
 **Status:** All nine slices (S-01 to S-09) are Done and merged into `main`.
 
@@ -24,6 +24,8 @@ Each slice is a vertical piece (screen, API and module rules) that can be shown 
 
 ### 2.1 Assumptions
 
+All six assumptions (A-1 to A-6) were confirmed by Rabbia Akhtar on 21 Nov 2026.
+
 | ID | Assumption | Source |
 |---|---|---|
 | A-1 | The application runs locally for the demo: Express on port 5000, Vite on port 5173 with `/api` proxied, and a local MongoDB database `coffeecraft`. No hosting is needed. | CON-06, ADR-002 Amendment 3 |
@@ -39,10 +41,10 @@ None of these changes a PRD rule. They are choices made in the code where the PR
 
 | ID | Issue | Current behaviour | Slice | Status |
 |---|---|---|---|---|
-| OI-1 | No Appendix A text exists for a Cart change that cannot be saved (Local Storage refuses it) or for a "Save changes" that fails. | "Your Cart could not be saved. Please try again." (with Retry when saving an edit). The code comments point to "S-06 notes" that do not exist in the repository. | S-06, S-09 | Open: confirm the text, or add it to the PRD (new version) |
-| OI-2 | No rule exists for a Customization address whose `?lineId=` is not in the Cart, or belongs to another Product. | Treated as an unknown page (EC-17): "Page not found". | S-09 | Open: confirm |
-| OI-3 | No rule exists for editing a line whose saved option name the catalogue no longer knows. | That field opens empty, and the server's "Please choose a …" message names it. Nothing is substituted. | S-09 | Open: confirm |
-| OI-4 | "Edit" is shown on a `no_longer_offered` line, but the Product no longer exists, so the edit opens "Page not found". BR-17 keeps the line "for edit or removal". | Edit is shown and leads to "Page not found"; Remove works. | S-09 | Open: decide whether to hide Edit for these lines |
+| OI-1 | No Appendix A text exists for a Cart change that cannot be saved (Local Storage refuses it) or for a "Save changes" that fails. | "Your Cart could not be saved. Please try again." (with Retry when saving an edit). The code comments point to "S-06 notes" that do not exist in the repository. | S-06, S-09 | Decided 21 Nov 2026: keep this text; added to PRD v1.1 Appendix A (D3-OI-1) |
+| OI-2 | No rule exists for a Customization address whose `?lineId=` is not in the Cart, or belongs to another Product. | Treated as an unknown page (EC-17): "Page not found". | S-09 | Decided 21 Nov 2026: keep "Page not found"; PRD v1.1 EC-17 (D3-OI-2) |
+| OI-3 | No rule exists for editing a line whose saved option name the catalogue no longer knows. | That field opens empty, and the server's "Please choose a …" message names it. Nothing is substituted. | S-09 | Decided 21 Nov 2026: keep this behaviour; PRD v1.1 BR-17 (D3-OI-3) |
+| OI-4 | "Edit" is shown on a `no_longer_offered` line, but the Product no longer exists, so the edit opens "Page not found". BR-17 keeps the line "for edit or removal". | Edit is hidden on these lines; only Remove is shown. | S-09 | Decided 21 Nov 2026: hide Edit on these lines; PRD v1.1 BR-17 (D3-OI-4) |
 | OI-5 | `MANUAL_TESTS.md` has no timing procedure for NFR-02 (20 actions within 2 seconds), which AGENTS.md 13 requires. The NFR-01 test with five users and the NFR-05 browser runs are not recorded in the repository either. | Not yet recorded. | All | Open: add the steps and record the results before the demo |
 | OI-6 | The order of the merges differs from the planned order. S-03 was merged before S-02's final fix (PR #2 then PR #3). | S-02's fix (`a0824ac`) resolved the conflict. No functional effect. | S-02, S-03 | Closed (recorded only) |
 
@@ -192,3 +194,4 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 | Version | Date | Change |
 |---|---|---|
 | v1.0 | 21 Nov 2026 | First version: objective, assumptions, open issues, slices S-01 to S-09 (all Done). |
+| v1.1 | 21 Nov 2026 | OI-1 to OI-4 decided (PRD v1.1, Section 10.3); Edit hidden on lines whose Product is no longer offered (OI-4). Assumptions A-1 to A-6 confirmed. OI-5 stays open. |

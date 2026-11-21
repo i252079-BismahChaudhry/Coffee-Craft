@@ -128,6 +128,7 @@ Prices and messages come from `POST /api/configurations/quote`; the automated ch
 | E-9 (EC-17) | Open `/products/P1/customize?lineId=unknown`, and an existing line's `lineId` under a different Product. | "Page not found" with "Go to Home". |
 | E-10 (selections for new items) | On `/products/P1/customize` choose Dark (not added), then edit a Classic Blend Cart line and save; open `/products/P1/customize` again. | Dark is still selected: the edit did not change the selections for a new item. |
 | E-11 (NFR-04, NFR-06) | At 360px and 1280px, keyboard only; with a screen reader, listen to the Edit links. | Edit, Cart Quantity and Remove wrap without horizontal scrolling and have a visible focus; each Edit link names the Product and its configuration. |
+| E-12 (BR-17, D3-OI-4) | Add Example 1 (Classic Blend) to the Cart. In DevTools → Application → Local Storage, change that line's `productId` in `coffeeCraftCart` to `P99`, then open `/cart`. | The line shows "Classic Blend is no longer offered.", no line total and "Needs attention"; it shows Remove but no Edit. Remove empties the Cart. |
 
 ## UI design (D4) and read-only display services (ADR-005 Amendment 3, ADR-002 Amendment 5)
 
