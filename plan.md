@@ -1,6 +1,6 @@
 # Coffee Craft — Plan
 
-**Version:** v1.2
+**Version:** v1.3
 **Date:** 21 November 2026
 **Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is on `main`, and its manual checks are not yet run. Final validation (S-11) is in progress.
 
@@ -47,10 +47,10 @@ None of these changes a PRD rule. They are choices made in the code where the PR
 | OI-4 | "Edit" is shown on a `no_longer_offered` line, but the Product no longer exists, so the edit opens "Page not found". BR-17 keeps the line "for edit or removal". | Edit is hidden on these lines; only Remove is shown. | S-09 | Decided 21 Nov 2026: hide Edit on these lines; PRD v1.1 BR-17 (D3-OI-4) |
 | OI-5 | `MANUAL_TESTS.md` has no timing procedure for NFR-02 (20 actions within 2 seconds), which AGENTS.md 13 requires. The NFR-01 test with five users and the NFR-05 browser runs are not recorded in the repository either. | Not yet recorded. | All | Open: add the steps and record the results before the demo |
 | OI-6 | The order of the merges differs from the planned order. S-03 was merged before S-02's final fix (PR #2 then PR #3). | S-02's fix (`a0824ac`) resolved the conflict. No functional effect. | S-02, S-03 | Closed (recorded only) |
-| OI-7 | The `refrence image/` folder (one 1.7 MB PNG) is committed at the root. AGENTS.md section 3 allows no such folder, and ADR-002 Amendment 6 says it "is not part of the repository". | The folder is on `main` (`0169511`). | S-10 | Open: remove it from Git (`git rm -r --cached "refrence image"`) or record a decision |
+| OI-7 | The `refrence image/` folder (one 1.7 MB PNG) is committed at the root. AGENTS.md section 3 allows no such folder, and ADR-002 Amendment 6 says it "is not part of the repository". | The folder is on `main` (`0169511`). | S-10 | Closed: removed from Git and added to `.gitignore` (`d5d541a`) |
 | OI-8 | ADR-005 Amendment 3 requires each Unsplash photo's page to be recorded next to its URL, and ADR-002 Amendment 6 asks the team to confirm the source and licence of `home-hero.jpeg`. | `cardImages.js` says the pages are "still to be recorded"; the hero image source is not recorded. | S-10 | Open: record the Unsplash pages and the hero image source |
 | OI-9 | The S-10 commits went straight to `main` with no slice branch or PR (A-5), and two of them have the same message. | Commits `0169511`, `82149c1`, `7ef0616` on `main`. All automated tests still pass (115 + 107). | S-10 | Closed (recorded only) |
-| OI-10 | `npm install` changed `lucide-react` in `client/package.json` and `package-lock.json` from `1.77.0` to `^1.77.0` (not committed). ADR-002 Amendment 5 requires an exact version. | Change only in the working copy. | S-10 | Open: discard it (`git checkout -- client/package.json client/package-lock.json`) |
+| OI-10 | `npm install` changed `lucide-react` in `client/package.json` and `package-lock.json` from `1.77.0` to `^1.77.0` (not committed). ADR-002 Amendment 5 requires an exact version. | Change only in the working copy. | S-10 | Closed: the `^` was committed in `05da49b`, then set back to the exact `1.77.0` in `package.json` and `package-lock.json` |
 
 ---
 
@@ -222,7 +222,7 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 1. Bismah and Hafza confirm the PRD v1.1 decisions D3-OI-1 to D3-OI-4 (PRD 10.3, Section 15 change control). Any further change to a PRD rule or message needs a new PRD version first.
 2. Run the NFR checks N-1 to N-4 in `MANUAL_TESTS.md` (NFR-01, NFR-02, NFR-05, NFR-07) and record the results (OI-5).
 3. Run every Section 9 check, and every check in `MANUAL_TESTS.md` again on the S-10 design, with the seeded catalogue, and fill in the "Results" table (PRD 15, Gate 5).
-4. Resolve OI-7, OI-8 and OI-10.
+4. Resolve OI-8 (OI-7 and OI-10 are closed).
 5. Each member fills in their "To fill" entries in `docs/workflow-evidence.md` and `docs/contribution-log.md`. Complete the open parts of `docs/final-report.md`, marked "To fill", with the measured results.
 6. Record each change to this plan as its own commit, with a new version number at the top.
 
@@ -235,3 +235,4 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 | v1.0 | 21 Nov 2026 | First version: objective, assumptions, open issues, slices S-01 to S-09 (all Done). |
 | v1.1 | 21 Nov 2026 | OI-1 to OI-4 decided (PRD v1.1, Section 10.3); Edit hidden on lines whose Product is no longer offered (OI-4). Assumptions A-1 to A-6 confirmed. OI-5 stays open. |
 | v1.2 | 21 Nov 2026 | Added S-10 (the UI redesign already on `main`) and S-11 (final validation). Added open issues OI-7 to OI-10. Next steps now cover the NFR checks N-1 to N-4, the results table and the final report. |
+| v1.3 | 21 Nov 2026 | OI-7 closed (reference image removed from Git, `d5d541a`) and OI-10 closed (exact `lucide-react` version restored). OI-8 stays open. |
