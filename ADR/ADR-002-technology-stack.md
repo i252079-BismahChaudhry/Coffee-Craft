@@ -221,5 +221,5 @@ Closes the last minor questions from the third validation round.
 
 **Decision:** one image file is added to the client: `client/src/app/pages/home-hero.jpeg`, the Home hero photo supplied by the team (a Coffee Craft cup with coffee beans). Vite bundles it with the app, so it makes no external request. It is decorative (`alt=""`) and is not Product information (PRD 13.1).
 
-**Open points:** the file is 673 × 354 pixels, so it can look soft on large or high-density screens; a larger version (at least 1800 pixels wide) should replace it. The team must confirm that it may use this image (its source and licence are not recorded in the repository). The `refrence image/` folder it came from is not part of the repository.
+**Open points:** the file is 673 × 354 pixels, so it can look soft on large or high-density screens; a larger version (at least 1800 pixels wide) should replace it. **Source (confirmed by the team):** the team generated the image with an AI image tool, so no third-party licence applies. The `refrence image/` folder that held the design reference has been removed from Git and added to `.gitignore`.
 

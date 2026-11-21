@@ -173,4 +173,6 @@ Fill in one row per check when it is run (Testing guide: Actual result and Pass/
 
 | ID | Date | Tester | Browser / width | Actual result | Pass / Fail | Notes (bug, fix commit, retest) |
 |---|---|---|---|---|---|---|
+| N-4 (NFR-07) | 21 Nov 2026 | Bismah (with Claude Code) | — (repository and API) | `git grep` found no secret in the repository; `server/.env` is not tracked (ignored by `.gitignore`); only `cartStorage.js` uses Local Storage, and only under `coffeeCraftCart`; `POST /api/cart/check` with `{"lines":"x"}` returned 400 `BAD_REQUEST`. No screen asks for personal data. | Pass | The Local Storage view in DevTools is still to be checked in a browser |
+| N-2 (NFR-02), API part only | 21 Nov 2026 | Bismah (with Claude Code) | — (curl to the local server with MongoDB) | 20 `GET /api/products` actions (5 without filters, 15 with filters) all answered 200, in 0.005 s to 0.022 s each | Pass for the API part | The full check (from click to list shown in Chrome, including rendering) is still to be run |
 | | | | | | | |
