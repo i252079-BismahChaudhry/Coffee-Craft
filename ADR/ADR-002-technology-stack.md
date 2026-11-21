@@ -191,3 +191,25 @@ Closes the last minor questions from the third validation round.
 
 **Consequences:** No change to the stack, the modules, the API, or the persistence. Any other new root file or folder still needs human approval.
 
+---
+
+## Amendment 5 — 21 November 2026: Lucide React Icons (Client)
+
+**Status:** Accepted for the Deliverable 4 UI work. Like any change to an Accepted ADR, it needs the agreement of all three team members (AGENTS.md section 16).
+
+**Context:** The D4 UI work adds icons, for example in the navigation bar and on buttons. Amendment 1 approves no icon tool, and any tool not in its table needs human approval. ADR-005 Amendment 3 records the related read-only display services (Google Fonts, Unsplash) and refers here for the icon package.
+
+**Decision:** add one row to the Amendment 1 table.
+
+| Need | Selected | Alternatives considered | Reason |
+|---|---|---|---|
+| Icons (client only) | Lucide React (`lucide-react`), installed in `client/` with an exact version | Inline SVG written by hand; an icon font from a CDN | Small icons imported one by one and bundled by Vite, with no network request at runtime. A CDN icon font would be another external service; hand-written SVG takes more team time. |
+
+**Rules:**
+- Icons are decoration next to existing text. They use `aria-hidden="true"` and never replace a text label, a status text or a PRD message (NFR-06: text labels; no information by colour or icon alone).
+- Lucide React is an icon set, not a UI component library or CSS framework, so the Styling row of Amendment 1 is unchanged: plain CSS or CSS Modules only.
+- Client only. The server gets no new dependency.
+- Not installed as of 21 November 2026 (`client/package.json`). Install it with `npm install lucide-react` in `client/`, and commit `package.json` and `package-lock.json` together with the change that first uses it.
+
+**Consequences:** AGENTS.md section 3 lists the tool. Any other icon, UI or styling package still needs human approval.
+

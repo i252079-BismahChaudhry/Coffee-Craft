@@ -110,6 +110,7 @@ Coffee Craft is a **Modular Monolith**:
 | Language | Plain JavaScript (no TypeScript) |
 | Styling | Plain CSS or CSS Modules (no CSS framework, no UI component library) |
 | Configuration | `dotenv`; `cors` for local development |
+| Icons (client only) | Lucide React (`lucide-react`), decorative next to text, `aria-hidden` (ADR-002 Amendment 5) |
 
 Do not introduce or replace frameworks, databases, runtimes, state libraries, API styles, build tools, or any other dependency that is not in this table without human approval. No hosting platform is needed beyond running locally.
 
@@ -147,7 +148,7 @@ Rules for this structure:
 - Business rules (validation, pricing, availability) exist **only** in `server/src/modules/`. Client `pricing/` and `customization/` folders display results and hold state; they do not decide validity or calculate prices.
 - `api/` routes and controllers only parse the request, call module services, and return the response. They contain no business rules.
 - Server module dependencies: Cart may use Customization, Pricing, and Catalog; Customization, Pricing, and Filtering may use Catalog; Catalog uses no other module; no module uses Cart; Customization and Pricing do not use each other.
-- Allowed extra files (ADR-002 Amendment 2): `.gitignore`, `README.md`, `MANUAL_TESTS.md` at the root; `package.json` in `client/` and `server/`; `vite.config.js`, `index.html`, `src/main.jsx`, `vitest.config.js`, `server/.env.example`; per-module `index.js`, `catalogRepository.js`, `amountMultipliers.js`, `requestValidation.js`, `errorHandler.js`, `routes.js`, `seedProducts.js`, `seed.js`; small components, hooks, and `shared/` subfolders (`components`, `hooks`, `format`, `styles`).
+- Allowed extra files (ADR-002 Amendment 2): `.gitignore`, `README.md`, `MANUAL_TESTS.md` at the root; `package.json` in `client/` and `server/`; `vite.config.js`, `index.html`, `src/main.jsx`, `vitest.config.js`, `server/.env.example`; per-module `index.js`, `catalogRepository.js`, `amountMultipliers.js`, `requestValidation.js`, `errorHandler.js`, `routes.js`, `seedProducts.js`, `seed.js`; small components, hooks, and `shared/` subfolders (`components`, `hooks`, `format`, `styles`). Also `client/src/modules/catalog/cardImages.js` for the decorative browse-card photo URLs (ADR-005 Amendment 3).
 - Project documents (ADR-002 Amendment 4): `plan.md` at the root; `docs/workflow-evidence.md`, `docs/contribution-log.md` and `docs/final-report.md`. Commit each meaningful change to `plan.md` on its own, with its version number at the top, because the Git history is the plan history. These documents record the plan and the process and never override `PRD.md`, `architecture.md` or the ADRs. Put no code, tests, data or configuration in `docs/`.
 - The workspace itself is the project root; do not create a nested `coffee-craft/` folder. The fixed explanation text lives in `client/src/modules/catalog/optionExplanations.js`. `routes.js`, `requestValidation.js`, `errorHandler.js`, and controllers sit in `server/src/api/`. File names are `<module>Service.js` (server), `db/connection.js`, `db/productModel.js`, `db/seedProducts.js`, `db/seed.js`, `config/index.js` (see ADR-002 Amendment 2).
 - Do not add new top-level folders (other than `docs/`, ADR-002 Amendment 4) or new modules.
@@ -296,6 +297,11 @@ Error handling is **not** a sixth functional module. Handle operation outcomes c
 - Do not access MongoDB or any backend database directly from the frontend.
 - Keep database access on the backend.
 - Do not introduce GraphQL, WebSockets, message brokers, or another API style without a new human-approved architectural decision.
+- **Read-only display services (ADR-005 Amendment 3):** the browser may load only these from outside the application, for display only:
+  - **Google Fonts** (Playfair Display for headings, Inter for body text), through one `<link>` in `client/index.html` with `display=swap` and `referrerpolicy="no-referrer"`. The CSS names fallback fonts, so every screen stays readable without them.
+  - **Unsplash** photos on the browse cards, as fixed `images.unsplash.com` URLs in `client/src/modules/catalog/cardImages.js`. Each URL sits next to its Unsplash page. Images use `referrerpolicy="no-referrer"` and `loading="lazy"`, inside a fixed image area that keeps the layout when an image fails.
+- The photos are **decorative, not Product information** (PRD 13.1 has no product images). Do not store their URLs in MongoDB or send them through the API. Use generic `alt` text (for example "Roasted coffee beans"), never "a picture of {Product}".
+- No request to these services carries application data (Cart, selections, filters, identifiers). No other external service, CDN script, analytics or tracking is allowed. The app must work completely when they cannot be reached; only the look may change.
 
 ### 6.2 Backend module communication
 
@@ -384,7 +390,7 @@ Reconciliation is defined: on every Cart check the server returns the current pr
 - Implement validation, pricing, availability, and Cart-check rules exactly as in the PRD. All three of them live only on the server.
 - Do not add Product options, rules, or fields that are not in the PRD.
 - Keep errors understandable at the API boundary and avoid leaking internal implementation details.
-- Do not add external integrations or separate services.
+- Do not add external integrations or separate services. The read-only display services in ADR-005 Amendment 3 (Google Fonts, Unsplash) are loaded by the browser only; the server uses no external service.
 
 ---
 
@@ -542,7 +548,7 @@ A human team decision is required before:
 - Changing the MERN stack or adding another framework/database/runtime.
 - Changing MongoDB or Local Storage responsibilities, or moving a business rule from the server to the browser.
 - Moving Cart persistence to the backend or adding cross-device synchronization.
-- Changing REST/JSON communication or introducing external integrations.
+- Changing REST/JSON communication, or introducing external integrations or external services other than the read-only display services in ADR-005 Amendment 3. This includes adding another font, image or CDN source, or using those services for anything but display.
 - Adding or changing the five approved module boundaries or the dependency directions in section 3.
 - Adding checkout, payment, orders, delivery, accounts/login, admin, or inventory-management features.
 - Changing any final PRD rule (pricing, availability, validation, Cart, filters), the sample catalogue, or a message text.
@@ -569,7 +575,7 @@ Before considering a task complete, verify:
 - [ ] Rules, prices, and messages match the final PRD exactly, and tests use the PRD worked examples.
 - [ ] Validation, pricing, and availability are decided only on the server; the browser only shows results.
 - [ ] Only the four approved API operations are used; the project structure in section 3 is followed.
-- [ ] No excluded feature, external integration, framework, or dependency was added.
+- [ ] No excluded feature, external integration, framework, or dependency was added (beyond ADR-005 Amendment 3 and ADR-002 Amendment 5).
 - [ ] Tests/checks were run where available, and limitations are reported.
 - [ ] Any unresolved decision is clearly raised to the human team.
 

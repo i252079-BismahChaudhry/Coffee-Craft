@@ -100,7 +100,7 @@ Additional architectural constraints from the ADRs:
 - Cart Local Storage is browser-local: same-browser reload persistence only; no cross-device synchronization.
 - React communicates with Express through REST APIs using JSON.
 - Backend modules communicate through internal service/function calls.
-- No external services are integrated.
+- No external services are integrated, apart from the read-only display services in ADR-005 Amendment 3 (Google Fonts and decorative Unsplash photos), which the browser loads for display only.
 - The frontend must not connect directly to MongoDB.
 - The server is the only place where validation, pricing, and availability rules run (ADR-006).
 
@@ -291,9 +291,16 @@ Cart Local Storage holds, per line: a line identifier, the Product identifier an
 
 ## 9. External Systems and Integrations
 
-**No external services or integrations are included in the current scope.**
+**No external business services or integrations are included in the current scope.** The only exception is the read-only display services in ADR-005 Amendment 3, which the browser loads for display only:
 
-The application uses its approved internal stack and data storage arrangement. In particular:
+| Service | Used for | Where | If it cannot be reached |
+|---|---|---|---|
+| Google Fonts | Playfair Display (headings), Inter (body text) | One `<link>` in `client/index.html` (`display=swap`, `referrerpolicy="no-referrer"`) | Fallback fonts named in the CSS; every screen stays readable |
+| Unsplash | Decorative coffee photos on the browse cards. They are not Product information: PRD 13.1 has no product images. | Fixed URLs in `client/src/modules/catalog/cardImages.js` (`referrerpolicy="no-referrer"`, `loading="lazy"`) | The card keeps its image area; nothing else changes |
+
+These services receive only the ordinary request for a font or image file. No Cart contents, selections, filter values or identifiers are sent, and the server does not use them. The application collects no personal data (BR-20). Lucide React icons are an npm package bundled into the client (ADR-002 Amendment 5), not an external service.
+
+Apart from that exception, the application uses its approved internal stack and data storage arrangement. In particular:
 
 - No external inventory service or inventory-management integration is included.
 - No external catalogue service is selected.
@@ -303,7 +310,7 @@ The application uses its approved internal stack and data storage arrangement. I
 
 Availability is a status stored in the catalogue and maintained by the catalogue maintainer outside the application (PRD BR-08, BR-09). This is not an inventory integration and not an admin panel.
 
-Any future external integration or change to the communication model requires a new human/team architectural decision and corresponding ADR update.
+Any future external integration, any other external service (including another font, image or CDN source), or any change to the communication model requires a new human/team architectural decision and corresponding ADR update.
 
 ## 10. System Constraints and Scope Boundaries
 
@@ -398,13 +405,13 @@ flowchart TB
 The six accepted ADRs are the authority for the architectural decisions consolidated here. Relative links assume `architecture.md` is located at the project root alongside the `ADR/` directory.
 
 1. [ADR-001 — Architecture Style](ADR/ADR-001-architecture-style.md) — Accepted Modular Monolith.
-2. [ADR-002 — Technology Stack](ADR/ADR-002-technology-stack.md) — Accepted MERN stack.
+2. [ADR-002 — Technology Stack](ADR/ADR-002-technology-stack.md) — Accepted MERN stack; Amendment 5 adds Lucide React icons (client).
 3. [ADR-003 — Data Persistence](ADR/ADR-003-data-persistence.md) — MongoDB catalogue data and Browser Local Storage Cart persistence.
 4. [ADR-004 — Component Boundaries](ADR/ADR-004-component-boundaries.md) — Accepted five functional modules and their responsibilities.
-5. [ADR-005 — Communication and Integration](ADR/ADR-005-communication-and-integration.md) — REST/JSON frontend-backend communication, internal function calls, no external integration; Amendment 1 lists the API operations; Amendment 2 is the full API contract.
+5. [ADR-005 — Communication and Integration](ADR/ADR-005-communication-and-integration.md) — REST/JSON frontend-backend communication, internal function calls, no external integration; Amendment 1 lists the API operations; Amendment 2 is the full API contract; Amendment 3 allows read-only display services (Google Fonts, Unsplash) for the UI.
 6. [ADR-006 — Responsibility Split and Cart Revalidation](ADR/ADR-006-responsibility-split-and-cart-revalidation.md) — the server applies all business rules; the browser holds state; a stateless Cart check rechecks availability and prices.
 
-ADR-002, ADR-003, ADR-004, and ADR-005 each end with an **Amendment 1 (19 November 2026)** that records supporting tools, final PRD effects, module placement, and API operations. ADR-002 and ADR-005 also have an **Amendment 2** (project set-up details; full API contract) that came out of the validation run described in the process evidence.
+ADR-002, ADR-003, ADR-004, and ADR-005 each end with an **Amendment 1 (19 November 2026)** that records supporting tools, final PRD effects, module placement, and API operations. ADR-002 and ADR-005 also have an **Amendment 2** (project set-up details; full API contract) that came out of the validation run described in the process evidence. ADR-002 Amendments 3 to 5 record default values, the D4 project documents and Lucide React icons; ADR-005 Amendment 3 records the read-only display services for the UI.
 
 ---
 

@@ -188,3 +188,45 @@ This amendment closes the questions found when the context was tested with a fre
 - **Unknown paths and bad bodies:** an unknown `/api/...` path returns 404 `NOT_FOUND`; a malformed JSON body returns 400 `BAD_REQUEST` (both through `errorHandler.js`; they are not new endpoints).
 - **Controllers:** the quote controller may contain one line of orchestration: call Pricing only when `valid` is true. All rules stay in the modules.
 
+---
+
+## Amendment 3 — 21 November 2026: Read-Only External Services for the User Interface
+
+**Status:** Accepted for the Deliverable 4 UI work. Like any change to an Accepted ADR, it needs the agreement of all three team members (AGENTS.md section 16).
+
+**Status of the original decision:** unchanged for everything that carries application data. REST with JSON between React and Express; internal function calls between modules; no external catalogue, inventory, payment or other business service. This amendment narrows the original rule "no external services" for **presentation only**.
+
+**Context:** For the D4 submission the team wants a more finished look: proper typography, pictures on the browse cards, and icons. The original decision allows no external service at all, so loading fonts or pictures from outside the application had no approved place.
+
+**Decision:** the browser may load the following, for display only.
+
+| # | What | Kind | Allowed use | Rules |
+|---|---|---|---|---|
+| 1 | **Google Fonts**: Playfair Display (headings) and Inter (body text) | External, read-only (font CSS from `fonts.googleapis.com`, font files from `fonts.gstatic.com`) | One `<link>` in `client/index.html` | Use `display=swap` and `referrerpolicy="no-referrer"`. The CSS must name fallback fonts (a serif for headings, the system sans-serif for body text), so every screen stays readable when the fonts cannot be loaded. |
+| 2 | **Unsplash** coffee photographs on the browse cards | External, read-only (fixed image URLs on `images.unsplash.com`) | `<img>` elements on the Product cards only | Fixed URLs kept as display data in `client/src/modules/catalog/cardImages.js` (like `optionExplanations.js`), not in MongoDB and not in the API. Use `referrerpolicy="no-referrer"` and `loading="lazy"`. The card keeps a fixed image area with a background colour, so the layout does not change and no information is lost when an image fails. Use photos under the Unsplash License and record each photo's Unsplash page next to its URL. |
+| 3 | **Lucide React** icons | **Not an external service.** An npm package bundled into the client by Vite; it makes no network request at runtime. | Icons next to existing text, e.g. in the navigation bar and on buttons | It is a new client dependency, approved in ADR-002 Amendment 5. It is **not installed yet** (`client/package.json`, 21 Nov 2026). Icons are `aria-hidden="true"` and never replace a text label (NFR-06). |
+
+**Limits:**
+- Nothing is sent to these services except the ordinary request for the file. No Cart contents, selections, filter values, identifiers or other application data are added to any request. With `referrerpolicy="no-referrer"`, the page address (which holds the filter choices, PRD 4.2) is not sent either.
+- No other external service, CDN script, analytics, tracking or advertising is allowed by this amendment.
+- The application must still work completely without these services: offline at the demo, blocked by the network, or slow. Only the look changes (fallback fonts, empty image areas). Every flow, message and status stays as specified in the PRD.
+- The server is not changed. MongoDB, the Product record (PRD 13.1) and the four API operations (Amendments 1 and 2) stay exactly as they are.
+
+**Privacy (BR-20, NFR-07):** the application itself still collects no personal data, keeps no accounts and adds no tracking, and Local Storage holds only the Cart. The visitor's browser does contact Google and Unsplash, and those requests carry what every web request carries (IP address and browser details), which those services may log under their own policies. The team accepts this for the demo. If it is not acceptable later, the fonts can be self-hosted and the photos removed, with no change to the application's behaviour.
+
+**Relation to the PRD:** PRD 13.1 says "The sample catalogue has no product images", and the PRD forbids inventing Product information (BR-18, EC-03). This amendment does **not** change that. The Unsplash photos are **decorative illustrations, not Product information**. The same kind of photo may appear for several Products, and it never claims to show the actual Product. The `alt` text describes the photo generically (for example "Roasted coffee beans"), never as "a picture of {Product}". If the team wants real Product images as Product data, that needs a new PRD version (PRD 15 change control), then a change to the Product record.
+
+**Alternatives considered:**
+
+| Alternative | Reason not selected |
+|---|---|
+| Keep no external services (system fonts, no photos) | Fully within the original decision, but does not meet the team's D4 presentation goal. It remains the fallback whenever the services cannot be reached. |
+| Self-host the font files and photos in `client/` | No third-party requests, but adds binary asset files that ADR-002 Amendment 2 does not list. Can be chosen later without changing behaviour. |
+| Store image URLs in the Product records in MongoDB | Rejected: that would make them Product data, which PRD 13.1 excludes. |
+
+**Consequences:**
+- `client/index.html` gets the Google Fonts `<link>`, the browse cards get decorative `<img>` elements, and the CSS gets fallback fonts and a fixed image area.
+- `architecture.md` (section 3 constraints, section 9 and the ADR index) and AGENTS.md (sections 3, 6.1, 9, 16 and 17) point to this amendment (updated 21 November 2026).
+- ADR-002 Amendment 5 lists Lucide React as an approved client dependency.
+- Manual tests need a step that runs the main flow with the network blocked (DevTools → Network → Offline, apart from the local server), to show that the app still works without the services.
+
