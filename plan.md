@@ -1,8 +1,8 @@
 # Coffee Craft — Plan
 
-**Version:** v1.10
+**Version:** v2.1
 
-**Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11) is Done: every check passed and all `docs/` entries are complete.
+**Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11) is Done: every check passed and all `docs/` entries are complete. S-12 (Accessories page, instructor addition after D4) is Done.
 
 > This plan records the build order and progress (ADR-002 Amendment 4). It does not add or change requirements, rules or architecture. If it disagrees with `PRD.md`, `architecture.md` or an Accepted ADR, those decide, and the difference is raised with the team. The Git history of this file is the plan history.
 
@@ -73,6 +73,7 @@ Priority: **P1** means the slice is needed for the main task (find, understand, 
 | 9 | S-09 Edit Cart Line | P1 | S-04, S-06, S-07 | BR-13, BR-16 (edit and merge), EC-14, AC-AV-02, AC-AV-05, Example 7 | Done |
 | 10 | S-10 UI design improvement (D4) | P2 | S-01 to S-09 | NFR-01, NFR-04, NFR-06; ADR-002 Amendments 5 and 6; ADR-005 Amendment 3 | Done |
 | 11 | S-11 Final validation | P1 | S-01 to S-10 | PRD 15, PRD 9.5, NFR-01 to NFR-07, Gate 5 | Done |
+| 12 | S-12 Accessories page (instructor addition) | P1 | S-01 to S-10 | Accessories browse and cart | Done |
 
 Dependency order: S-01 → S-02 → (S-03, S-04) → S-05 → S-06 → S-07 → S-09. S-08 needs S-02 and S-04. S-10 restyles every screen after S-09. S-11 comes last.
 
@@ -215,6 +216,18 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
   - The selected NFRs are measured and recorded.
   - No critical failure is left open.
 
+#### S-12 Accessories page (instructor addition) — P1 — Done
+- **Order / depends on:** 12 / S-01 to S-10. Instructor-directed addition after D4; recorded in PRD v1.2 (3.1, FR-11, FR-12, 6.8, EC-23, EC-24, 9.6, 10.4) and in ADR-002 Amendment 7, ADR-003 Amendment 2, ADR-004 Amendment 2, ADR-005 Amendment 4 and ADR-006 Amendment 1.
+- **Scope:**
+  - `/accessories`, after the "Accessories Collection" reference design: hero with a team image, category tabs (All, Mugs & Cups, Brewing Tools, Grinders, Kettles, Scales, Gift Sets), a sort (Featured, Price: Low to High, Price: High to Low) and a grid of the twelve accessories in PRD 6.8.
+  - `GET /api/accessories` (`server/src/routes/accessories.js`), the `Accessory` model (`server/src/models/Accessory.js`, collection `accessories`), the separate `accessories` server module, and `server/seedAccessories.js` (`npm run seed:accessories`).
+  - Photos: free Unsplash photos credited in the seed file, and team images in `client/public/images/` (the hero and A2, A3, A4, A7, A8, A10, A12).
+  - "Add to Cart" adds an accessory line (`type: "accessory"`, with its photo) to the same Cart in Local Storage, without a server check; the same accessory adds 1 to its line (max 10); at most 20 lines.
+  - The Cart shows accessory lines with photo, name, price per item, Cart Quantity, line total and Remove. Only coffee lines go to `POST /api/cart/check`; the subtotal is the server's coffee subtotal plus the accessory line totals.
+  - "Accessories" link in the navigation bar; the Cart count includes accessory quantities.
+- **Acceptance criteria:** PRD 9.6 (AC-AC-01 to AC-AC-04); manual steps AC-1 to AC-6 in `MANUAL_TESTS.md`; all prior tests pass (server 115, client 107), plus the new tests.
+- **Evidence:** server 118/118, client 121/121, build passes (21 Nov 2026). Manual steps AC-1 to AC-6 not yet recorded in the "Results" table.
+
 ---
 
 ## 4. Next Steps
@@ -244,3 +257,5 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 | v1.8 | 21 Nov 2026 | ADR check: ADR-002 Amendments 4 to 6 and ADR-005 Amendment 3 recorded as agreed by all three members; the hero image size accepted for the demo (ADR-002 Amendment 6); a reading note added to ADR-001 (its "open"/"pending" text is superseded by PRD v1.1); the ADR-002 to ADR-005 reading notes point to PRD v1.1; dates removed from the amendment headings. Added a demo rehearsal step (Next Steps 6). |
 | v1.9 | 21 Nov 2026 | S-11 Done: all three members completed their entries in `docs/workflow-evidence.md` and `docs/contribution-log.md`. Next Step 5 marked Done. |
 | v1.10 | 21 Nov 2026 | `docs/workflow-evidence.md` and `docs/contribution-log.md` corrected to the Git history at the team's request: S-02 and S-08 led by Bismah, S-05 to S-07 by Hafza; six Products; Taste Information fields as in the PRD; commits, PRs and test results restored. |
+| v2.0 | 21 Nov 2026 | S-12 added: Accessories page (mugs, brewing tools, grinders, kettles, scales, gift sets) — instructor-directed addition after D4 completion. |
+| v2.1 | 21 Nov 2026 | S-12 recorded in PRD v1.2 and the ADR amendments (ADR-002 A7, ADR-003 A2, ADR-004 A2, ADR-005 A4, ADR-006 A1); `architecture.md` and `AGENTS.md` updated; scope now follows the Accessories reference design with team photos and Cart thumbnails. |

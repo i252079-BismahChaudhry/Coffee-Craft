@@ -130,3 +130,17 @@ The decision also respects the project boundary:
 4. **Reading the Cart:** data from Local Storage is untrusted. If it is missing, damaged, or unreadable, the Cart starts empty and the user is told (EC-18).
 5. **Not persisted:** Customization selections that are not yet in the Cart are kept in memory only (PRD 4.2 and BR-19); they return to defaults after a reload.
 6. **Limits:** Cart Quantity 1 to 10 per line, at most 20 lines (BR-16, EC-20).
+
+---
+
+## Amendment 2 — 21 November 2026: Accessories Data and Accessory Cart Lines (S-12)
+
+**Status:** Accepted, 21 November 2026; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
+
+**Decision:**
+1. **MongoDB:** a second collection, `accessories`, holds the twelve accessories (PRD 6.8, 13.4). It is separate from `products`; the Product catalogue is unchanged.
+2. **Local Storage:** the same key `coffeeCraftCart` also holds accessory lines: `{ lineId, accessoryId, name, price, cartQuantity, type: "accessory", imageUrl }`. Coffee lines keep their format (no `type`, or `type: "coffee"`). `imageUrl` may be missing or null in older lines; the Cart then shows an icon.
+3. **Reading the Cart:** an accessory line is checked like a coffee line (EC-18): a damaged accessory line makes the whole saved Cart unreadable.
+4. **Price snapshot:** an accessory line keeps the price shown when it was added; it is not rechecked (PRD BR-25).
+
+**Consequences:** the Cart limits (Cart Quantity 1 to 10, at most 20 lines) count coffee and accessory lines together.

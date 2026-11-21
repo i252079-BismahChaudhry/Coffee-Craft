@@ -15,6 +15,7 @@ import NotFoundPage from '../shared/components/NotFoundPage.jsx';
 import CoffeeLeaf from '../shared/components/CoffeeLeaf.jsx';
 import HomePage from './pages/HomePage.jsx';
 import CustomizationPage from './pages/CustomizationPage.jsx';
+import AccessoriesPage from './pages/AccessoriesPage.jsx';
 
 export default function App() {
   return (
@@ -53,6 +54,9 @@ export default function App() {
               <NavLink to="/" end className="site-header__link">
                 Home
               </NavLink>
+              <NavLink to="/accessories" className="site-header__link">
+                Accessories
+              </NavLink>
               <NavLink to="/cart" className="site-header__cart">
                 <ShoppingBag className="icon" aria-hidden="true" />
                 Cart
@@ -72,6 +76,8 @@ export default function App() {
             {/* app/ composes the modules: the Cart gets the decorative card photo as a prop,
                 because cart does not import catalog (AGENTS.md section 3, ADR-005 Amendment 3). */}
             <Route path="/cart" element={<CartScreen lineImage={cardImageFor} lineImageAlt={CARD_IMAGE_ALT} />} />
+            {/* S-12: cups and coffee equipment (instructor-directed addition). */}
+            <Route path="/accessories" element={<AccessoriesPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>

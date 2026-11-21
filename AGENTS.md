@@ -6,9 +6,9 @@ This file gives future AI coding agents practical instructions for working on Co
 
 **Before making any code change, read:**
 
-1. `PRD.md` — the final validated PRD (Version 1.1): requirements, business rules, sample catalogue, worked examples, edge cases, and acceptance criteria.
+1. `PRD.md` — the final validated PRD (Version 1.2): requirements, business rules, sample catalogue, worked examples, edge cases, and acceptance criteria.
 2. `architecture.md` — the consolidated architecture.
-3. All six Accepted ADRs in `ADR/` (ADR-002 to ADR-005 each end with an Amendment 1 that you must also read):
+3. All six Accepted ADRs in `ADR/` (ADR-002 to ADR-005 each have an Amendment 1, and several ADRs have later amendments; read them all):
    - `ADR-001-architecture-style.md`
    - `ADR-002-technology-stack.md`
    - `ADR-003-data-persistence.md`
@@ -32,6 +32,7 @@ The current customer journey covers:
 - Configuring supported Product options.
 - Viewing the configured price.
 - Adding valid, available configured items to the Cart, managing the Cart, and rechecking availability and prices.
+- Browsing accessories (cups, brewing tools, grinders, kettles, scales, gift sets) and adding them to the same Cart (PRD v1.2, section 6.8).
 
 The approved prototype reference flow is:
 
@@ -56,7 +57,7 @@ The architecture is governed by the six Accepted ADRs (with their amendments). `
 
 ### 2.2 PRD status
 
-The PRD is **final (Version 1.1)**. Every business rule in it is decided and must be implemented exactly as written:
+The PRD is **final (Version 1.2)**. Every business rule in it is decided and must be implemented exactly as written:
 
 - Filters (BR-21), option validation (BR-14), pricing (BR-15), availability (BR-08 to BR-13), Cart rules (BR-16, BR-17, BR-19), product data rules (BR-18, BR-22), and the NFR targets (NFR-01 to NFR-07).
 - The sample catalogue in PRD section 6.5 is the catalogue to seed into MongoDB. The worked examples in PRD section 9.1 are the expected values for tests.
@@ -125,6 +126,7 @@ coffee-craft/
   client/                      React app (Vite)
     src/
       app/                     App shell and routes (React Router), "Page not found"
+        pages/                 Composed screens, including AccessoriesPage.jsx/.css and accessorySort.js (S-12)
       modules/
         catalog/               Browse, Product, Taste Information, Product Details screens
         filtering/             Filter panel
@@ -133,29 +135,34 @@ coffee-craft/
         cart/                  Cart screens, Cart state, Local Storage service
       services/api/            REST calls only (no business logic)
       shared/                  Shared UI components and currency formatting (Rs.)
+    public/images/             Team images served as they are (Accessories hero, accessory photos) (ADR-002 Amendment 7)
   server/
+    seedAccessories.js         Seeds and exports the twelve accessories (npm run seed:accessories)
     src/
       app.js  server.js
       api/                     Routes and controllers (thin)
+      routes/accessories.js    GET /api/accessories (ADR-005 Amendment 4)
+      models/Accessory.js      Accessory model, collection "accessories" (ADR-003 Amendment 2)
       modules/
         catalog/  filtering/  customization/  pricing/  cart/     (each module: service file(s))
+        accessories/           Separate accessories module (ADR-004 Amendment 2)
       db/                      Mongoose connection, Product model, seed script (six-Product catalogue)
       config/
     tests/
 ```
 
 Rules for this structure:
-- Client module folders and server module folders use the same five names.
+- Client module folders and server module folders use the same five names. The server also has the separate `accessories` module (ADR-004 Amendment 2); the client has no accessories module (the page is in `app/pages/`, accessory lines belong to `cart`).
 - Business rules (validation, pricing, availability) exist **only** in `server/src/modules/`. Client `pricing/` and `customization/` folders display results and hold state; they do not decide validity or calculate prices.
 - `api/` routes and controllers only parse the request, call module services, and return the response. They contain no business rules.
 - Server module dependencies: Cart may use Customization, Pricing, and Catalog; Customization, Pricing, and Filtering may use Catalog; Catalog uses no other module; no module uses Cart; Customization and Pricing do not use each other.
 - Allowed extra files (ADR-002 Amendment 2): `.gitignore`, `README.md`, `MANUAL_TESTS.md` at the root; also `Architecture_Process_Evidence.md` at the root (the Deliverable 3 process record, approved by the team on 21 Nov 2026; `architecture.md` and ADR-005 Amendment 2 refer to it); `package.json` in `client/` and `server/`; `vite.config.js`, `index.html`, `src/main.jsx`, `vitest.config.js`, `server/.env.example`; per-module `index.js`, `catalogRepository.js`, `amountMultipliers.js`, `requestValidation.js`, `errorHandler.js`, `routes.js`, `seedProducts.js`, `seed.js`; small components, hooks, and `shared/` subfolders (`components`, `hooks`, `format`, `styles`). Also `client/src/modules/catalog/cardImages.js` for the decorative Unsplash photo URLs (ADR-005 Amendment 3), and `client/src/app/pages/home-hero.jpeg`, the bundled Home hero image (ADR-002 Amendment 6).
 - Project documents (ADR-002 Amendment 4): `plan.md` at the root; `docs/workflow-evidence.md`, `docs/contribution-log.md` and `docs/final-report.md`. Commit each meaningful change to `plan.md` on its own, with its version number at the top, because the Git history is the plan history. These documents record the plan and the process and never override `PRD.md`, `architecture.md` or the ADRs. Put no code, tests, data or configuration in `docs/`.
 - The workspace itself is the project root; do not create a nested `coffee-craft/` folder. The fixed explanation text lives in `client/src/modules/catalog/optionExplanations.js`. `routes.js`, `requestValidation.js`, `errorHandler.js`, and controllers sit in `server/src/api/`. File names are `<module>Service.js` (server), `db/connection.js`, `db/productModel.js`, `db/seedProducts.js`, `db/seed.js`, `config/index.js` (see ADR-002 Amendment 2).
-- Do not add new top-level folders (other than `docs/`, ADR-002 Amendment 4) or new modules.
+- Do not add new top-level folders (other than `docs/`, ADR-002 Amendment 4) or new modules beyond `accessories` (ADR-004 Amendment 2).
 - Client modules may import only from `shared/`, `services/api/`, and their own folder, with one exception: `cart` may import `customization` and `pricing` display components (editing a line opens Customization). `app/` is the only place that composes everything: screens that need parts from several modules live in `app/pages/` and pass data as props (for example the Customization screen shows the price from `pricing` and the Cart Quantity control and Add to Cart button from `cart`). The Cart Quantity control belongs to the `cart` module; the quote hook belongs to `customization`. Client code never imports from the server.
-- Each server module is used by other modules only through its `index.js`; only `catalogRepository.js` imports the Mongoose model.
-- Routes: `/` Home and Coffee Selection (Product list with filters), `/products/:productId`, `/products/:productId/customize` (with `?lineId=` to edit a Cart line), `/products/:productId/taste`, `/products/:productId/details`, `/cart`, and `*` for "Page not found".
+- Each server module is used by other modules only through its `index.js`; only `catalogRepository.js` imports the Product model, and only `accessoryRepository.js` imports the Accessory model.
+- Routes: `/` Home and Coffee Selection (Product list with filters), `/accessories` (S-12), `/products/:productId`, `/products/:productId/customize` (with `?lineId=` to edit a Cart line), `/products/:productId/taste`, `/products/:productId/details`, `/cart`, and `*` for "Page not found".
 
 ---
 
@@ -172,6 +179,7 @@ Work only on the requested part of the current browsing-to-Cart flow:
 - Configured-price display.
 - Cart addition and review.
 - Same-browser Cart persistence after reload.
+- Accessories: browse by category, sort, and add to the Cart (PRD v1.2, FR-11, FR-12).
 
 ### 4.2 Explicitly out of scope
 
@@ -282,6 +290,12 @@ Keep these terms distinct:
 
 Do not treat Cart addition as an order or purchase confirmation.
 
+### 5.6a Accessories (PRD v1.2, ADR-004 Amendment 2)
+
+**Owns (server):** the accessory list from the `accessories` collection (`GET /api/accessories`). It uses no other module and no module uses it.
+
+**Browser:** the Accessories page (`app/pages/AccessoriesPage.jsx`) shows the list, the category tabs and the sort. The `cart` module owns accessory lines: adding (the same accessory adds 1, at most 10), Cart Quantity, removal and display. Accessory lines are not sent to `POST /api/cart/check`; their line total is price × Cart Quantity, added to the server's coffee subtotal (PRD BR-24, BR-25; ADR-006 Amendment 1). Accessories are not Products: never give them Bean Type, Roast Level, grind, Amount or customization.
+
 ### 5.6 Error handling is cross-cutting
 
 Error handling is **not** a sixth functional module. Handle operation outcomes clearly across the frontend, API boundary, and relevant modules while preserving the five approved module boundaries.
@@ -320,7 +334,7 @@ Follow existing API conventions when they are present. For new API work:
 - Use appropriate HTTP status codes for success, client errors, and server errors.
 - Keep route/controller handling focused on the API boundary; delegate business responsibility to the relevant module.
 - Keep request and response contracts consistent across related endpoints.
-- Follow the full API contract in ADR-005 Amendment 2 (field names, values, problem codes, statuses) and use only the four operations in ADR-005 Amendment 1 (`GET /api/products`, `GET /api/products/:productId`, `POST /api/configurations/quote`, `POST /api/cart/check`). Invalid or unavailable configurations are a normal 200 answer with a list of problems; malformed requests return 400, unknown Products 404, server failures 500, with a JSON error body `{ "error": { "code", "message" } }`. Do not add other endpoints, an API version prefix, or a different response shape without approval.
+- Follow the full API contract in ADR-005 Amendment 2 (field names, values, problem codes, statuses) and use only the five operations in ADR-005 Amendments 1 and 4 (`GET /api/accessories` is the fifth; `GET /api/products`, `GET /api/products/:productId`, `POST /api/configurations/quote`, `POST /api/cart/check`). Invalid or unavailable configurations are a normal 200 answer with a list of problems; malformed requests return 400, unknown Products 404, server failures 500, with a JSON error body `{ "error": { "code", "message" } }`. Do not add other endpoints, an API version prefix, or a different response shape without approval.
 - Do not return a success response when the underlying operation failed.
 - Do not expose database credentials, internal stack traces, or sensitive server details in API responses.
 
@@ -338,6 +352,7 @@ MongoDB stores **Product and catalogue information**.
 - Do not use MongoDB to introduce account, order, payment, delivery, or inventory-management data models.
 - Do not fabricate missing Product fields or catalogue values. The Product record fields are in PRD 13.1; mandatory fields are listed in PRD BR-18.
 - Seed the six-Product catalogue from PRD 6.5, including the seed availability (Decaf Smooth unavailable; Highland Single Origin Dark Roast unavailable).
+- MongoDB also holds the twelve accessories (PRD 6.8) in their own collection, `accessories` (ADR-003 Amendment 2), seeded with `npm run seed:accessories`. Their `imageUrl` is a free Unsplash photo (credited in `server/seedAccessories.js`) or a team image under `/images/` (ADR-005 Amendment 4).
 
 ### 7.2 Browser Local Storage
 
@@ -347,7 +362,8 @@ Browser Local Storage stores **Cart contents**.
 - Cart contents are not synchronized across devices or browsers.
 - The React frontend reads and writes browser Local Storage because it is browser-side storage.
 - The backend Cart module remains the logical Cart responsibility; it does not directly access browser Local Storage.
-- Persist per Cart line: line identifier, Product identifier and name, Bean Type, Roast Level, grind, Amount, Cart Quantity, and the configured package price shown when added (a snapshot only). The line identifier is `crypto.randomUUID()`; use one Local Storage key, `coffeeCraftCart`. Filter choices are kept in the page address, not in Local Storage.
+- Accessory lines use the same key: `{ lineId, accessoryId, name, price, cartQuantity, type: "accessory", imageUrl }` (ADR-003 Amendment 2); a damaged accessory line makes the saved Cart unreadable, like a coffee line.
+- Persist per coffee Cart line: line identifier, Product identifier and name, Bean Type, Roast Level, grind, Amount, Cart Quantity, and the configured package price shown when added (a snapshot only). The line identifier is `crypto.randomUUID()`; use one Local Storage key, `coffeeCraftCart`. Filter choices are kept in the page address, not in Local Storage.
 - Do not store passwords, authentication tokens, payment details, or other sensitive data in Local Storage.
 - Treat Local Storage as user-controlled and potentially missing, malformed, stale, or cleared.
 - Do not claim that restored Cart data proves current Product availability, reserves stock, or confirms an order.
@@ -365,7 +381,7 @@ Reconciliation is defined: on every Cart check the server returns the current pr
 - Keep Product Catalog, Filtering, Customization, Pricing, and Cart responsibilities clear in the frontend as well as the backend.
 - Do not put direct MongoDB access or database credentials in frontend code.
 - Use only the approved tools (section 3). Do not add a state library, CSS framework, UI component library, or other dependency without approval.
-- Never calculate a price or decide whether a configuration is valid or available in the browser. Show what the server returns.
+- Never calculate a coffee price or decide whether a configuration is valid or available in the browser. Show what the server returns. The only exception is accessory lines: their line total and their part of the subtotal (ADR-006 Amendment 1).
 - On the Customization screen, for a field with several supported options, show every option of that category; options missing from the Product's list are labelled "Not offered" and, if chosen, the server's message is shown and Add to Cart is blocked (PRD BR-14(i)). A field with one option is shown as fixed with no alternatives. The full category lists live in `optionExplanations.js` and are display text only.
 - "Save changes" on an edited Cart line first checks that one line with `POST /api/cart/check` (same `lineId`); only if it is `ok` does the line replace or merge (ADR-005 Amendment 2, rule 9).
 - Follow the default values in ADR-002 Amendment 3 (ports, collection name, saved-Cart format, test mocking).
@@ -502,7 +518,7 @@ If a test cannot be automated (components, layout, accessibility, usability), ad
 
 ## 14. Handling Missing or Unclear Requirements
 
-There are no proposed, pending, or open requirements in PRD v1.1. Section 10 of the PRD (including 10.3, the questions found during the build) records the decision for every earlier open question.
+There are no proposed, pending, or open requirements in PRD v1.2. Section 10 of the PRD (including 10.3, the questions found during the build, and 10.4, the accessories) records the decision for every earlier open question.
 
 If a task needs something that is not in the PRD, the architecture, or the ADRs:
 
@@ -575,7 +591,7 @@ Before considering a task complete, verify:
 - [ ] EC-08, EC-09, and EC-11 failure behavior does not produce false success.
 - [ ] Rules, prices, and messages match the final PRD exactly, and tests use the PRD worked examples.
 - [ ] Validation, pricing, and availability are decided only on the server; the browser only shows results.
-- [ ] Only the four approved API operations are used; the project structure in section 3 is followed.
+- [ ] Only the five approved API operations are used (ADR-005 Amendments 1 and 4); the project structure in section 3 is followed.
 - [ ] No excluded feature, external integration, framework, or dependency was added (beyond ADR-005 Amendment 3 and ADR-002 Amendment 5).
 - [ ] Tests/checks were run where available, and limitations are reported.
 - [ ] Any unresolved decision is clearly raised to the human team.

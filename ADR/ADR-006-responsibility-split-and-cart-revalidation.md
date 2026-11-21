@@ -71,3 +71,16 @@ Drivers: ASR-04 (validation), ASR-05 (pricing consistency), ASR-06 (availability
 - **PRD:** FR-05 to FR-10; BR-09 to BR-17, BR-19; EC-13, EC-14, EC-18, EC-19, EC-21; CON-04, CON-05, CON-07.
 - **ASRs:** ASR-04, ASR-05, ASR-06, ASR-07, ASR-10.
 - **Related ADRs:** ADR-001, ADR-003, ADR-004, ADR-005.
+
+---
+
+## Amendment 1 — 21 November 2026: Accessory Lines (S-12)
+
+**Status:** Accepted, 21 November 2026; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
+
+**Decision:** accessories have no business rule beyond their fixed price (PRD BR-23 to BR-25), so the browser handles accessory lines on its own:
+- they are added without a server check and are never sent to `POST /api/cart/check`;
+- their line total is price × Cart Quantity, and the Cart subtotal is the server's coffee subtotal plus the accessory line totals; these are the only price calculations in the browser;
+- a Cart with only accessory lines does not call the server and shows no readiness status.
+
+**Consequences:** every coffee rule (validation, pricing, availability, the Cart check) stays on the server exactly as before.
