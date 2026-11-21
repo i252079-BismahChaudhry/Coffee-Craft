@@ -2,7 +2,7 @@
 
 **Team:** Rabbia Akhtar (25i-2523), Bismah Chaudhry (25i-2079), Hafza Naz (25i-2086), Section SE-3C
 **Course:** SE-1001 Introduction to Software Engineering
-**Status of this report:** Draft. Parts marked **"To fill"** need results that have not been measured yet (`MANUAL_TESTS.md`, sections "Non-functional checks" and "Results"). They are left empty on purpose and must not be guessed.
+**Status of this report:** Draft. The measured results are in (`MANUAL_TESTS.md`, "Results", 21 Nov 2026). Still **"To fill"**: each member confirms their row in Section 7.
 
 > This report records the product and the process (ADR-002 Amendment 4). `PRD.md`, `architecture.md` and the ADRs decide; if this report disagrees with them, they win.
 
@@ -143,10 +143,10 @@ See section 2, "How the modules work together".
 | Automated tests | 222 passing (server 115, client 107) on `7ef0616` | `npx vitest run` in `server/` and `client/`; `docs/workflow-evidence.md` |
 | Boundary cases (BVA) | Cart Quantity 0/1/10/11, 20 versus 21 lines, merge 10 versus 11 all behave as the PRD says | `MANUAL_TESTS.md`, section "Equivalence partitions and boundary values" |
 | Exact message texts | Every PRD Appendix A text is used unchanged | Code search for each Appendix A text |
-| Response time (NFR-02: ≥ 95% of 20 actions within 2 s) | API part measured: 20 of 20 list and filter requests answered in 0.022 s or less (local server and MongoDB). **To fill:** the time in Chrome, including rendering | `MANUAL_TESTS.md` N-2 |
+| Response time (NFR-02: ≥ 95% of 20 actions within 2 s) | API part measured: 20 of 20 list and filter requests answered in 0.022 s or less (local server and MongoDB). In Chrome, including rendering: all 20 actions within 2 s (reported 21 Nov 2026; slowest time not recorded) | `MANUAL_TESTS.md` N-2 |
 | Privacy and security (NFR-07) | Passed: no secrets in the repository, `.env` not tracked, Local Storage holds only `coffeeCraftCart`, malformed input → 400 | `MANUAL_TESTS.md` N-4 (Results) |
-| Task completion (NFR-01: ≥ 4 of 5 first-time users) | **To fill** | `MANUAL_TESTS.md` N-1 |
-| Browsers (NFR-05: Chrome, Edge, Firefox) | **To fill** | `MANUAL_TESTS.md` N-3 |
+| Task completion (NFR-01: ≥ 4 of 5 first-time users) | 5 of 5 completed without help (reported 21 Nov 2026) | `MANUAL_TESTS.md` N-1 |
+| Browsers (NFR-05: Chrome, Edge, Firefox) | Main flow passes in all three (reported 21 Nov 2026) | `MANUAL_TESTS.md` N-3 |
 
 ### 5.7 Scalability and feasibility
 - **Feasible at the target size:** the PRD target is up to 50 Products and 5 simultaneous users on a laptop (NFR-02). One Express process with a small MongoDB collection is enough.
