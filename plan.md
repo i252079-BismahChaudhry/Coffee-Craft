@@ -1,8 +1,8 @@
 # Coffee Craft — Plan
 
-**Version:** v1.1
+**Version:** v1.2
 **Date:** 21 November 2026
-**Status:** All nine slices (S-01 to S-09) are Done and merged into `main`.
+**Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is on `main`, and its manual checks are not yet run. Final validation (S-11) is in progress.
 
 > This plan records the build order and progress (ADR-002 Amendment 4). It does not add or change requirements, rules or architecture. If it disagrees with `PRD.md`, `architecture.md` or an Accepted ADR, those decide, and the difference is raised with the team. The Git history of this file is the plan history.
 
@@ -47,6 +47,10 @@ None of these changes a PRD rule. They are choices made in the code where the PR
 | OI-4 | "Edit" is shown on a `no_longer_offered` line, but the Product no longer exists, so the edit opens "Page not found". BR-17 keeps the line "for edit or removal". | Edit is hidden on these lines; only Remove is shown. | S-09 | Decided 21 Nov 2026: hide Edit on these lines; PRD v1.1 BR-17 (D3-OI-4) |
 | OI-5 | `MANUAL_TESTS.md` has no timing procedure for NFR-02 (20 actions within 2 seconds), which AGENTS.md 13 requires. The NFR-01 test with five users and the NFR-05 browser runs are not recorded in the repository either. | Not yet recorded. | All | Open: add the steps and record the results before the demo |
 | OI-6 | The order of the merges differs from the planned order. S-03 was merged before S-02's final fix (PR #2 then PR #3). | S-02's fix (`a0824ac`) resolved the conflict. No functional effect. | S-02, S-03 | Closed (recorded only) |
+| OI-7 | The `refrence image/` folder (one 1.7 MB PNG) is committed at the root. AGENTS.md section 3 allows no such folder, and ADR-002 Amendment 6 says it "is not part of the repository". | The folder is on `main` (`0169511`). | S-10 | Open: remove it from Git (`git rm -r --cached "refrence image"`) or record a decision |
+| OI-8 | ADR-005 Amendment 3 requires each Unsplash photo's page to be recorded next to its URL, and ADR-002 Amendment 6 asks the team to confirm the source and licence of `home-hero.jpeg`. | `cardImages.js` says the pages are "still to be recorded"; the hero image source is not recorded. | S-10 | Open: record the Unsplash pages and the hero image source |
+| OI-9 | The S-10 commits went straight to `main` with no slice branch or PR (A-5), and two of them have the same message. | Commits `0169511`, `82149c1`, `7ef0616` on `main`. All automated tests still pass (115 + 107). | S-10 | Closed (recorded only) |
+| OI-10 | `npm install` changed `lucide-react` in `client/package.json` and `package-lock.json` from `1.77.0` to `^1.77.0` (not committed). ADR-002 Amendment 5 requires an exact version. | Change only in the working copy. | S-10 | Open: discard it (`git checkout -- client/package.json client/package-lock.json`) |
 
 ---
 
@@ -67,8 +71,10 @@ Priority: **P1** means the slice is needed for the main task (find, understand, 
 | 7 | S-07 Cart Availability Recheck | P1 | S-05, S-06 | FR-10, BR-11, BR-12, BR-17, AC-10, AC-AV-02, AC-CA-06, EC-13, EC-19, EC-21, Examples 7 and 8 | Done |
 | 8 | S-08 Taste Information | P2 | S-02, S-04 | FR-03, AC-03, EC-03, EC-10, EC-17 | Done |
 | 9 | S-09 Edit Cart Line | P1 | S-04, S-06, S-07 | BR-13, BR-16 (edit and merge), EC-14, AC-AV-02, AC-AV-05, Example 7 | Done |
+| 10 | S-10 UI design improvement (D4) | P2 | S-01 to S-09 | NFR-01, NFR-04, NFR-06; ADR-002 Amendments 5 and 6; ADR-005 Amendment 3 | Implemented; manual checks U-1 to U-9 not yet run |
+| 11 | S-11 Final validation | P1 | S-01 to S-10 | PRD 15, PRD 9.5, NFR-01 to NFR-07, Gate 5 | In progress |
 
-Dependency order: S-01 → S-02 → (S-03, S-04) → S-05 → S-06 → S-07 → S-09. S-08 needs S-02 and S-04.
+Dependency order: S-01 → S-02 → (S-03, S-04) → S-05 → S-06 → S-07 → S-09. S-08 needs S-02 and S-04. S-10 restyles every screen after S-09. S-11 comes last.
 
 ### 3.2 Slice Details
 
@@ -175,17 +181,50 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
   - BR-13: an edit that is still invalid or unavailable cannot be saved, and the old line is unchanged.
   - BR-16 merge: an edit identical to another line merges into it and the Cart Quantities add up; above 10 the save is blocked with "An identical item is already in your Cart. Together they would exceed Cart Quantity 10."
   - EC-10: edit selections are kept across Taste Information and Product Details; pressing "Edit" again starts from the line's saved values; the selections for a new item of the same Product are not affected.
-  - Open questions: OI-1 to OI-4.
+  - Open questions OI-1 to OI-4 were decided in PRD v1.1 (D3-OI-1 to D3-OI-4). Edit is hidden on lines that are no longer offered (manual check E-12).
 - **Evidence:** `client/src/modules/cart/cartLines.test.js` (`editLine`, `editLimitProblem`), `client/src/modules/customization/selectionState.test.js`, `server/tests/cart.api.test.js` (single edited line checks); manual section S-09 (E-1 to E-11); PR #10.
+
+#### S-10 UI design improvement (D4) — P2 — Implemented, manual checks pending
+- **Order / depends on:** 10 / every earlier slice, because it restyles every screen.
+- **Why:** D4 Instructions section 2 asks the team to improve the product before the demo. The goal is a clearer, more attractive store that first-time users can use without help (NFR-01). No rule, price, message or API changes.
+- **Scope:**
+  - A new visual theme: `tokens.css`, `premium.css` and restyled module CSS.
+  - Lucide icons placed next to text labels (ADR-002 Amendment 5).
+  - Google Fonts and decorative Unsplash photos (ADR-005 Amendment 3).
+  - A bundled Home hero image (ADR-002 Amendment 6).
+  - A Cart count in the navigation bar (the sum of Cart Quantity, counted only).
+  - A − / + Cart Quantity stepper.
+- **Acceptance criteria:**
+  - Every automated test still passes.
+  - Every Appendix A text is unchanged.
+  - The browser still does no price arithmetic.
+  - U-1 to U-9 pass, and the earlier NFR-04 and NFR-06 checks (M-08, M-09, F-11, F-12, C-13, C-14, A-13, G-8, G-9, E-11) pass again on the new design.
+- **Evidence:** commits `0169511`, `82149c1`, `7ef0616` (Rabbia); `MANUAL_TESTS.md` section "UI design (D4)"; automated tests on `7ef0616`: server 115/115, client 107/107; build passes.
+- **Open questions:** OI-7 to OI-10.
+
+#### S-11 Final validation — P1 — In progress
+- **Order / depends on:** 11 / everything.
+- **Scope:**
+  - Run every check in `MANUAL_TESTS.md` and record the actual result and Pass/Fail (section "Results").
+  - Run the NFR checks N-1 to N-4.
+  - Rehearse the PRD 9.5 demonstration cases.
+  - Complete `docs/workflow-evidence.md`, `docs/contribution-log.md` and `docs/final-report.md`.
+- **Acceptance criteria (Gate 5):**
+  - The main flow (find, understand, configure, add to the Cart, review, recheck, edit) works end to end with the seeded catalogue.
+  - AC-AV-01, AC-AV-02 and Example 7, and AC-CU-01 to AC-CU-03, pass.
+  - The selected NFRs are measured and recorded.
+  - No critical failure is left open.
 
 ---
 
 ## 4. Next Steps
 
-1. The team decides OI-1 to OI-4. Any change to a PRD rule or message needs a new PRD version first (PRD 15 change control).
-2. Add the NFR-02 timing steps to `MANUAL_TESTS.md`. Run and record NFR-01, NFR-02, NFR-04, NFR-05 and NFR-06 (OI-5).
-3. Run every Section 9 check on the finished application with the seeded catalogue before the demo (PRD 15).
-4. Record each change to this plan as its own commit, with a new version number at the top.
+1. Bismah and Hafza confirm the PRD v1.1 decisions D3-OI-1 to D3-OI-4 (PRD 10.3, Section 15 change control). Any further change to a PRD rule or message needs a new PRD version first.
+2. Run the NFR checks N-1 to N-4 in `MANUAL_TESTS.md` (NFR-01, NFR-02, NFR-05, NFR-07) and record the results (OI-5).
+3. Run every Section 9 check, and every check in `MANUAL_TESTS.md` again on the S-10 design, with the seeded catalogue, and fill in the "Results" table (PRD 15, Gate 5).
+4. Resolve OI-7, OI-8 and OI-10.
+5. Each member fills in their "To fill" entries in `docs/workflow-evidence.md` and `docs/contribution-log.md`. Complete the open parts of `docs/final-report.md`, marked "To fill", with the measured results.
+6. Record each change to this plan as its own commit, with a new version number at the top.
 
 ---
 
@@ -195,3 +234,4 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 |---|---|---|
 | v1.0 | 21 Nov 2026 | First version: objective, assumptions, open issues, slices S-01 to S-09 (all Done). |
 | v1.1 | 21 Nov 2026 | OI-1 to OI-4 decided (PRD v1.1, Section 10.3); Edit hidden on lines whose Product is no longer offered (OI-4). Assumptions A-1 to A-6 confirmed. OI-5 stays open. |
+| v1.2 | 21 Nov 2026 | Added S-10 (the UI redesign already on `main`) and S-11 (final validation). Added open issues OI-7 to OI-10. Next steps now cover the NFR checks N-1 to N-4, the results table and the final report. |
