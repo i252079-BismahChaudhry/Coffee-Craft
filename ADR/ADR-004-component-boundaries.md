@@ -137,9 +137,9 @@ The five modules also fit the Modular Monolith selected in ADR-001. They are int
 
 ---
 
-## Amendment 2 — 21 November 2026: Accessories (S-12)
+## Amendment 2 — Accessories (S-12)
 
-**Status:** Accepted, 21 November 2026; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
+**Status:** Accepted; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
 
 **Context:** the Original decision allows five modules and no sixth. Accessories have no options, customization or pricing formula, so they do not fit inside Product Catalog, Customization or Pricing without mixing their responsibilities.
 

@@ -74,9 +74,9 @@ Drivers: ASR-04 (validation), ASR-05 (pricing consistency), ASR-06 (availability
 
 ---
 
-## Amendment 1 — 21 November 2026: Accessory Lines (S-12)
+## Amendment 1 — Accessory Lines (S-12)
 
-**Status:** Accepted, 21 November 2026; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
+**Status:** Accepted; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
 
 **Decision:** accessories have no business rule beyond their fixed price (PRD BR-23 to BR-25), so the browser handles accessory lines on its own:
 - they are added without a server check and are never sent to `POST /api/cart/check`;

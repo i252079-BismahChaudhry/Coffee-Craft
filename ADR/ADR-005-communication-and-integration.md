@@ -243,9 +243,9 @@ This amendment closes the questions found when the context was tested with a fre
 
 ---
 
-## Amendment 4 — 21 November 2026: Accessories Operation and Photos (S-12)
+## Amendment 4 — Accessories Operation and Photos (S-12)
 
-**Status:** Accepted, 21 November 2026; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
+**Status:** Accepted; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
 
 **Decision:**
 1. **Fifth operation:** `GET /api/accessories` returns a JSON array of accessories with `accessoryId`, `name`, `description`, `price`, `category`, `available` and `imageUrl`. On a server failure it returns 500 with `{ "error": { "code": "ACCESSORIES_LOAD_FAILED", "message": "Accessories could not be loaded." } }`. The other four operations are unchanged; accessory lines are never sent to `POST /api/cart/check`.

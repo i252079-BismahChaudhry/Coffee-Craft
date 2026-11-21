@@ -227,9 +227,9 @@ Closes the last minor questions from the third validation round.
 
 ---
 
-## Amendment 7 — 21 November 2026: Accessories Files (S-12)
+## Amendment 7 — Accessories Files (S-12)
 
-**Status:** Accepted, 21 November 2026; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
+**Status:** Accepted; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
 
 **Context:** PRD v1.2 adds Accessories (FR-11, FR-12). The project structure in AGENTS.md section 3 had no place for their files, and the accessory photos supplied by the team need to be served by the client.
 
@@ -250,9 +250,9 @@ Closes the last minor questions from the third validation round.
 
 ---
 
-## Amendment 8 — 21 November 2026: About Us Page Files (S-13)
+## Amendment 8 — About Us Page Files (S-13)
 
-**Status:** Accepted, 21 November 2026; decided by the project team (PRD v1.3, FR-13).
+**Status:** Accepted; decided by the project team (PRD v1.3, FR-13).
 
 **Decision:** two files are added in `client/src/app/pages/`: `AboutPage.jsx` and `AboutPage.css`, with the route `/about` and an "About" link in the navigation bar. The page is static: no API call, no new module, no new dependency. It reuses the bundled Home hero image (Amendment 6) and the Lucide icons (Amendment 5).
 

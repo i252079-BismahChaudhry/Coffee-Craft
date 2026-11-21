@@ -133,9 +133,9 @@ The decision also respects the project boundary:
 
 ---
 
-## Amendment 2 — 21 November 2026: Accessories Data and Accessory Cart Lines (S-12)
+## Amendment 2 — Accessories Data and Accessory Cart Lines (S-12)
 
-**Status:** Accepted, 21 November 2026; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
+**Status:** Accepted; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
 
 **Decision:**
 1. **MongoDB:** a second collection, `accessories`, holds the twelve accessories (PRD 6.8, 13.4). It is separate from `products`; the Product catalogue is unchanged.

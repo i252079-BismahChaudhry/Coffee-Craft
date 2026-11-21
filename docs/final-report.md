@@ -32,21 +32,22 @@ Coffee Craft is an online coffee store that helps coffee drinkers understand cof
 
 ## 2. Architecture and Implementation Summary
 
-- **Style:** a Modular Monolith (ADR-001). One application with five internal modules: Product Catalog, Filtering, Customization, Pricing and Cart. The same five folder names are used on the client and the server (ADR-004).
+- **Style:** a Modular Monolith (ADR-001). One application with five internal modules: Product Catalog, Filtering, Customization, Pricing and Cart. The same five folder names are used on the client and the server (ADR-004). S-12 adds a separate server-only `accessories` module that uses no other module and that no module uses (ADR-004 Amendment 2).
 - **Stack:** MERN (ADR-002).
   - React 19 with Vite and React Router; state with Context and `useReducer`.
   - Node.js and Express 5, with Mongoose for MongoDB.
   - Vitest and Supertest for the tests; plain JavaScript and plain CSS.
   - The D4 design adds Lucide icons (ADR-002 Amendment 5) and Google Fonts and decorative Unsplash photos (ADR-005 Amendment 3).
-- **Persistence (ADR-003):** MongoDB holds the catalogue, seeded from PRD 6.5. Browser Local Storage holds only the Cart, under the key `coffeeCraftCart`.
-- **Communication (ADR-005):** REST and JSON with exactly four operations:
+- **Persistence (ADR-003):** MongoDB holds the coffee catalogue, seeded from PRD 6.5, and the twelve accessories in their own `accessories` collection (PRD 6.8, ADR-003 Amendment 2). Browser Local Storage holds only the Cart, coffee and accessory lines, under the key `coffeeCraftCart`.
+- **Communication (ADR-005):** REST and JSON with exactly five operations (the fifth, for accessories, is from ADR-005 Amendment 4):
   - `GET /api/products` (with the filters).
   - `GET /api/products/:productId`.
   - `POST /api/configurations/quote`.
   - `POST /api/cart/check`.
+  - `GET /api/accessories` (S-12).
 
   Invalid or unavailable configurations are a normal 200 answer with problems. Malformed requests return 400, unknown Products 404, and failures 500 with `{ error: { code, message } }`.
-- **Responsibility split (ADR-006):** every business rule runs on the server, namely option validation, pricing and availability. The browser holds the selections and the Cart and only shows what the server returns; it never calculates a price. The server Cart check is stateless: it gets the browser's lines and returns each line's status and current price, the available subtotal and the readiness.
+- **Responsibility split (ADR-006):** every business rule runs on the server, namely option validation, pricing and availability. The browser holds the selections and the Cart and only shows what the server returns; it never calculates a price. The server Cart check is stateless: it gets the browser's lines and returns each line's status and current price, the available subtotal and the readiness. The one exception is accessory lines (ADR-006 Amendment 1, PRD BR-25): they are not checked by the server, and the browser calculates their line totals (price × Cart Quantity) and adds them to the server's coffee subtotal.
 
 **How the modules work together (system integration).** For example, during "Add to Cart":
 1. The Customization screen in `app/pages/` asks Customization for a quote. The server's Customization module validates the options against Catalog, and Pricing calculates the package price.
@@ -142,7 +143,7 @@ See section 2, "How the modules work together".
 | Metric | Result | Evidence |
 |---|---|---|
 | Correctness of the rules against the PRD worked examples | All 8 PRD 9.1 examples give the exact expected values (for example Example 2 = Rs. 2,600 / Rs. 5,200; Example 6 subtotal Rs. 12,800; Example 7 Rs. 7,600 "needs attention", then Rs. 12,400 "ready") | `server/tests/quote.api.test.js`, `server/tests/cart.api.test.js` |
-| Automated tests | 222 passing (server 115, client 107) on `7ef0616` | `npx vitest run` in `server/` and `client/`; `docs/workflow-evidence.md` |
+| Automated tests | 239 passing (server 118, client 121) on `00d2ba3`, after S-12 and S-13 (222 on `7ef0616`, after S-10) | `npx vitest run` in `server/` and `client/`; `docs/workflow-evidence.md` |
 | Boundary cases (BVA) | Cart Quantity 0/1/10/11, 20 versus 21 lines, merge 10 versus 11 all behave as the PRD says | `MANUAL_TESTS.md`, section "Equivalence partitions and boundary values" |
 | Exact message texts | Every PRD Appendix A text is used unchanged | Code search for each Appendix A text |
 | Response time (NFR-02: ≥ 95% of 20 actions within 2 s) | API part measured: 20 of 20 list and filter requests answered in 0.022 s or less (local server and MongoDB). In Chrome, including rendering: all 20 actions within 2 s (reported 21 Nov 2026; slowest time not recorded) | `MANUAL_TESTS.md` N-2 |
