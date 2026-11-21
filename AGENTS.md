@@ -352,7 +352,7 @@ Browser Local Storage stores **Cart contents**.
 - Do not claim that restored Cart data proves current Product availability, reserves stock, or confirms an order.
 - If stored Cart data cannot be read safely, do not report a successful restoration. Handle the issue clearly and avoid silently corrupting or inventing Cart contents.
 
-Reconciliation is defined: on every Cart check the server returns the current price and status; replace the stored price, show "Price updated from Rs. X to Rs. Y" when it changed, and keep flagged lines for edit or removal (PRD BR-17). Customization selections that are not yet in the Cart are not stored in Local Storage.
+Reconciliation is defined: on every Cart check the server returns the current price and status; replace the stored price, show "Price updated from Rs. X to Rs. Y" when it changed, and keep flagged lines for edit or removal (PRD BR-17), except that a line whose Product is no longer in the catalogue shows no "Edit" and can only be removed (PRD v1.1 BR-17, D3-OI-4). Customization selections that are not yet in the Cart are not stored in Local Storage.
 
 ---
 
