@@ -10,7 +10,7 @@ import ErrorState from '../../shared/components/ErrorState.jsx';
 import NotFoundPage from '../../shared/components/NotFoundPage.jsx';
 import { OPTION_EXPLANATIONS, STRENGTH_SCALE_TEXT } from './optionExplanations.js';
 import { useProduct } from './useProduct.js';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
 function OptionExplanations({ heading, field, options }) {
   return (
@@ -35,6 +35,10 @@ export default function TasteInformationScreen() {
   const { status, data: product, retry, notFound } = useProduct();
   const productPath = product ? `/products/${encodeURIComponent(product.productId)}` : '/';
   const goBack = useBack(productPath);
+  // Opened while a Cart line is edited: "Customize" returns to that edit (S-09, EC-10).
+  const [searchParams] = useSearchParams();
+  const lineId = searchParams.get('lineId');
+  const editQuery = lineId === null ? '' : `?lineId=${encodeURIComponent(lineId)}`;
 
   if (notFound) return <NotFoundPage />;
 
@@ -66,7 +70,7 @@ export default function TasteInformationScreen() {
           <OptionExplanations heading="Roast Level" field="roastLevel" options={product.options.roastLevel} />
 
           <nav aria-label="Product information" className="product-links">
-            <Link to={`${productPath}/customize`}>Customize</Link>
+            <Link to={`${productPath}/customize${editQuery}`}>Customize</Link>
             <Link to={`${productPath}/details`}>Product Details</Link>
           </nav>
         </article>

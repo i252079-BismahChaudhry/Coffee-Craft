@@ -132,6 +132,32 @@ describe('POST /api/cart/check — prices (PRD 9.1)', () => {
     expect(body.readiness).toBe('ready');
   });
 
+  // S-09 "Save changes" (BR-13, BR-16, ADR-005 Amendment 2 rule 9): the edited line alone is
+  // checked with the same lineId before it replaces the old one.
+  it('S-09 Example 7: the edited line alone, same lineId → ok, Rs. 2,400 package, Rs. 4,800 line total', async () => {
+    setOption('P1', 'beanType', 'Arabica–Robusta', { available: false });
+    const { status, body } = await check([{ ...EXAMPLE_2, beanType: 'Arabica' }]);
+    expect(status).toBe(200);
+    expect(body.lines).toEqual([
+      { lineId: 'line-2', status: 'ok', problems: [], packagePrice: 2400, lineTotal: 4800 },
+    ]);
+  });
+
+  it('S-09 BR-13: an edit that keeps the unavailable option is still unavailable (not saved)', async () => {
+    setOption('P1', 'beanType', 'Arabica–Robusta', { available: false });
+    const { body } = await check([{ ...EXAMPLE_2, grind: 'Filter' }]);
+    expect(body.lines[0]).toMatchObject({ lineId: 'line-2', status: 'unavailable' });
+    expect(body.lines[0].problems.map((p) => p.message)).toEqual([
+      'Arabica–Robusta is currently unavailable for Classic Blend.',
+    ]);
+  });
+
+  it('S-09: an edit to an option not offered is invalid and not priced', async () => {
+    const { body } = await check([{ ...EXAMPLE_4, roastLevel: 'Light' }]);
+    expect(body.lines[0]).toMatchObject({ lineId: 'line-4', status: 'invalid', packagePrice: null, lineTotal: null });
+    expect(body.lines[0].problems[0].message).toBe('Light Roast is not offered for Espresso Blend.');
+  });
+
   it('Example 8: base price change is used at the next check (Rs. 1,300)', async () => {
     product('P1').basePrice = 1300;
     const { body } = await check([EXAMPLE_1]);

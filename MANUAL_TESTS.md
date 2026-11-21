@@ -112,3 +112,19 @@ Prices and messages come from `POST /api/configurations/quote`; the automated ch
 | T-7 (EC-17) | Open `/products/P99/taste`. | "Page not found" with "Go to Home". |
 | T-8 (EC-08) | Stop the server, open `/products/P1/taste`. | "Products could not be loaded." with "Retry". |
 | T-9 (NFR-04, NFR-06) | At 360px and 1280px, keyboard only. | No horizontal scrolling; Back and the links are reachable with visible focus. |
+
+## S-09 Edit Cart Line (BR-13, BR-16, EC-14, AC-AV-05, Example 7)
+
+| # | Steps | Expected |
+|---|---|---|
+| E-1 (BR-16) | With Example 2 (PRD 9.1) in the Cart, press "Edit" on that line. | `/products/P1/customize?lineId=…`; Arabica–Robusta, Dark, Espresso, 500g and Cart Quantity 2 are selected; the button reads "Save changes"; "Back to Cart" is shown. |
+| E-2 (Example 7, AC-AV-02 → AC-AV-05) | With the Example 6 Cart, set Arabica–Robusta of P1 to unavailable in MongoDB, open `/cart` (Subtotal Rs. 7,600, "Needs attention"). Press "Edit" on line 2, choose Arabica, keep Dark, Espresso, 500g, Cart Quantity 2, press "Save changes" (DevTools → Network open). Re-seed afterwards. | One `POST /api/cart/check` with only that line and the same `lineId`; then the Cart opens and checks the whole Cart; line 2 shows Arabica, package Rs. 2,400, line total Rs. 4,800, no "Unavailable"; Subtotal Rs. 12,400; "Ready for confirmation". |
+| E-3 (BR-13) | As E-2, but in the edit keep Arabica–Robusta. | "Arabica–Robusta is currently unavailable for Classic Blend." on the Customization screen; "Save changes" is disabled; the Cart line is unchanged. |
+| E-4 (BR-16 merge) | Cart: Example 1 with Cart Quantity 3, and Classic Blend Arabica, Dark, Whole Bean, 250g with Cart Quantity 2. Edit the second line to Medium Roast, press "Save changes". | One line remains: Example 1 with Cart Quantity 5 (Rs. 6,000 line total); the edited line is gone; `coffeeCraftCart` holds one line. |
+| E-5 (BR-16 merge limit) | As E-4, but with Example 1 at Cart Quantity 9. | "An identical item is already in your Cart. Together they would exceed Cart Quantity 10."; no request is sent; both lines stay unchanged. |
+| E-6 (EC-10) | Press "Edit" on a line, change Roast Level, open "Taste Information", press "Customize"; then open "Product Details" and press "Back". | Both times the edit screen returns with the changed Roast Level and "Save changes". |
+| E-7 (BR-16) | After E-6 press "Back to Cart" without saving, then press "Edit" on the same line again. | The line's saved values are shown again (the unsaved change is not). |
+| E-8 (EC-11, NFR-03) | On the edit screen stop the server, press "Save changes". | "Your Cart could not be saved. Please try again." with "Retry"; you stay on the screen; the Cart line is unchanged. Start the server, press "Retry": the Cart opens with the change. |
+| E-9 (EC-17) | Open `/products/P1/customize?lineId=unknown`, and an existing line's `lineId` under a different Product. | "Page not found" with "Go to Home". |
+| E-10 (selections for new items) | On `/products/P1/customize` choose Dark (not added), then edit a Classic Blend Cart line and save; open `/products/P1/customize` again. | Dark is still selected: the edit did not change the selections for a new item. |
+| E-11 (NFR-04, NFR-06) | At 360px and 1280px, keyboard only; with a screen reader, listen to the Edit links. | Edit, Cart Quantity and Remove wrap without horizontal scrolling and have a visible focus; each Edit link names the Product and its configuration. |

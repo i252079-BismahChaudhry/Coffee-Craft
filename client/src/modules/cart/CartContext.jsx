@@ -7,6 +7,7 @@ import { loadCart, saveCart } from './cartStorage.js';
 import {
   addLine as addLineToList,
   changeCartQuantity as changeQuantityInList,
+  editLine as editLineInList,
   removeLine as removeLineFromList,
 } from './cartLines.js';
 
@@ -42,6 +43,13 @@ export function CartProvider({ children }) {
   // Adds a line the server checked as ok. Throws CartLimitError or a save error.
   const addLine = useCallback((line) => commit(addLineToList(linesRef.current, line)), [commit]);
 
+  // Replaces or merges an edited line the server checked as ok (BR-16). Throws CartLimitError
+  // or a save error, and then changes nothing.
+  const editLine = useCallback(
+    (lineId, edited) => commit(editLineInList(linesRef.current, lineId, edited)),
+    [commit],
+  );
+
   // BR-16 Cart management. Both throw (CartLimitError or a save error) and then change nothing.
   const setCartQuantity = useCallback(
     (lineId, cartQuantity) => commit(changeQuantityInList(linesRef.current, lineId, cartQuantity)),
@@ -74,11 +82,12 @@ export function CartProvider({ children }) {
       lines: state.lines,
       restoreFailed: state.restoreFailed,
       addLine,
+      editLine,
       setCartQuantity,
       removeLine,
       replacePrices,
     }),
-    [state, addLine, setCartQuantity, removeLine, replacePrices],
+    [state, addLine, editLine, setCartQuantity, removeLine, replacePrices],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

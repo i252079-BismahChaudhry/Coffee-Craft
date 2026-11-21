@@ -6,6 +6,11 @@ import { CART_QUANTITY_MAX } from './CartQuantityControl.jsx';
 
 export const CART_QUANTITY_LIMIT_MESSAGE = 'Cart Quantity must be between 1 and 10.';
 export const CART_LINES_LIMIT_MESSAGE = 'Your Cart can hold at most 20 different items.';
+// Local Storage refused a Cart change, or "Save changes" could not be completed. Not in PRD
+// Appendix A; the team's S-06 wording (see the S-06 and S-09 notes).
+export const SAVE_FAILED_MESSAGE = 'Your Cart could not be saved. Please try again.';
+export const EDIT_MERGE_LIMIT_MESSAGE =
+  'An identical item is already in your Cart. Together they would exceed Cart Quantity 10.';
 
 // A Cart line is one Product with one exact configuration (BR-16).
 const IDENTITY_KEYS = ['productId', 'beanType', 'roastLevel', 'grind', 'amount'];
@@ -79,6 +84,51 @@ export function findPriceChanges(storedLines, checkedLines) {
     }
   }
   return { prices, notices };
+}
+
+// Another line (not the one being edited) with the same configuration as the edited line.
+function findOtherSameLine(lines, lineId, configuration) {
+  return lines.find((line) => line.lineId !== lineId && isSameConfiguration(line, configuration)) ?? null;
+}
+
+/**
+ * Checks the Cart limits before an edited line is sent to the server (BR-16).
+ * @returns {string | null} the limit message (PRD Appendix A), or null when the edit is allowed
+ */
+export function editLimitProblem(lines, lineId, edited) {
+  if (!isCartQuantity(edited.cartQuantity)) return CART_QUANTITY_LIMIT_MESSAGE;
+  const other = findOtherSameLine(lines, lineId, edited);
+  if (other && other.cartQuantity + edited.cartQuantity > CART_QUANTITY_MAX) return EDIT_MERGE_LIMIT_MESSAGE;
+  return null;
+}
+
+/**
+ * Saves an edited line that the server checked as ok (BR-13, BR-16, EC-14).
+ *   - No other line has the new configuration: the line is replaced in place (same lineId).
+ *   - Another line has it: the two merge into that other line (it keeps its lineId and place,
+ *     as a merge on add does); the Cart Quantities add up; above 10 the edit is blocked.
+ * The package price is the one the server just sent for the edited configuration.
+ * @param {object} edited { productId, name, beanType, roastLevel, grind, amount, cartQuantity, packagePrice }
+ * @returns {Array} the new list of lines (the old list is not changed)
+ */
+export function editLine(lines, lineId, edited) {
+  if (!lines.some((line) => line.lineId === lineId)) {
+    throw new Error(`No Cart line with id ${lineId}.`);
+  }
+  const problem = editLimitProblem(lines, lineId, edited);
+  if (problem) throw new CartLimitError(problem);
+
+  const other = findOtherSameLine(lines, lineId, edited);
+  if (!other) {
+    return lines.map((line) => (line.lineId === lineId ? { ...line, ...edited, lineId } : line));
+  }
+  return lines
+    .filter((line) => line.lineId !== lineId)
+    .map((line) =>
+      line === other
+        ? { ...line, cartQuantity: line.cartQuantity + edited.cartQuantity, packagePrice: edited.packagePrice }
+        : line,
+    );
 }
 
 /**
