@@ -138,7 +138,7 @@ Prices and messages come from `POST /api/configurations/quote`; the automated ch
 | U-2 (Amendment 3) | DevTools → Network: inspect the font and image requests. | Only `fonts.googleapis.com`, `fonts.gstatic.com` and `images.unsplash.com` besides `localhost`; no `Referer` header is sent; no request contains Cart, selection or filter data. |
 | U-3 (NFR-06) | On the browse page, use a screen reader on a card. | The photo is read as "Roasted coffee beans" (never as the Product); the Product name, "Available"/"Unavailable", price and facts are read as text. Icons are not announced. |
 | U-6 (Amendment 3 extension) | Open `/` and `/products/P1/details` with a screen reader. | The hero photo is not announced (`alt=""`); the hero heading "Every Cup Tells a Story." and its text are. The Product Details photo is read as "Roasted coffee beans"; every PRD 13.2 field is still shown as text beside it. |
-| U-7 (Cart count) | Add Examples 1 and 2 (PRD 9.1), then change Example 2's Cart Quantity to 3, then remove every line. | The navigation bar shows "Cart 3", then "Cart 4" (sum of Cart Quantity), then no number. A screen reader reads "Cart, 4 packages". |
+| U-7 (Cart count) | Add Examples 1 and 2 (PRD 9.1), then change Example 2's Cart Quantity to 3, then remove every line. | The navigation bar shows the plain "Cart" link (same style as Home, Accessories, About) with the cart icon to its right and a small badge on the icon: 3, then 4 (sum of Cart Quantity), then no badge. A screen reader reads "Cart, 4 packages". |
 | U-8 (hero buttons) | On `/`, press "Explore Coffee", then "Discover Our Blends". | The page scrolls to the Product list and to the filters; the address keeps the filter values; no new page opens. |
 | U-9 (Cart design) | Open `/cart` with the Example 6 Cart, with Arabica–Robusta of P1 set unavailable (see R-3). | Each line shows the option chips, "Rs. X per package", the − / + stepper with the "Cart Quantity" label, Edit and Remove, and "Line total" on the right (none for the flagged line). The Cart Summary shows Total Packages 4, Subtotal Rs. 7,600, "Needs attention" (the exact text) and "Continue Shopping", which opens Home. A screen reader names every chip ("Bean Type", "Roast Level", …) and each stepper button with the Product and configuration. |
 | U-4 (NFR-06) | Keyboard only: Tab through the navigation bar, the cards, the Customization chips and the Cart buttons. | Every control has a visible focus ring (a cream ring on the dark bar; a ring around the whole card on the browse page). |
@@ -180,6 +180,14 @@ Seed first: `npm run seed:accessories` in `server/`.
 | AC-4 | Open `/cart` with Example 1 (Classic Blend) and the Premium Ceramic Mug line (Cart Quantity 2), DevTools → Network open. | The mug line shows the mug photo, "Rs. 1,050 per item", Cart Quantity 2, line total Rs. 2,100 and Remove, but no chips or Edit. `POST /api/cart/check` contains only the coffee line. Subtotal Rs. 3,300 (1,200 + 2,100). |
 | AC-5 | With only accessory lines in the Cart, open `/cart`. | No `POST /api/cart/check`; no "Recheck availability" and no readiness status; the subtotal is the sum of the accessory line totals. |
 | AC-6 | Set the Premium Ceramic Mug line to Cart Quantity 10, then press "Add to Cart" on it again. | "Cart Quantity must be between 1 and 10."; the Cart is unchanged. |
+
+## S-13 About Us page (PRD v1.3, FR-13)
+
+| # | Steps | Expected |
+|---|---|---|
+| AB-1 | Click "About" in the navigation bar. | `/about` shows the hero "Coffee, made easy to choose.", "Our Story", "What You Can Do" (4 cards), "Our Promise" (4 cards) and "Our Team" with Rabbia Akhtar, Bismah Chaudhry and Hafza Naz. "Explore Coffee" opens Home; "Shop Accessories" opens `/accessories`. |
+| AB-2 | At 360px and 1280px. | No horizontal scrolling; cards stack on phones and sit side by side on desktop. |
+| AB-3 | Keyboard only: Tab through the page. | Every link has a visible focus; the "About" link is shown as active. |
 
 ## Results
 

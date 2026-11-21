@@ -1,7 +1,7 @@
 // App shell and routes (AGENTS.md section 3). The Customization route also takes ?lineId= to edit
 // a Cart line (S-09, BR-16).
 import { Routes, Route, Link, NavLink } from 'react-router';
-import { Coffee, ShoppingBag } from 'lucide-react';
+import { Coffee, ShoppingCart } from 'lucide-react';
 import {
   ProductScreen,
   ProductDetailsScreen,
@@ -16,6 +16,7 @@ import CoffeeLeaf from '../shared/components/CoffeeLeaf.jsx';
 import HomePage from './pages/HomePage.jsx';
 import CustomizationPage from './pages/CustomizationPage.jsx';
 import AccessoriesPage from './pages/AccessoriesPage.jsx';
+import AboutPage from './pages/AboutPage.jsx';
 
 export default function App() {
   return (
@@ -57,10 +58,16 @@ export default function App() {
               <NavLink to="/accessories" className="site-header__link">
                 Accessories
               </NavLink>
-              <NavLink to="/cart" className="site-header__cart">
-                <ShoppingBag className="icon" aria-hidden="true" />
+              <NavLink to="/about" className="site-header__link">
+                About
+              </NavLink>
+              {/* Same look as the other links; the number of items sits on the cart icon. */}
+              <NavLink to="/cart" className="site-header__link site-header__cart-link">
                 Cart
-                <CartCount />
+                <span className="site-header__cart-icon">
+                  <ShoppingCart className="icon" aria-hidden="true" />
+                  <CartCount />
+                </span>
               </NavLink>
             </nav>
           </div>
@@ -78,6 +85,8 @@ export default function App() {
             <Route path="/cart" element={<CartScreen lineImage={cardImageFor} lineImageAlt={CARD_IMAGE_ALT} />} />
             {/* S-12: cups and coffee equipment (instructor-directed addition). */}
             <Route path="/accessories" element={<AccessoriesPage />} />
+            {/* S-13: About Us (static page). */}
+            <Route path="/about" element={<AboutPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>

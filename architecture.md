@@ -2,9 +2,9 @@
 
 **Document:** `architecture.md`  
 **Project:** Coffee Craft  
-**Architecture status:** Consolidated from the six Accepted ADRs and their amendments (ADR-002 Amendments 1 to 7, ADR-003 and ADR-004 Amendments 1 and 2, ADR-005 Amendments 1 to 4, ADR-006 Amendment 1; see section 12)  
-**Source requirements:** `PRD.md` — Final validated PRD, Version 1.2  
-**Scope:** Customer browsing-to-Cart review flow, plus Accessories (PRD v1.2, section 6.8)
+**Architecture status:** Consolidated from the six Accepted ADRs and their amendments (ADR-002 Amendments 1 to 8, ADR-003 and ADR-004 Amendments 1 and 2, ADR-005 Amendments 1 to 4, ADR-006 Amendment 1; see section 12)  
+**Source requirements:** `PRD.md` — Final validated PRD, Version 1.3  
+**Scope:** Customer browsing-to-Cart review flow, plus Accessories (PRD v1.2, section 6.8) and an About Us page (PRD v1.3, FR-13)
 
 > **Source note:** This architecture is based on the final validated PRD v1.2. All business rules in that PRD (customization validation, pricing, availability, Cart behaviour, NFR targets) are final and are implemented as written. Earlier statements in the ADRs that call a rule "proposed" or "pending" are superseded by PRD v1.0 and by the ADR amendments.
 
@@ -330,6 +330,7 @@ Any future external integration, any other external service (including another f
 - Add configured items to Cart and review them.
 - Persist Cart contents after reload in the same browser.
 - Browse accessories by category and add them to the same Cart (PRD v1.2, FR-11, FR-12).
+- Read the About Us page (PRD v1.3, FR-13): static, in `app/pages/`, no API call.
 
 ### 10.2 Explicit exclusions
 
@@ -412,7 +413,7 @@ flowchart TB
 The six accepted ADRs are the authority for the architectural decisions consolidated here. Relative links assume `architecture.md` is located at the project root alongside the `ADR/` directory.
 
 1. [ADR-001 — Architecture Style](ADR/ADR-001-architecture-style.md) — Accepted Modular Monolith.
-2. [ADR-002 — Technology Stack](ADR/ADR-002-technology-stack.md) — Accepted MERN stack; Amendment 5 adds Lucide React icons (client); Amendment 6 adds the bundled Home hero image; Amendment 7 adds the accessory files.
+2. [ADR-002 — Technology Stack](ADR/ADR-002-technology-stack.md) — Accepted MERN stack; Amendment 5 adds Lucide React icons (client); Amendment 6 adds the bundled Home hero image; Amendment 7 adds the accessory files; Amendment 8 adds the About Us page files.
 3. [ADR-003 — Data Persistence](ADR/ADR-003-data-persistence.md) — MongoDB catalogue data and Browser Local Storage Cart persistence; Amendment 2 adds the `accessories` collection and accessory Cart lines.
 4. [ADR-004 — Component Boundaries](ADR/ADR-004-component-boundaries.md) — Accepted five functional modules and their responsibilities; Amendment 2 adds the separate `accessories` server module.
 5. [ADR-005 — Communication and Integration](ADR/ADR-005-communication-and-integration.md) — REST/JSON frontend-backend communication, internal function calls, no external integration; Amendment 1 lists the API operations; Amendment 2 is the full API contract; Amendment 3 allows read-only display services (Google Fonts, Unsplash) for the UI; Amendment 4 adds `GET /api/accessories` and the accessory photos.

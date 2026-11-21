@@ -298,29 +298,6 @@
     transform: scaleX(1);
   }
 
-  .site-header__cart {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: 0.45rem 0.6rem 0.45rem 1.1rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-pill);
-    font-family: var(--font-heading);
-    font-size: 1.1rem;
-    color: var(--cream);
-    text-decoration: none;
-    transition:
-      background-color var(--fast) var(--ease),
-      border-color var(--fast) var(--ease);
-  }
-
-  .site-header__cart:hover,
-  .site-header__cart.active {
-    border-color: var(--gold);
-    background: var(--espresso-800);
-    color: var(--cream);
-  }
-
   /* ---------- Page title: italic serif, accent word in gold, flourish underneath ---------- */
   .page-title {
     position: relative;

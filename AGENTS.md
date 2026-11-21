@@ -6,7 +6,7 @@ This file gives future AI coding agents practical instructions for working on Co
 
 **Before making any code change, read:**
 
-1. `PRD.md` — the final validated PRD (Version 1.2): requirements, business rules, sample catalogue, worked examples, edge cases, and acceptance criteria.
+1. `PRD.md` — the final validated PRD (Version 1.3): requirements, business rules, sample catalogue, worked examples, edge cases, and acceptance criteria.
 2. `architecture.md` — the consolidated architecture.
 3. All six Accepted ADRs in `ADR/` (ADR-002 to ADR-005 each have an Amendment 1, and several ADRs have later amendments; read them all):
    - `ADR-001-architecture-style.md`
@@ -57,7 +57,7 @@ The architecture is governed by the six Accepted ADRs (with their amendments). `
 
 ### 2.2 PRD status
 
-The PRD is **final (Version 1.2)**. Every business rule in it is decided and must be implemented exactly as written:
+The PRD is **final (Version 1.3)**. Every business rule in it is decided and must be implemented exactly as written:
 
 - Filters (BR-21), option validation (BR-14), pricing (BR-15), availability (BR-08 to BR-13), Cart rules (BR-16, BR-17, BR-19), product data rules (BR-18, BR-22), and the NFR targets (NFR-01 to NFR-07).
 - The sample catalogue in PRD section 6.5 is the catalogue to seed into MongoDB. The worked examples in PRD section 9.1 are the expected values for tests.
@@ -126,7 +126,7 @@ coffee-craft/
   client/                      React app (Vite)
     src/
       app/                     App shell and routes (React Router), "Page not found"
-        pages/                 Composed screens, including AccessoriesPage.jsx/.css and accessorySort.js (S-12)
+        pages/                 Composed screens, including AccessoriesPage.jsx/.css and accessorySort.js (S-12), AboutPage.jsx/.css (S-13)
       modules/
         catalog/               Browse, Product, Taste Information, Product Details screens
         filtering/             Filter panel
@@ -162,7 +162,7 @@ Rules for this structure:
 - Do not add new top-level folders (other than `docs/`, ADR-002 Amendment 4) or new modules beyond `accessories` (ADR-004 Amendment 2).
 - Client modules may import only from `shared/`, `services/api/`, and their own folder, with one exception: `cart` may import `customization` and `pricing` display components (editing a line opens Customization). `app/` is the only place that composes everything: screens that need parts from several modules live in `app/pages/` and pass data as props (for example the Customization screen shows the price from `pricing` and the Cart Quantity control and Add to Cart button from `cart`). The Cart Quantity control belongs to the `cart` module; the quote hook belongs to `customization`. Client code never imports from the server.
 - Each server module is used by other modules only through its `index.js`; only `catalogRepository.js` imports the Product model, and only `accessoryRepository.js` imports the Accessory model.
-- Routes: `/` Home and Coffee Selection (Product list with filters), `/accessories` (S-12), `/products/:productId`, `/products/:productId/customize` (with `?lineId=` to edit a Cart line), `/products/:productId/taste`, `/products/:productId/details`, `/cart`, and `*` for "Page not found".
+- Routes: `/` Home and Coffee Selection (Product list with filters), `/accessories` (S-12), `/about` (S-13, static), `/products/:productId`, `/products/:productId/customize` (with `?lineId=` to edit a Cart line), `/products/:productId/taste`, `/products/:productId/details`, `/cart`, and `*` for "Page not found".
 
 ---
 
@@ -180,6 +180,7 @@ Work only on the requested part of the current browsing-to-Cart flow:
 - Cart addition and review.
 - Same-browser Cart persistence after reload.
 - Accessories: browse by category, sort, and add to the Cart (PRD v1.2, FR-11, FR-12).
+- About Us page (PRD v1.3, FR-13): static facts from the PRD only; do not invent history, claims or people.
 
 ### 4.2 Explicitly out of scope
 
@@ -518,7 +519,7 @@ If a test cannot be automated (components, layout, accessibility, usability), ad
 
 ## 14. Handling Missing or Unclear Requirements
 
-There are no proposed, pending, or open requirements in PRD v1.2. Section 10 of the PRD (including 10.3, the questions found during the build, and 10.4, the accessories) records the decision for every earlier open question.
+There are no proposed, pending, or open requirements in PRD v1.3. Section 10 of the PRD (including 10.3, the questions found during the build, and 10.4, the accessories) records the decision for every earlier open question.
 
 If a task needs something that is not in the PRD, the architecture, or the ADRs:
 

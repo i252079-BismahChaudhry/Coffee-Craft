@@ -163,7 +163,7 @@
 | **PRD items** | NFR-01, NFR-04, NFR-06; ADR-002 Amendments 5 and 6; ADR-005 Amendment 3 |
 | **HITL/AFK** | HITL — Rabbia gave reference images and feedback at each step |
 | **AI Chat ref** | Claude Code (Claude Opus 5.5), 21 Nov 2026 — theme, Google Fonts, Lucide icons, `premium.css` |
-| **Iterations** | Several — gold finish added; Cart subtotal band resized so the price fits; Taste Information gold reduced, then set to the reference caramel and dark brown; selected Customization option toned down |
+| **Iterations** | Several — gold finish added; Cart subtotal band resized so the price fits; Taste Information gold reduced, then set to the reference caramel and dark brown; selected Customization option toned down; the navigation-bar Cart made a plain link with the item count as a badge on the cart icon |
 | **Commits** | `0169511`, `82149c1`, `7ef0616` and later style commits, directly on `main` |
 | **Test result** | Server 115/115, client 107/107, build passes; manual checks U-1 to U-9 passed (`MANUAL_TESTS.md` Results) |
 | **Accept/Revise** | Accepted — no rule, price, message or API changed; Lucide icons and the hero image recorded in ADR-002 Amendments 5 and 6, Google Fonts and Unsplash photos in ADR-005 Amendment 3 |
@@ -183,6 +183,22 @@
 | **Commits** | Not committed yet |
 | **Test result** | Pass — server 118/118 (115 earlier + 3 new), client 121/121 (107 earlier + 14 new), build passes |
 | **Accept/Revise** | Accepted — instructor-directed feature added after D4 submission, theme consistent, all prior tests pass; recorded in PRD v1.2 and the ADR amendments |
+| **PR** | Not yet |
+
+---
+
+## S-13 — About Us Page
+
+| Field | Detail |
+|---|---|
+| **Lead member** | Rabbia Akhtar |
+| **PRD items** | FR-13 (PRD v1.3) |
+| **HITL/AFK** | HITL |
+| **AI Chat ref** | Claude Code (Claude Opus 5.5), 21 Nov 2026 session |
+| **Iterations** | 1 |
+| **Commits** | Not committed yet |
+| **Test result** | Pass — server 118/118, client 121/121, build passes |
+| **Accept/Revise** | Accepted — static page with PRD facts only, same theme |
 | **PR** | Not yet |
 
 ---

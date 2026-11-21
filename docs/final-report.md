@@ -24,6 +24,7 @@ Coffee Craft is an online coffee store that helps coffee drinkers understand cof
 | Edit a Cart line (with the merge and the merge limit) | BR-13, BR-16, EC-14, AC-AV-05 | S-09 | Done |
 | Visual design improvement: theme, icons, fonts, decorative photos, Cart count | NFR-01, NFR-04, NFR-06 | S-10 | Done |
 | Accessories page (instructor addition after D4): twelve accessories by category, sort, add to the same Cart | FR-11, FR-12, BR-23 to BR-25 (PRD v1.2) | S-12 | Done; manual steps AC-1 to AC-6 to record |
+| About Us page: what Coffee Craft is, what users can do, its promises and the team | FR-13 (PRD v1.3) | S-13 | Done; manual steps AB-1 to AB-3 to record |
 
 **Out of scope, as the PRD says (CON-01 to CON-07):** checkout, payment, orders, delivery, accounts and login, admin panel, inventory software, cross-device Cart. Adding an item to the Cart is not an order.
 

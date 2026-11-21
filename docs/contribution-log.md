@@ -138,6 +138,11 @@ Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `
 - **Decisions made:** Exact `lucide-react` version 1.77.0 (no `^`); the AI-generated Home hero image accepted for the demo (ADR-002 Amendment 6)
 - **AI sessions:** Claude Code (Claude Opus 5.5), 21 Nov 2026 — theme and `premium.css` from reference images, Google Fonts, responsive layout
 
+### S-13 — About Us page (lead)
+- `/about` page: hero, Our Story, What You Can Do, Our Promise and Our Team, in the Coffee Craft theme; "About" link in the navigation bar
+- **Decisions made:** only facts from the PRD (1.1 to 1.3, BR-12, BR-17, BR-19, BR-20) and the team list; no invented history or claims; recorded in PRD v1.3 (FR-13) and ADR-002 Amendment 8
+- **AI sessions:** Claude Code (Claude Opus 5.5), 21 Nov 2026
+
 ### Documents (21 Nov 2026)
 - PRD v1.1 and `plan.md` v1.1, v1.5 to v1.7; manual check results in `MANUAL_TESTS.md`; Unsplash photo pages; `architecture.md` and `AGENTS.md` alignment
 - **AI sessions:** Claude Code (Claude Opus 5.5)
@@ -161,6 +166,8 @@ Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `
 | Assumptions A-1 to A-6 in `plan.md` | 21 Nov 2026 | All three |
 | Hero image 673×354px accepted for the demo (ADR-002 Amendment 6) | Nov 2026 | All three |
 | `Architecture_Process_Evidence.md` allowed at the root (AGENTS.md section 3) | 21 Nov 2026 | All three |
+| PRD v1.2: Accessories (S-12) and the ADR amendments ADR-002 A7, ADR-003 A2, ADR-004 A2, ADR-005 A4, ADR-006 A1 | 21 Nov 2026 | All three |
+| PRD v1.3: About Us page (S-13) and ADR-002 Amendment 8 | 21 Nov 2026 | All three |
 
 ---
 
