@@ -1,6 +1,4 @@
-git add .
-git commit -m "fix: exact lucide-react version; update logs with real commits"
-git push origin main# Coffee Craft — Product Requirements Document (PRD)
+# Coffee Craft — Product Requirements Document (PRD)
 
 **Document status:** Final validated PRD — Version 1.1  
 **Project:** Coffee Craft  
