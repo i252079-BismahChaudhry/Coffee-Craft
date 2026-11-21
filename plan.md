@@ -1,6 +1,6 @@
 # Coffee Craft — Plan
 
-**Version:** v1.9
+**Version:** v1.10
 
 **Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11) is Done: every check passed and all `docs/` entries are complete.
 
@@ -243,3 +243,4 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 | v1.7 | 21 Nov 2026 | OI-5 closed and S-10 Done: N-1 to N-3 and every manual check passed (reported by Rabbia, `MANUAL_TESTS.md` Results). S-11 waits only for the members' "To fill" entries in `docs/`. |
 | v1.8 | 21 Nov 2026 | ADR check: ADR-002 Amendments 4 to 6 and ADR-005 Amendment 3 recorded as agreed by all three members; the hero image size accepted for the demo (ADR-002 Amendment 6); a reading note added to ADR-001 (its "open"/"pending" text is superseded by PRD v1.1); the ADR-002 to ADR-005 reading notes point to PRD v1.1; dates removed from the amendment headings. Added a demo rehearsal step (Next Steps 6). |
 | v1.9 | 21 Nov 2026 | S-11 Done: all three members completed their entries in `docs/workflow-evidence.md` and `docs/contribution-log.md`. Next Step 5 marked Done. |
+| v1.10 | 21 Nov 2026 | `docs/workflow-evidence.md` and `docs/contribution-log.md` corrected to the Git history at the team's request: S-02 and S-08 led by Bismah, S-05 to S-07 by Hafza; six Products; Taste Information fields as in the PRD; commits, PRs and test results restored. |
