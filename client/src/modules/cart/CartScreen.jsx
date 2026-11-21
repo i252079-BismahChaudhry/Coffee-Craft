@@ -5,7 +5,8 @@
 // Local Storage first and then the whole Cart is checked again, because the check runs whenever
 // a line's Cart Quantity or the set of lines changes.
 // S-07: "Recheck availability" runs the same check again on request (FR-10, BR-11).
-// Editing a line's configuration comes in a later slice.
+// S-09: "Edit" opens the Customization screen for that line (?lineId=); "Save changes" there
+// replaces or merges the line, then this screen opens and checks the whole Cart (BR-13, BR-16).
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { checkCart } from '../../services/api/cartApi.js';
@@ -13,13 +14,10 @@ import { formatPrice } from '../../shared/format/formatPrice.js';
 import LoadingState from '../../shared/components/LoadingState.jsx';
 import { useCart } from './CartContext.jsx';
 import CartQuantityControl from './CartQuantityControl.jsx';
-import { CartLimitError, findPriceChanges } from './cartLines.js';
+import { CartLimitError, findPriceChanges, SAVE_FAILED_MESSAGE } from './cartLines.js';
 import './Cart.css';
 
 const READINESS_TEXT = { ready: 'Ready for confirmation', needs_attention: 'Needs attention' };
-
-// Local Storage refused the change. Not in PRD Appendix A; see the S-06 notes.
-const SAVE_FAILED_MESSAGE = 'Your Cart could not be saved. Please try again.';
 
 // What is sent to the check. The stored price and name are left out, so replacing the stored
 // price after a check does not start another check.
@@ -103,6 +101,15 @@ function CartLine({ line, checked, priceNotice, checkDone, onChangeQuantity, onR
           value={line.cartQuantity}
           onChange={(cartQuantity) => onChangeQuantity(line.lineId, cartQuantity)}
         />
+        <Link
+          className="button button--secondary"
+          to={`/products/${encodeURIComponent(line.productId)}/customize?lineId=${encodeURIComponent(line.lineId)}`}
+          // Marks an opening from the Cart: the screen starts from the line's current values.
+          state={{ editFromCart: true }}
+          aria-label={`Edit ${line.name}, ${line.beanType}, ${line.roastLevel}, ${line.grind}, ${line.amount}`}
+        >
+          Edit
+        </Link>
         <button
           type="button"
           className="button button--secondary"

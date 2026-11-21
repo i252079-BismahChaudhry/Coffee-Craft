@@ -75,3 +75,9 @@
 .cart-recheck .status {
   margin: 0;
 }
+
+/* "Edit" is a link to the Customization screen shown as a button (S-09). */
+.cart-line__actions a.button {
+  display: inline-block;
+  text-decoration: none;
+}

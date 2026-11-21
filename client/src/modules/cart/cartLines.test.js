@@ -5,10 +5,13 @@ import {
   removeLine,
   addLine,
   addLimitProblem,
+  editLine,
+  editLimitProblem,
   isSameConfiguration,
   CartLimitError,
   CART_QUANTITY_LIMIT_MESSAGE,
   CART_LINES_LIMIT_MESSAGE,
+  EDIT_MERGE_LIMIT_MESSAGE,
 } from './cartLines.js';
 
 // PRD 9.1 Example 1.
@@ -135,5 +138,99 @@ describe('findPriceChanges (BR-17, EC-19)', () => {
 
   it('ignores lines the Cart no longer has', () => {
     expect(findPriceChanges([], [checked('a', 'ok', 1300)])).toEqual({ prices: {}, notices: {} });
+  });
+});
+
+// S-09 Edit Cart line (BR-13, BR-16, EC-14). PRD 9.1 Examples 2 and 4 with Example 1 above.
+describe('editLine (BR-16)', () => {
+  const EXAMPLE_2 = {
+    ...EXAMPLE_1,
+    lineId: 'b',
+    beanType: 'Arabica–Robusta',
+    roastLevel: 'Dark',
+    grind: 'Espresso',
+    amount: '500g',
+    cartQuantity: 2,
+    packagePrice: 2600,
+  };
+  const EXAMPLE_4 = {
+    ...EXAMPLE_1,
+    lineId: 'c',
+    productId: 'P2',
+    name: 'Espresso Blend',
+    beanType: 'Arabica',
+    roastLevel: 'Dark',
+    grind: 'Espresso',
+    amount: '1kg',
+    packagePrice: 6400,
+  };
+  const CART = [EXAMPLE_1, EXAMPLE_2, EXAMPLE_4];
+  // What the Customization screen sends: the configuration without lineId or stored price.
+  const configurationOf = ({ lineId: _lineId, packagePrice: _price, ...rest }) => rest;
+
+  it('Example 7 / AC-AV-05: line 2 edited to Arabica is replaced in place with Rs. 2,400, Cart Quantity 2', () => {
+    const edited = { ...configurationOf(EXAMPLE_2), beanType: 'Arabica', packagePrice: 2400 };
+    expect(editLine(CART, 'b', edited)).toEqual([
+      EXAMPLE_1,
+      { ...EXAMPLE_2, beanType: 'Arabica', packagePrice: 2400 },
+      EXAMPLE_4,
+    ]);
+  });
+
+  it('keeps the lineId and the place of the edited line', () => {
+    const next = editLine(CART, 'b', { ...configurationOf(EXAMPLE_2), grind: 'Filter', packagePrice: 2600 });
+    expect(next.map((l) => l.lineId)).toEqual(['a', 'b', 'c']);
+  });
+
+  it('an edit that only changes Cart Quantity replaces the line', () => {
+    const next = editLine(CART, 'a', { ...configurationOf(EXAMPLE_1), cartQuantity: 4, packagePrice: 1200 });
+    expect(next[0]).toEqual({ ...EXAMPLE_1, cartQuantity: 4 });
+  });
+
+  it('identical to another line → the two merge into that line; Cart Quantities add up', () => {
+    // Line 2 edited to exactly Example 1's configuration, Cart Quantity 2.
+    const edited = { ...configurationOf(EXAMPLE_1), cartQuantity: 2, packagePrice: 1200 };
+    expect(editLine(CART, 'b', edited)).toEqual([{ ...EXAMPLE_1, cartQuantity: 3 }, EXAMPLE_4]);
+  });
+
+  it('a merge to exactly Cart Quantity 10 is allowed', () => {
+    const lines = [{ ...EXAMPLE_1, cartQuantity: 8 }, EXAMPLE_2];
+    const edited = { ...configurationOf(EXAMPLE_1), cartQuantity: 2, packagePrice: 1200 };
+    expect(editLimitProblem(lines, 'b', edited)).toBeNull();
+    expect(editLine(lines, 'b', edited)).toEqual([{ ...EXAMPLE_1, cartQuantity: 10 }]);
+  });
+
+  it('a merge above Cart Quantity 10 is blocked with the exact message; the Cart is unchanged', () => {
+    const lines = [{ ...EXAMPLE_1, cartQuantity: 9 }, EXAMPLE_2];
+    const edited = { ...configurationOf(EXAMPLE_1), cartQuantity: 2, packagePrice: 1200 };
+    expect(EDIT_MERGE_LIMIT_MESSAGE).toBe(
+      'An identical item is already in your Cart. Together they would exceed Cart Quantity 10.',
+    );
+    expect(editLimitProblem(lines, 'b', edited)).toBe(EDIT_MERGE_LIMIT_MESSAGE);
+    expect(() => editLine(lines, 'b', edited)).toThrow(CartLimitError);
+    expect(() => editLine(lines, 'b', edited)).toThrow(EDIT_MERGE_LIMIT_MESSAGE);
+    expect(lines).toEqual([{ ...EXAMPLE_1, cartQuantity: 9 }, EXAMPLE_2]);
+  });
+
+  it('the edited line itself is never counted as the identical line', () => {
+    const lines = [{ ...EXAMPLE_1, cartQuantity: 10 }];
+    const edited = { ...configurationOf(EXAMPLE_1), cartQuantity: 10, packagePrice: 1200 };
+    expect(editLimitProblem(lines, 'a', edited)).toBeNull();
+    expect(editLine(lines, 'a', edited)).toEqual(lines);
+  });
+
+  it('a Cart Quantity outside 1 to 10 is blocked (EC-20)', () => {
+    const edited = { ...configurationOf(EXAMPLE_1), cartQuantity: 11, packagePrice: 1200 };
+    expect(editLimitProblem(CART, 'a', edited)).toBe(CART_QUANTITY_LIMIT_MESSAGE);
+  });
+
+  it('an edit is never blocked by the 20-line limit (it does not add a line)', () => {
+    const full = Array.from({ length: 20 }, (_, i) => ({ ...EXAMPLE_1, lineId: `l${i}`, productId: `P${i}` }));
+    const edited = { ...configurationOf(full[0]), grind: 'Filter', packagePrice: 1200 };
+    expect(editLine(full, 'l0', edited)).toHaveLength(20);
+  });
+
+  it('throws for an unknown line instead of adding one', () => {
+    expect(() => editLine(CART, 'nope', { ...configurationOf(EXAMPLE_1), packagePrice: 1200 })).toThrow();
   });
 });

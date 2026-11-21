@@ -1,5 +1,5 @@
-// App shell and routes (AGENTS.md section 3). Still to come in later slices:
-//   ?lineId= on the Customization route to edit a Cart line
+// App shell and routes (AGENTS.md section 3). The Customization route also takes ?lineId= to edit
+// a Cart line (S-09, BR-16).
 import { Routes, Route, Link } from 'react-router';
 import { ProductScreen, ProductDetailsScreen, TasteInformationScreen } from '../modules/catalog/index.js';
 import { CustomizationProvider } from '../modules/customization/index.js';

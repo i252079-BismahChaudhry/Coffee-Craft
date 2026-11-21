@@ -21,6 +21,23 @@ export function defaultSelections(product) {
   return selections;
 }
 
+// While a Cart line is edited, its selections are kept under their own key, so an edit never
+// overwrites the selections of a new configuration of the same Product (and the other way round).
+export function editKey(lineId) {
+  return `line:${lineId}`;
+}
+
+// The selections of a saved Cart line (BR-16: the screen opens with the line's values).
+// A saved name that is not one of the category names is not shown as something else: the field
+// stays empty, and the server names the missing selection (no silent substitution, BR-12).
+export function lineSelections(line, categories) {
+  const selections = {};
+  for (const { field } of SELECTION_FIELDS) {
+    selections[field] = categories[field].includes(line[field]) ? line[field] : null;
+  }
+  return selections;
+}
+
 // True when kept selections can be shown again: an object with each field set to null or to a
 // name from the category lists. Anything else counts as damaged (EC-10).
 export function areUsableSelections(selections, categories) {
@@ -35,9 +52,10 @@ export function areUsableSelections(selections, categories) {
 
 export const INITIAL_STATE = { byProduct: {}, lostNotice: {} };
 
-// Actions:
-//   { type: 'reset', productId, selections, lost }   start (again) from the defaults
+// Actions (`productId` is the key: a productId, or editKey(lineId) while a Cart line is edited):
+//   { type: 'reset', productId, selections, lost }   start (again) from the defaults / the line
 //   { type: 'select', productId, field, value }      the user chose an option
+//   { type: 'discard', productId }                   forget the kept selections (after Save changes)
 export function selectionsReducer(state, action) {
   switch (action.type) {
     case 'reset':
@@ -54,6 +72,11 @@ export function selectionsReducer(state, action) {
         // The "selections were lost" notice is cleared once the user chooses again.
         lostNotice: { ...state.lostNotice, [action.productId]: false },
       };
+    case 'discard': {
+      const { [action.productId]: _selections, ...byProduct } = state.byProduct;
+      const { [action.productId]: _notice, ...lostNotice } = state.lostNotice;
+      return { byProduct, lostNotice };
+    }
     default:
       return state;
   }
