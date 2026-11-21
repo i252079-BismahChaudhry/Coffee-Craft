@@ -1,6 +1,6 @@
 # Coffee Craft — Plan
 
-**Version:** v2.6
+**Version:** v2.7
 
 **Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11) is Done: every check passed and all `docs/` entries are complete. S-12 (Accessories page, instructor addition after D4) and S-13 (About Us page) are Done.
 
@@ -238,13 +238,13 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
   - The Cart shows accessory lines with photo, name, price per item, Cart Quantity, line total and Remove. Only coffee lines go to `POST /api/cart/check`; the subtotal is the server's coffee subtotal plus the accessory line totals.
   - "Accessories" link in the navigation bar; the Cart count includes accessory quantities.
 - **Acceptance criteria:** PRD 9.6 (AC-AC-01 to AC-AC-04); manual steps AC-1 to AC-6 in `MANUAL_TESTS.md`; all prior tests pass (server 115, client 107), plus the new tests.
-- **Evidence:** server 118/118, client 121/121, build passes (21 Nov 2026). Manual steps AC-1 to AC-6 recorded in the "Results" table: the data, API and Cart logic pass, including AC-AC-03 (subtotal Rs. 3,300). The on-screen parts still need a browser. The local `accessories` collection was empty until `npm run seed:accessories` was run, so run it before the demo.
+- **Evidence:** server 118/118, client 121/121, build passes (21 Nov 2026). Manual steps AC-1 to AC-6 pass in a real browser (headless Chrome, 360 and 1280 px), including AC-AC-03 (subtotal Rs. 3,300) — `MANUAL_TESTS.md` Results. The local `accessories` collection was empty until `npm run seed:accessories` was run, so run it before the demo.
 
 #### S-13 About Us page — P2 — Done
 - **Order / depends on:** 13 / S-10 (theme). Recorded in PRD v1.3 (3.1, FR-13) and ADR-002 Amendment 8.
 - **Scope:** `/about` with an "About" link in the navigation bar: hero (bundled Home hero image), "Our Story" (PRD 1.2, 1.3), "What You Can Do", "Our Promise" (BR-12, BR-17, BR-19, BR-20) and "Our Team" (the three members, Section SE-3C). Static: no API call, no new module.
 - **Acceptance criteria:** the page shows only PRD facts; it works at 360px and 1280px with no horizontal scrolling; keyboard focus is visible; all prior tests pass.
-- **Evidence:** server 118/118, client 121/121, build passes (21 Nov 2026); manual steps AB-1 to AB-3 in `MANUAL_TESTS.md`: AB-1 content and links pass (rendered page); AB-2 and AB-3 need a browser.
+- **Evidence:** server 118/118, client 121/121, build passes (21 Nov 2026); manual steps AB-1 to AB-3 in `MANUAL_TESTS.md`: AB-1 to AB-3 pass in a real browser (headless Chrome, 360 and 1280 px).
 
 ---
 
@@ -255,7 +255,7 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 3. Done: every check in `MANUAL_TESTS.md` passed on the S-10 design (reported 21 Nov 2026, "Results" table).
 4. Done: the Unsplash photo pages are recorded (OI-8). OI-7 to OI-10 are closed.
 5. Done: all three members filled in their entries in `docs/workflow-evidence.md` and `docs/contribution-log.md` (21 Nov 2026).
-6. Before the demo, on the demo laptop: run `npm run seed` and `npm run seed:accessories` in `server/`. Then check in a browser the on-screen parts of AC-1 to AC-6 and AB-1, plus AB-2 and AB-3, and record them in the `MANUAL_TESTS.md` "Results" table. Then rehearse the demo before 27 Nov: the PRD 9.5 cases (AC-AV-01, AC-AV-02 / Example 7, AC-CU-01 to AC-CU-03), the plan history (`git log plan.md`), one complete slice loop, a revised or rejected AI output (`docs/final-report.md` section 3), and one CCP trade-off. Every member must be able to explain each part.
+6. Before the demo, on the demo laptop: run `npm run seed` and `npm run seed:accessories` in `server/`. Then rehearse the demo before 27 Nov: the PRD 9.5 cases (AC-AV-01, AC-AV-02 / Example 7, AC-CU-01 to AC-CU-03), the plan history (`git log plan.md`), one complete slice loop, a revised or rejected AI output (`docs/final-report.md` section 3), and one CCP trade-off. Every member must be able to explain each part.
 7. Record each change to this plan as its own commit, with a new version number at the top.
 
 ---
@@ -284,3 +284,4 @@ Each version is its own commit, so `git log -p plan.md` shows every change, with
 | v2.4 | 21 Nov 2026 | Bismah Chaudhry and Hafza Naz confirmed PRD v1.2 (Accessories) and v1.3 (About Us) and the ADR amendments for S-12 and S-13; all three members agree. |
 | v2.5 | 21 Nov 2026 | Objective now names the separate `accessories` module (S-12). Dates removed from the new ADR amendment headings. `docs/final-report.md` updated for S-12: five operations, the accessories collection, the accessory-line exception to ADR-006, and 239 tests. AC-1 to AC-6 and AB-1 recorded in the "Results" table (data, API and logic pass; screen parts need a browser). AB-2 and AB-3 are still open, and the accessories must be seeded before the demo. |
 | v2.6 | 21 Nov 2026 | Added §2.3 (the D4 Stage 2 context review, with evidence). The Workflow Evidence Log now has every D4 field for every slice (acceptance criteria, mode with reason, plan version, major issue / change, integration status, quality gates), an S-11 entry, and S-01, S-02 and S-05 to S-08 corrected from the build session. The contribution log has the real AI session references and decisions. Version History notes v2.0, v2.2 and v2.3. |
+| v2.7 | 21 Nov 2026 | AC-1 to AC-6 and AB-1 to AB-3 run in a real browser (headless Chrome driven through the DevTools Protocol, 360 and 1280 px): all pass, with screenshots; recorded in `MANUAL_TESTS.md` Results. S-12 and S-13 have no open checks left. |

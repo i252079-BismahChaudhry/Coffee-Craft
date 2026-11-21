@@ -254,14 +254,14 @@
 | **AI Chat ref** | Claude Code (Claude Opus 5.5), 21 Nov 2026 session |
 | **Iterations** | Several — first version with 13 items; then rebuilt after the "Accessories Collection" reference design (12 items, hero, category tabs, sort); team photos for the hero and seven accessories; photos added to Cart thumbnails |
 | **Commits** | `c2f56bb` (committed from Rabbia Akhtar's Git account) |
-| **Test result** | Server 118/118 (115 + 3 new), client 121/121 (107 + 14 new), build passes; the data, API and logic parts of manual checks AC-1 to AC-6 pass (`MANUAL_TESTS.md` Results) |
+| **Test result** | Server 118/118 (115 + 3 new), client 121/121 (107 + 14 new), build passes; manual checks AC-1 to AC-6 pass in a real browser at 360 and 1280 px (`MANUAL_TESTS.md` Results) |
 | **Accept/Revise** | Accepted — instructor-directed feature added after D4 submission, theme consistent, all prior tests pass; recorded in PRD v1.2 and the ADR amendments |
 | **PR** | #11, merged by Rabbia |
 | **Acceptance criteria** | AC-AC-01 to AC-AC-04 (PRD 9.6), AC-1 to AC-6 — `plan.md` §3.2 S-12 |
 | **Major issue / change** | Instructor-requested feature → PRD v1.2 and ADR-002 A7, ADR-003 A2, ADR-004 A2, ADR-005 A4, ADR-006 A1. The local `accessories` collection was empty until `npm run seed:accessories` was run |
 | **Plan version** | Added in v2.0; PRD and ADRs in v2.1; results in v2.5 |
 | **Integration status** | Merged to `main` by PR #11 (`c025744`, 21 Nov 2026) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge; the on-screen parts of the manual checks still have to be seen in a browser |
+| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
@@ -275,14 +275,14 @@
 | **AI Chat ref** | Claude Code (Claude Opus 5.5), 21 Nov 2026 session |
 | **Iterations** | 1 |
 | **Commits** | `8a1f645` |
-| **Test result** | Server 118/118, client 121/121, build passes; AB-1 content and links pass (rendered page); AB-2 and AB-3 still need a browser |
+| **Test result** | Server 118/118, client 121/121, build passes; AB-1 to AB-3 pass in a real browser at 360 and 1280 px (`MANUAL_TESTS.md` Results) |
 | **Accept/Revise** | Accepted — static page with PRD facts only, same theme |
 | **PR** | #12, merged by Rabbia |
 | **Acceptance criteria** | AB-1 to AB-3; only PRD facts on the page — `plan.md` §3.2 S-13 |
 | **Major issue / change** | New page → PRD v1.3 (FR-13) and ADR-002 Amendment 8 |
 | **Plan version** | Added in v2.2; confirmed in v2.4 |
 | **Integration status** | Merged to `main` by PR #12 (`00d2ba3`, 21 Nov 2026) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge; the on-screen parts of the manual checks still have to be seen in a browser |
+| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
