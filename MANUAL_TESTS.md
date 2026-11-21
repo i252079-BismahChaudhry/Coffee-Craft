@@ -143,3 +143,34 @@ Prices and messages come from `POST /api/configurations/quote`; the automated ch
 | U-9 (Cart design) | Open `/cart` with the Example 6 Cart, with Arabica–Robusta of P1 set unavailable (see R-3). | Each line shows the option chips, "Rs. X per package", the − / + stepper with the "Cart Quantity" label, Edit and Remove, and "Line total" on the right (none for the flagged line). The Cart Summary shows Total Packages 4, Subtotal Rs. 7,600, "Needs attention" (the exact text) and "Continue Shopping", which opens Home. A screen reader names every chip ("Bean Type", "Roast Level", …) and each stepper button with the Product and configuration. |
 | U-4 (NFR-06) | Keyboard only: Tab through the navigation bar, the cards, the Customization chips and the Cart buttons. | Every control has a visible focus ring (a cream ring on the dark bar; a ring around the whole card on the browse page). |
 | U-5 (NFR-04) | View `/`, a Product page, Customization, the Cart (with items and empty) and "Page not found" at 360px and 1280px. | No horizontal scrolling; prices stay on one line; the Cart summary is beside the lines at 1280px and below them at 360px. |
+
+## Non-functional checks (PRD 11, NFR-01, NFR-02, NFR-05, NFR-07)
+
+| # | Steps | Expected |
+|---|---|---|
+| N-1 (NFR-01) | Ask 5 first-time users who are not team members to do the main task without help: "Find a coffee you like, read about it, choose your options and add it to the Cart." Start them on `/`, give no hints, and note for each user: completed (yes/no), time taken, where they hesitated. | At least 4 of 5 complete the task unaided. |
+| N-2 (NFR-02) | Laptop, latest Chrome, server and MongoDB running locally, seeded catalogue. In DevTools → Network, do 20 actions: 5 × load `/`, then 15 filter changes (each Bean Type, each Roast Level, each Strength band, "Available only" on and off). For each action, note the time from the click to the list being shown (the `/api/products` request time plus rendering; use the Performance panel, or a stopwatch for the rendering). | At least 19 of the 20 actions (≥ 95%) show results within 2 seconds. |
+| N-3 (NFR-05) | Run the main flow in the latest desktop Chrome, Edge and Firefox: browse and filter, open Taste Information and Product Details, customize Example 2 (PRD 9.1), add it to the Cart, change Cart Quantity, edit and remove a line, recheck, reload. | The flow works the same way in all three browsers; prices and messages are identical. |
+| N-4 (NFR-07) | DevTools → Application → Local Storage: inspect `http://localhost:5173`. Search the repository for secrets (`git grep -iE "mongodb(\+srv)?://|password|secret"`). Check that `server/.env` is not tracked (`git ls-files server/.env` prints nothing). Send a malformed request (for example `POST /api/cart/check` with `{"lines":"x"}`). | Local Storage holds only `coffeeCraftCart`; no secret is in the repository; `.env` is not tracked; the malformed request returns 400 `BAD_REQUEST`. No form asks for personal data. |
+
+## Equivalence partitions and boundary values (Testing guide: EP / BVA)
+
+Only where a real range or set of classes exists. The automated tests that already cover the cases are named, so the result can be shown by running `npx vitest run`.
+
+| Input | Technique | Classes or values tested | Expected | Where |
+|---|---|---|---|---|
+| Cart Quantity (1 to 10) | BVA | 0, 1, 10, 11 (and 2.5, "3", null as invalid types) | 1 and 10 accepted; 0, 11 and non-whole values blocked with "Cart Quantity must be between 1 and 10." (client) and 400 (server) | `client/src/modules/cart/cartLines.test.js`, `server/tests/cart.api.test.js` |
+| Number of Cart lines (at most 20) | BVA | 20, 21 | 20 accepted; 21 rejected (400) and blocked in the browser with "Your Cart can hold at most 20 different items."; a saved Cart with 21 lines is unreadable | `server/tests/cart.api.test.js`, `client/src/modules/cart/cartStorage.test.js`, `cartLines.test.js` |
+| Merge of identical lines (total ≤ 10) | BVA | 9 + 1 = 10, 9 + 2 = 11, 10 + 10 | 10 merges; 11 or more is blocked with "An identical item is already in your Cart. Together they would exceed Cart Quantity 10." | `client/src/modules/cart/cartLines.test.js` |
+| Strength (1 to 5) → filter band | EP | Mild 1–2, Medium 3, Strong 4–5 | Each Product appears in its band only | `server/tests/filtering.test.js` |
+| Amount | EP | 250g (×1), 500g (×2), 1kg (×4); a value not offered | Examples 1, 2 and 4 prices; not offered → invalid, no price | `server/tests/quote.api.test.js` |
+| Selection value | EP | offered and available; offered but unavailable; not offered; missing | `ok`; `unavailable`; `invalid` with the Appendix A text; `MISSING_SELECTION` with "Please choose a …" (200) | `server/tests/quote.api.test.js`, `cart.api.test.js` |
+| Saved Cart in Local Storage | EP | valid list; not JSON; not a list; missing field; wrong type; duplicate `lineId` | valid → restored; every other class → empty Cart with "Your saved Cart could not be restored." | `client/src/modules/cart/cartStorage.test.js` |
+
+## Results
+
+Fill in one row per check when it is run (Testing guide: Actual result and Pass/Fail). Copy the ID from the tables above. A check that has not been run is not a Pass.
+
+| ID | Date | Tester | Browser / width | Actual result | Pass / Fail | Notes (bug, fix commit, retest) |
+|---|---|---|---|---|---|---|
+| | | | | | | |

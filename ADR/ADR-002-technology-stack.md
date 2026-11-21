@@ -209,7 +209,7 @@ Closes the last minor questions from the third validation round.
 - Icons are decoration next to existing text. They use `aria-hidden="true"` and never replace a text label, a status text or a PRD message (NFR-06: text labels; no information by colour or icon alone).
 - Lucide React is an icon set, not a UI component library or CSS framework, so the Styling row of Amendment 1 is unchanged: plain CSS or CSS Modules only.
 - Client only. The server gets no new dependency.
-- Not installed as of 21 November 2026 (`client/package.json`). Install it with `npm install lucide-react` in `client/`, and commit `package.json` and `package-lock.json` together with the change that first uses it.
+- Installed in `client/` at the exact version `1.77.0` (no `^` range) and first used in the D4 UI redesign. Change the version only on purpose, and commit `package.json` and `package-lock.json` together.
 
 **Consequences:** AGENTS.md section 3 lists the tool. Any other icon, UI or styling package still needs human approval.
 

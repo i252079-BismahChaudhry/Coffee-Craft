@@ -1,6 +1,6 @@
 # Coffee Craft — Workflow Evidence Log
 
-**Covers:** slices S-01 to S-09 (`plan.md` v1.0)
+**Covers:** slices S-01 to S-10 (`plan.md` v1.2)
 **Last updated:** 21 November 2026
 
 > This log records how each slice was built (ADR-002 Amendment 4). It does not add or change requirements. `PRD.md`, `architecture.md` and the ADRs decide.
@@ -31,14 +31,16 @@
 | S-07 Cart Availability Recheck | Hafza | FR-10, BR-11, BR-12, BR-17, EC-13, EC-19, EC-21 | AC-10, AC-AV-02, AC-CA-06; Examples 7 and 8 | To fill (Hafza) | To fill (Hafza) | To fill (Git: 1 commit, `8149ede`) | Server 112/112, client 90/90 | Accept | Recorded in v1.0 | #8 | Merged (#8 by Hafza) |
 | S-08 Taste Information | Bismah | FR-03, EC-03, EC-10, EC-17 | AC-03; selections kept on return (EC-10) | To fill (Bismah) | To fill (Bismah) | To fill (Git: 1 commit, `84bd4b6`) | Server 112/112, client 92/92 | Accept | Recorded in v1.0 | #9 | Merged (#9 by Bismah) |
 | S-09 Edit Cart Line | Rabbia | BR-13, BR-16 (edit and merge), EC-14 | AC-AV-02, AC-AV-05; Example 7; merge-limit message (Appendix A) | To fill (Rabbia). Recorded facts: one written task prompt; the agent implemented and tested it without asking questions; Rabbia reviewed the result and merged the PR | Claude Code session `6cbe528f-6619-4e1f-87be-4c9e24caa06d` (Claude Opus 5.5) | 1 implementation pass; all tests passed on the first run; one formatting fix before the commit | Server 115/115, client 107/107; client build compiles | Accept. Four open questions raised for the team (`plan.md` OI-1 to OI-4) | Recorded in v1.0 | #10 | Merged (#10 by Rabbia) |
+| S-10 UI design improvement (D4) | Rabbia | NFR-01, NFR-04, NFR-06; ADR-002 Amendments 5 and 6; ADR-005 Amendment 3 | All automated tests pass; Appendix A texts unchanged; no price arithmetic in the browser; U-1 to U-9 and the earlier NFR-04/06 checks pass on the new design | To fill (Rabbia) | To fill (Rabbia) | Git: 3 commits straight to `main` (`0169511` "working on UI", `82149c1` and `7ef0616` "complete UI redesign"). A reference image (`refrence image/`) was used for the design | Server 115/115, client 107/107, build passes (at `7ef0616`). Manual checks U-1 to U-9: not yet run | To fill (Rabbia): Accept / Revise. Open: `plan.md` OI-7, OI-8, OI-10 | Recorded in v1.2 | None: committed directly to `main` | On `main` |
 
 ## Integration check on `main`
 
 | Date | Commit | Server | Client |
 |---|---|---|---|
 | 21 Nov 2026 | `31b04d1` (after `plan.md` v1.0 and the README update) | 115/115 passed (5 files) | 107/107 passed (11 files) |
+| 21 Nov 2026 | `7ef0616` (after the S-10 UI redesign) | 115/115 passed (5 files) | 107/107 passed (11 files); `vite build` passes |
 
-Manual checks (`MANUAL_TESTS.md`) are not recorded here yet. Add the results per slice when they are run (see `plan.md` OI-5).
+Manual checks (`MANUAL_TESTS.md`) are not recorded here yet. Record them in the "Results" table of `MANUAL_TESTS.md` when they are run (see `plan.md` OI-5 and S-11).
 
 ## Other merged work (not a slice)
 
@@ -48,3 +50,5 @@ Manual checks (`MANUAL_TESTS.md`) are not recorded here yet. Add the results per
 | `d20aa93` | ADR-002 Amendment 4: allows `plan.md` and `docs/` | Bismah |
 | `11d5898` | `plan.md` v1.0 | Rabbia |
 | `31b04d1` | README setup, run and test instructions | Rabbia |
+| `2758d3a` | This log and `docs/contribution-log.md` | Rabbia |
+| Working copy (not yet committed) | `plan.md` v1.2 (S-10, S-11, OI-7 to OI-10); NFR, EP/BVA and Results sections in `MANUAL_TESTS.md`; S-10 entries in both logs; `docs/final-report.md` draft; ADR-002 Amendment 5 install note corrected | Bismah (with Claude Code) |

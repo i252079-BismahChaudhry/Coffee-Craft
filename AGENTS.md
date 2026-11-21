@@ -6,7 +6,7 @@ This file gives future AI coding agents practical instructions for working on Co
 
 **Before making any code change, read:**
 
-1. `PRD.md` — the final validated PRD (Version 1.0): requirements, business rules, sample catalogue, worked examples, edge cases, and acceptance criteria.
+1. `PRD.md` — the final validated PRD (Version 1.1): requirements, business rules, sample catalogue, worked examples, edge cases, and acceptance criteria.
 2. `architecture.md` — the consolidated architecture.
 3. All six Accepted ADRs in `ADR/` (ADR-002 to ADR-005 each end with an Amendment 1 that you must also read):
    - `ADR-001-architecture-style.md`
@@ -56,7 +56,7 @@ The architecture is governed by the six Accepted ADRs (with their amendments). `
 
 ### 2.2 PRD status
 
-The PRD is **final (Version 1.0)**. Every business rule in it is decided and must be implemented exactly as written:
+The PRD is **final (Version 1.1)**. Every business rule in it is decided and must be implemented exactly as written:
 
 - Filters (BR-21), option validation (BR-14), pricing (BR-15), availability (BR-08 to BR-13), Cart rules (BR-16, BR-17, BR-19), product data rules (BR-18, BR-22), and the NFR targets (NFR-01 to NFR-07).
 - The sample catalogue in PRD section 6.5 is the catalogue to seed into MongoDB. The worked examples in PRD section 9.1 are the expected values for tests.
@@ -501,7 +501,7 @@ If a test cannot be automated (components, layout, accessibility, usability), ad
 
 ## 14. Handling Missing or Unclear Requirements
 
-There are no proposed, pending, or open requirements in PRD v1.0. Section 10 of the PRD records the decision for every earlier open question.
+There are no proposed, pending, or open requirements in PRD v1.1. Section 10 of the PRD (including 10.3, the questions found during the build) records the decision for every earlier open question.
 
 If a task needs something that is not in the PRD, the architecture, or the ADRs:
 

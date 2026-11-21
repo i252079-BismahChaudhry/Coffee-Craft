@@ -9,8 +9,8 @@
 
 | Member | Slices led | PRs merged | Other contributions |
 |---|---|---|---|
-| Bismah Chaudhry | S-01, S-02, S-08 | #1, #3, #9 | ADR-002 Amendment 4 (`d20aa93`). Owner of the GitHub repository. |
-| Rabbia Akhtar | S-03, S-04, S-09 | #2, #5, #10 | Resolved the S-02/S-03 merge conflicts (`65cb696`); `plan.md` v1.0 (`11d5898`); README (`31b04d1`) |
+| Bismah Chaudhry | S-01, S-02, S-08 | #1, #3, #9 | ADR-002 Amendment 4 (`d20aa93`); D4 completeness check and `plan.md` v1.2 (not yet committed). Owner of the GitHub repository. |
+| Rabbia Akhtar | S-03, S-04, S-09, S-10 | #2, #5, #10 | Resolved the S-02/S-03 merge conflicts (`65cb696`); `plan.md` v1.0 (`11d5898`); README (`31b04d1`) |
 | Hafza Naz | S-05, S-06, S-07 | #4, #6, #7, #8 | Project documents `AGENTS.md`, `PRD.md`, ADRs (PR #4, `f6b7276`) |
 
 Each slice PR was merged by its lead. S-01 was committed directly to `main` (no PR).
@@ -25,6 +25,7 @@ Each slice PR was merged by its lead. S-01 was committed directly to `main` (no 
 | S-02 Browse Products and Product Details | `92aa620`, `a0824ac` | #1 and #3 (Bismah) | To fill | To fill. `a0824ac` has a Claude co-author trailer | `a0824ac`: fixed the product card after the S-03 merge (PR #3) |
 | S-08 Taste Information | `84bd4b6` | #9 (Bismah) | To fill | To fill | — |
 | Documents | `d20aa93` | Direct to `main` | Wrote ADR-002 Amendment 4: `plan.md` at the root and the `docs/` folder for the D4 documents | To fill | — |
+| Documents (D4 completeness check) | Not yet committed | — | `plan.md` v1.2; NFR, EP/BVA and Results sections in `MANUAL_TESTS.md`; S-10 entries in both logs; first draft of `docs/final-report.md` | Claude Code (Claude Opus 5.5), this session | Corrected the ADR-002 Amendment 5 note ("not installed", though `lucide-react` 1.77.0 is used) |
 
 ## Rabbia Akhtar
 
@@ -34,6 +35,8 @@ Each slice PR was merged by its lead. S-01 was committed directly to `main` (no 
 | S-04 Customization and Price Quote | `f6b5b8a` | #5 (Rabbia) | To fill | To fill | — |
 | S-09 Edit Cart Line | `7f4e1ad` | #10 (Rabbia) | To fill. Choices made in the code and still open for the team: the save-failure text, "Page not found" for an unknown `lineId`, an unknown saved option opening as an empty field, and Edit shown on lines that are no longer offered (`plan.md` OI-1 to OI-4) | Claude Code session `6cbe528f-6619-4e1f-87be-4c9e24caa06d` (Claude Opus 5.5): implementation, tests and `MANUAL_TESTS.md` E-1 to E-11 | — |
 | Documents | `11d5898`, `31b04d1` | Direct to `main` | To fill | Same Claude Code session (drafted `plan.md` v1.0 and the README) | README uses `MONGODB_URI` (the name the server reads), not `MONGO_URI` |
+| S-10 UI design improvement (D4) | `0169511`, `82149c1`, `7ef0616` | None: direct to `main` | To fill. Recorded in ADRs: Lucide icons (ADR-002 Amendment 5), bundled Home hero image (ADR-002 Amendment 6), Google Fonts and decorative Unsplash photos (ADR-005 Amendment 3) | To fill | — |
+| Documents | `2758d3a` | Direct to `main` | — | To fill | — |
 
 ## Hafza Naz
 

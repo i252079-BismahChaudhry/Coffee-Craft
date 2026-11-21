@@ -4,10 +4,10 @@
 **Project:** Coffee Craft  
 **Date:** 19 November 2026  
 **Architecture status:** Consolidated from the six Accepted ADRs (ADR-002 to ADR-005 carry Amendment 1)  
-**Source requirements:** `PRD.md` — Final validated PRD, Version 1.0  
+**Source requirements:** `PRD.md` — Final validated PRD, Version 1.1  
 **Scope:** Customer browsing-to-Cart review flow
 
-> **Source note:** This architecture is based on the final validated PRD v1.0. All business rules in that PRD (customization validation, pricing, availability, Cart behaviour, NFR targets) are final and are implemented as written. Earlier statements in the ADRs that call a rule "proposed" or "pending" are superseded by PRD v1.0 and by the ADR amendments.
+> **Source note:** This architecture is based on the final validated PRD v1.1. All business rules in that PRD (customization validation, pricing, availability, Cart behaviour, NFR targets) are final and are implemented as written. Earlier statements in the ADRs that call a rule "proposed" or "pending" are superseded by PRD v1.0 and by the ADR amendments.
 
 ## 1. System Overview
 
@@ -64,7 +64,7 @@ The architecture is intended to:
 
 ### 3.2 Architecture Significant Requirements (ASRs)
 
-All ASRs below are **final** (PRD v1.0). Not every requirement is an ASR: simple display requirements (for example FR-01, FR-04) and usability (NFR-01) do not change the structure and are not listed.
+All ASRs below are **final** (PRD v1.1). Not every requirement is an ASR: simple display requirements (for example FR-01, FR-04) and usability (NFR-01) do not change the structure and are not listed.
 
 | ASR | Source requirement | Why it is architecturally significant | Architectural concern created | Architectural response |
 |---|---|---|---|---|
@@ -342,7 +342,7 @@ The Cart availability recheck (FR-10) must not be interpreted as implementing an
 
 ### 10.3 Business decisions
 
-There are no open or pending business decisions. Every question in the earlier PRD drafts was closed in PRD v1.0, Section 10. The architecture applies those decisions: filters (BR-21), validation (BR-14), pricing (BR-15), availability (BR-08 to BR-13), Cart (BR-16, BR-17, BR-19), and data rules (BR-18, BR-20, BR-22).
+There are no open or pending business decisions. Every question in the earlier PRD drafts was closed in PRD v1.1, Section 10. The architecture applies those decisions: filters (BR-21), validation (BR-14), pricing (BR-15), availability (BR-08 to BR-13), Cart (BR-16, BR-17, BR-19), and data rules (BR-18, BR-20, BR-22).
 
 ## 11. Architecture Diagram
 
@@ -418,9 +418,9 @@ ADR-002, ADR-003, ADR-004, and ADR-005 each end with an **Amendment 1 (19 Novemb
 ## Architecture Consistency Notes
 
 - This document does not change any Accepted ADR decision. It adds ADR-006 and the amendments listed in section 12.
-- Constraint IDs CON-01 to CON-09 and requirement IDs (FR, BR, EC, NFR) follow PRD v1.0.
+- Constraint IDs CON-01 to CON-09 and requirement IDs (FR, BR, EC, NFR) follow PRD v1.1.
 - The five modules remain internal modules of one Modular Monolith; no sixth module exists.
 - The MERN stack is selected by ADR-002, not by the PRD.
 - All ASRs (ASR-01 to ASR-10) are final; there are no pending or candidate ASRs.
-- The architecture applies the final catalogue, pricing, availability, and Cart rules from PRD v1.0.
+- The architecture applies the final catalogue, pricing, availability, and Cart rules from PRD v1.1.
 - The scope ends at Cart review; no excluded feature has been added.
