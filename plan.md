@@ -1,8 +1,8 @@
 # Coffee Craft — Plan
 
-**Version:** v1.8
-**Date:** 21 November 2026
-**Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11): every check passed (21 Nov 2026); only the members' "To fill" entries in `docs/` remain.
+**Version:** v1.9
+
+**Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11) is Done: every check passed and all `docs/` entries are complete.
 
 > This plan records the build order and progress (ADR-002 Amendment 4). It does not add or change requirements, rules or architecture. If it disagrees with `PRD.md`, `architecture.md` or an Accepted ADR, those decide, and the difference is raised with the team. The Git history of this file is the plan history.
 
@@ -72,7 +72,7 @@ Priority: **P1** means the slice is needed for the main task (find, understand, 
 | 8 | S-08 Taste Information | P2 | S-02, S-04 | FR-03, AC-03, EC-03, EC-10, EC-17 | Done |
 | 9 | S-09 Edit Cart Line | P1 | S-04, S-06, S-07 | BR-13, BR-16 (edit and merge), EC-14, AC-AV-02, AC-AV-05, Example 7 | Done |
 | 10 | S-10 UI design improvement (D4) | P2 | S-01 to S-09 | NFR-01, NFR-04, NFR-06; ADR-002 Amendments 5 and 6; ADR-005 Amendment 3 | Done |
-| 11 | S-11 Final validation | P1 | S-01 to S-10 | PRD 15, PRD 9.5, NFR-01 to NFR-07, Gate 5 | In progress |
+| 11 | S-11 Final validation | P1 | S-01 to S-10 | PRD 15, PRD 9.5, NFR-01 to NFR-07, Gate 5 | Done |
 
 Dependency order: S-01 → S-02 → (S-03, S-04) → S-05 → S-06 → S-07 → S-09. S-08 needs S-02 and S-04. S-10 restyles every screen after S-09. S-11 comes last.
 
@@ -202,7 +202,7 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 - **Evidence:** commits `0169511`, `82149c1`, `7ef0616` (Rabbia); `MANUAL_TESTS.md` section "UI design (D4)"; automated tests on `7ef0616`: server 115/115, client 107/107; build passes.
 - **Open questions:** OI-7, OI-8, OI-9 and OI-10 are closed.
 
-#### S-11 Final validation — P1 — In progress
+#### S-11 Final validation — P1 — Done
 - **Order / depends on:** 11 / everything.
 - **Scope:**
   - Run every check in `MANUAL_TESTS.md` and record the actual result and Pass/Fail (section "Results").
@@ -223,7 +223,7 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 2. Done: N-1 to N-4 passed and are recorded (OI-5 closed).
 3. Done: every check in `MANUAL_TESTS.md` passed on the S-10 design (reported 21 Nov 2026, "Results" table).
 4. Done: the Unsplash photo pages are recorded (OI-8). OI-7 to OI-10 are closed.
-5. Each member fills in their "To fill" entries in `docs/workflow-evidence.md` and `docs/contribution-log.md`. Complete the open parts of `docs/final-report.md`, marked "To fill", with the measured results.
+5. Done: all three members filled in their entries in `docs/workflow-evidence.md` and `docs/contribution-log.md` (21 Nov 2026).
 6. Rehearse the demo before 27 Nov: the PRD 9.5 cases (AC-AV-01, AC-AV-02 / Example 7, AC-CU-01 to AC-CU-03), the plan history (`git log plan.md`), one complete slice loop, a revised or rejected AI output (`docs/final-report.md` section 3), and one CCP trade-off. Every member must be able to explain each part.
 7. Record each change to this plan as its own commit, with a new version number at the top.
 
@@ -242,3 +242,4 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 | v1.6 | 21 Nov 2026 | OI-8 closed: the Unsplash page and photographer of each card photo are recorded in `cardImages.js`. |
 | v1.7 | 21 Nov 2026 | OI-5 closed and S-10 Done: N-1 to N-3 and every manual check passed (reported by Rabbia, `MANUAL_TESTS.md` Results). S-11 waits only for the members' "To fill" entries in `docs/`. |
 | v1.8 | 21 Nov 2026 | ADR check: ADR-002 Amendments 4 to 6 and ADR-005 Amendment 3 recorded as agreed by all three members; the hero image size accepted for the demo (ADR-002 Amendment 6); a reading note added to ADR-001 (its "open"/"pending" text is superseded by PRD v1.1); the ADR-002 to ADR-005 reading notes point to PRD v1.1; dates removed from the amendment headings. Added a demo rehearsal step (Next Steps 6). |
+| v1.9 | 21 Nov 2026 | S-11 Done: all three members completed their entries in `docs/workflow-evidence.md` and `docs/contribution-log.md`. Next Step 5 marked Done. |
