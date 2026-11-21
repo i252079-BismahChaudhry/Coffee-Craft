@@ -1,0 +1,742 @@
+/* Premium finish, after the reference image: metallic gold text, deep green "Available" badges,
+   copper-gold buttons and rich brown cards with a gold hairline. Purely visual and additive:
+   no layout, sizes or behaviour change. Plain CSS (ADR-002 Amendment 1). Loaded last from
+   main.jsx and unlayered, so it sits on top of the earlier styles. */
+:root {
+  --gold-shine: linear-gradient(
+    100deg,
+    #b8823f 0%,
+    #e9c48a 28%,
+    #fbe7c1 45%,
+    #d9a45c 62%,
+    #a8722f 100%
+  );
+  --copper-button: linear-gradient(180deg, #e6ac68 0%, #cf8a45 55%, #b8722f 100%);
+  --premium-green: #2f4a2a; /* deep coffee-leaf green: badge background (cream text 9:1) */
+  --premium-green-edge: #c9a36a; /* gold edge around the green badge */
+  --premium-card: linear-gradient(165deg, rgba(64, 38, 24, 0.97) 0%, rgba(38, 22, 14, 0.98) 100%);
+  --premium-border: rgba(217, 164, 92, 0.42);
+}
+
+/* ---------- Page: deeper brown with warm candle-light glows ---------- */
+body {
+  background:
+    radial-gradient(ellipse 55% 30% at 50% 0%, rgba(217, 154, 85, 0.1), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 0% 100%, rgba(120, 70, 30, 0.18), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 100% 60%, rgba(120, 70, 30, 0.12), transparent 70%),
+    linear-gradient(180deg, #24150f 0%, #1c0f09 100%);
+  background-attachment: fixed;
+}
+
+/* ---------- Navigation: gold hairline under the bar ---------- */
+.site-header {
+  background: linear-gradient(180deg, #1d0e07 0%, #150904 100%);
+  border-bottom-color: transparent;
+  box-shadow:
+    0 1px 0 rgba(217, 164, 92, 0.35),
+    0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.site-header__home .icon {
+  filter: drop-shadow(0 0 6px rgba(233, 180, 110, 0.35));
+}
+
+.site-header__link::after {
+  background: var(--gold-shine);
+}
+
+/* ---------- Metallic gold text on the accent words and headings ---------- */
+.page-title__accent,
+.hero__title em,
+.collection-intro__title em {
+  background: var(--gold-shine);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(217, 154, 85, 0.25));
+}
+
+.page-title::after {
+  border-bottom-color: #e2b877;
+}
+
+:where(.eyebrow) {
+  color: #e2b877;
+}
+
+.eyebrow--rule::after {
+  background: linear-gradient(90deg, #d9a45c, transparent);
+}
+
+.filter-panel__group legend,
+:where(.price) {
+  background: var(--gold-shine);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Buttons: copper-gold with a soft top shine ---------- */
+:where(button, .button):not(:where(.button--secondary, .button--danger)) {
+  border-color: #e0a965;
+  background: var(--copper-button);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 205, 0.45),
+    0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+:where(button, .button):not(:where(.button--secondary, .button--danger)):hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 205, 0.55),
+    0 8px 26px rgba(217, 154, 85, 0.4);
+}
+
+/* Secondary buttons: dark with a gold outline, as "View Details" in the reference. */
+:where(.button--secondary) {
+  background: rgba(28, 15, 9, 0.7);
+  border-color: rgba(226, 184, 119, 0.65);
+}
+
+:where(.button--secondary):hover:not(:disabled) {
+  background: rgba(64, 38, 24, 0.9);
+  border-color: #e2b877;
+  box-shadow: 0 0 0 1px rgba(226, 184, 119, 0.25), 0 6px 18px rgba(217, 154, 85, 0.18);
+}
+
+.product-links--primary-first a:first-child {
+  background: var(--copper-button);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 205, 0.45);
+}
+
+/* ---------- Badges: deep green with a gold edge ("Available" in the reference) ---------- */
+:where(.badge):not(.badge--unavailable) {
+  border-color: var(--premium-green-edge);
+  background: linear-gradient(180deg, #3a5a33, var(--premium-green));
+  color: var(--cream);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 10px rgba(201, 163, 106, 0.15);
+}
+
+/* ---------- Cards and panels: rich brown with a gold hairline and inner glow ---------- */
+:where(.card, .panel),
+.filter-panel,
+.highlights {
+  border-color: var(--premium-border);
+  background: var(--premium-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 180, 0.08),
+    inset 0 0 40px rgba(217, 154, 85, 0.04),
+    var(--shadow-md);
+}
+
+.product-card {
+  border-color: var(--premium-border);
+  background: var(--premium-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 180, 0.08),
+    inset 0 0 40px rgba(217, 154, 85, 0.05),
+    var(--shadow-md);
+}
+
+.product-card:hover {
+  border-color: #e2b877;
+  box-shadow:
+    0 0 0 1px rgba(226, 184, 119, 0.55),
+    0 16px 44px rgba(217, 154, 85, 0.22);
+}
+
+/* Photo column fades softly into the card, like the candle-lit product shots. */
+.product-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 70%, rgba(38, 22, 14, 0.55));
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .product-card__media::after {
+    background: linear-gradient(180deg, transparent 70%, rgba(38, 22, 14, 0.55));
+  }
+}
+
+.product-card__chip dd {
+  border-color: rgba(226, 184, 119, 0.45);
+  background: rgba(20, 10, 6, 0.5);
+}
+
+/* Filter checkboxes in the gold accent. */
+.filter-panel__option input {
+  accent-color: #d9a45c;
+}
+
+/* ---------- Cart page, after the Cart reference image ---------- */
+/* Line cards and summary: deep brown with a warm corner glow and a gold hairline. */
+.cart-line,
+.cart-summary {
+  border-color: var(--premium-border);
+  background:
+    radial-gradient(circle at 95% 8%, rgba(217, 154, 85, 0.12), transparent 40%),
+    var(--premium-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 180, 0.08),
+    var(--shadow-md);
+}
+
+.cart-line:hover {
+  border-color: #e2b877;
+  box-shadow:
+    0 0 0 1px rgba(226, 184, 119, 0.4),
+    0 14px 40px rgba(217, 154, 85, 0.18);
+}
+
+/* Flagged lines keep their red edge (NFR-06). */
+.cart-line:has(.badge--unavailable),
+.cart-line:has(.cart-line__problems) {
+  border-color: rgba(244, 163, 151, 0.55);
+}
+
+.cart-line__decor {
+  color: #8a5a33;
+}
+
+.cart-line__total .price,
+.cart-line__price strong,
+.cart-summary__head .icon {
+  color: #e8b878;
+}
+
+.cart-line__total .price {
+  background: var(--gold-shine);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.qty__stepper {
+  border-color: #d9a45c;
+  background: rgba(20, 10, 6, 0.55);
+}
+
+.cart-summary__head {
+  border-bottom-color: rgba(226, 184, 119, 0.35);
+}
+
+.cart-summary__head .icon {
+  filter: drop-shadow(0 0 8px rgba(233, 180, 110, 0.35));
+}
+
+/* Subtotal: the large copper band of the reference ("Total"), with a gold wave along the bottom.
+   The label stays "Subtotal" (PRD FR-09); only the look changes. */
+.cart-summary__row--subtotal {
+  overflow: hidden;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-4) calc(-1 * var(--space-2)) 0;
+  padding: var(--space-4) var(--space-4) calc(var(--space-4) + 0.6rem);
+  border: 1px solid rgba(233, 184, 120, 0.55);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse 70% 90% at 80% 20%, rgba(233, 168, 98, 0.35), transparent 70%),
+    linear-gradient(135deg, #7a4a2a 0%, #5a331d 50%, #3e2214 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 180, 0.25),
+    0 0 0 1px rgba(226, 184, 119, 0.15),
+    0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+/* Gold wave under the figures (decorative). */
+.cart-summary__row--subtotal::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.35rem;
+  height: 1.2rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e9c48a' stop-opacity='0'/%3E%3Cstop offset='.35' stop-color='%23f3d29b'/%3E%3Cstop offset='.7' stop-color='%23d9a45c'/%3E%3Cstop offset='1' stop-color='%23d9a45c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 14 C 60 18, 110 4, 160 10 S 250 16, 300 6' fill='none' stroke='url(%23g)' stroke-width='2.2'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.cart-summary__row--subtotal dt {
+  font-size: 1.35rem;
+  color: var(--cream);
+  background: none;
+  filter: none;
+}
+
+.cart-summary__row--subtotal .price {
+  margin-left: auto;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  text-align: right;
+  background: var(--gold-shine);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+}
+
+.cart-summary__readiness--ready .icon {
+  color: #e2b877;
+}
+
+/* "Continue Shopping": dark pill with a copper-gold outline, as in the reference. */
+.cart-summary__continue {
+  border-color: #d9a45c;
+  background: linear-gradient(180deg, rgba(58, 34, 20, 0.9), rgba(30, 16, 9, 0.95));
+}
+
+/* ---------- Product Details, after the "Classic Blend" reference image ---------- */
+/* Photo: thin gold frame, warm vignette. */
+.details__media {
+  padding: 0;
+  border-color: rgba(226, 184, 119, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(226, 184, 119, 0.15),
+    0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.details__media img {
+  border-radius: calc(var(--radius-lg) - 1px);
+}
+
+/* Title first, then the "Available" badge, then the gold price (reference order). */
+.details__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.details__info > * {
+  max-width: 100%;
+}
+
+.details__title {
+  order: -1;
+  margin: 0 0 var(--space-3);
+  font-size: clamp(2.4rem, 1.6rem + 3vw, 3.6rem);
+  background: linear-gradient(180deg, #fbf1e2 20%, #e6cfae);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* No flourish under the Product name in the reference. */
+.details__title::after {
+  display: none;
+}
+
+.details__top {
+  margin-bottom: var(--space-3);
+}
+
+.details__info .price {
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+  filter: drop-shadow(0 2px 8px rgba(217, 154, 85, 0.2));
+}
+
+.details__lead {
+  color: #e9d8c2;
+}
+
+.details__options {
+  width: 100%;
+  border-block-color: rgba(226, 184, 119, 0.28);
+}
+
+/* Origin / Brewing / Strength: open columns with dividers instead of boxes, icons in gold rings. */
+.details__facts {
+  width: 100%;
+  gap: 0;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid rgba(226, 184, 119, 0.28);
+}
+
+.details__facts .details__card {
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.details__facts .details__card:first-child {
+  padding-left: 0;
+}
+
+@media (min-width: 600px) {
+  .details__facts .details__card + .details__card {
+    border-left: 1px solid rgba(226, 184, 119, 0.35);
+  }
+}
+
+.details__fact dt {
+  color: #e8b878;
+}
+
+.details__fact dt .icon,
+.details__option dt .icon {
+  box-sizing: content-box;
+  padding: 0.35rem;
+  border: 1px solid rgba(226, 184, 119, 0.55);
+  border-radius: 50%;
+  color: #e8b878;
+}
+
+.details__fact dd {
+  color: var(--cream);
+}
+
+/* Strength dots: filled gold, empty ones outlined. */
+.strength-dots__dot {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-color: #d9a45c;
+}
+
+.strength-dots__dot--on {
+  background: radial-gradient(circle at 35% 30%, #fbe1b0, #d9a45c 60%, #a8722f);
+  box-shadow: 0 0 6px rgba(217, 154, 85, 0.45);
+}
+
+/* Tasting Notes card under the photo, in the premium brown. */
+.details__notes {
+  border-color: var(--premium-border);
+  background: var(--premium-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 180, 0.08),
+    var(--shadow-md);
+}
+
+.tasting-notes__icon {
+  color: #e8b878;
+  filter: drop-shadow(0 2px 6px rgba(217, 154, 85, 0.3));
+}
+
+.tasting-notes li + li {
+  border-left-color: rgba(226, 184, 119, 0.35);
+}
+
+/* ---------- Customization page: golden finish ---------- */
+.customize-page__header h1 {
+  filter: drop-shadow(0 2px 12px rgba(217, 154, 85, 0.2));
+}
+
+/* Options panel and summary: premium brown, gold hairline, warm corner glow. */
+.customize-page__options,
+.customize-page__summary {
+  border-color: var(--premium-border);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(217, 154, 85, 0.14), transparent 45%),
+    var(--premium-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 180, 0.08),
+    0 0 0 1px rgba(226, 184, 119, 0.12),
+    0 16px 44px rgba(0, 0, 0, 0.5);
+}
+
+.option-field,
+.summary-selections,
+.customize-page__cart {
+  border-color: rgba(226, 184, 119, 0.25);
+}
+
+/* Field names and the summary heading in metallic gold. */
+.option-field__legend,
+.customize-page__summary h2 {
+  background: var(--gold-shine);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.customize-page__summary h2 {
+  border-bottom-color: rgba(226, 184, 119, 0.35);
+}
+
+/* Option pills: gold outline; the chosen one is copper-gold with a shine (✓ and bold stay). */
+.option-field__choice {
+  border-color: rgba(226, 184, 119, 0.5);
+  background: rgba(20, 10, 6, 0.55);
+}
+
+.option-field__choice:hover {
+  border-color: #e2b877;
+  box-shadow: 0 0 12px rgba(217, 154, 85, 0.2);
+}
+
+/* Chosen pill: muted caramel-brown with cream text (cream on #8a552c is about 5:1, NFR-06). */
+.option-field__choice:has(input:checked) {
+  border-color: #c98f55;
+  background: linear-gradient(180deg, #95602f, #7e4b25);
+  color: var(--cream);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 205, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.option-field__choice:has(input:checked) .icon,
+.option-field__choice:has(input:checked)::after {
+  color: var(--cream);
+}
+
+.option-field__choice--flagged {
+  border-color: rgba(226, 184, 119, 0.4);
+}
+
+.option-field__fixed .icon,
+.option-field__choice .icon {
+  color: #e8b878;
+}
+
+.summary-selections__row dd {
+  color: #f0d6ab;
+}
+
+/* Configured price: larger metallic gold figure. */
+.customize-page__summary .configured-price .price {
+  font-size: 1.75rem;
+  filter: drop-shadow(0 2px 8px rgba(217, 154, 85, 0.3));
+}
+
+.cart-quantity label,
+.customize-page__editing {
+  color: #e8b878;
+}
+
+.cart-quantity select {
+  border-color: #d9a45c;
+}
+
+/* ---------- Taste Information, after the "Classic Blend Taste Information" reference ---------- */
+/* Hero without a box: the photo sits on the right and fades into the page. */
+.tasting__hero {
+  min-height: clamp(16rem, 34vh, 21rem);
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.tasting__hero-image {
+  left: auto;
+  width: min(60%, 44rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  border-radius: var(--radius-lg);
+  opacity: 0.9;
+}
+
+.tasting__hero::before {
+  background: linear-gradient(90deg, rgba(28, 15, 9, 0.9) 0%, rgba(28, 15, 9, 0.6) 45%, transparent 75%);
+}
+
+@media (max-width: 700px) {
+  .tasting__hero {
+    padding-inline: var(--space-4);
+  }
+
+  .tasting__hero-image {
+    width: 100%;
+    opacity: 0.45;
+  }
+}
+
+.tasting__title {
+  filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.5));
+}
+
+/* Colours kept in line with the other pages: brown cards, thin caramel lines, gold only on
+   icons and the strength bars. */
+.tasting__chips li {
+  border-color: var(--line-strong);
+  background: rgba(20, 10, 6, 0.6);
+}
+
+/* Section headings: icon on the left, no ornament lines (reference). */
+.tasting__rule {
+  display: none;
+}
+
+.tasting__heading .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+/* "Taste" and "Strength" headings inside the panels: small spaced caps. */
+.tasting__panel .tasting__heading {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.tasting__panel .tasting__heading .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.tasting__panel {
+  border-color: var(--premium-border);
+  background: var(--premium-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 180, 0.06),
+    var(--shadow-md);
+}
+
+/* Note cards: open columns with dividers; the name sits in a pill under the icon. */
+.note-cards {
+  gap: 0;
+}
+
+.note-card {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.note-card + .note-card {
+  border-left: 1px solid var(--line);
+}
+
+.note-card:hover {
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.note-card__name {
+  padding: 0.25rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: rgba(20, 10, 6, 0.45);
+  font-size: 1.15rem;
+}
+
+/* Strength: cream value, thicker pill bars in the usual caramel. */
+.strength__value {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.strength-meter-lg__bar {
+  height: 0.9rem;
+}
+
+.strength-meter-lg__level--on .strength-meter-lg__bar {
+  box-shadow: none;
+}
+
+/* Bean Type / Roast Level cards: same brown card as the rest of the site. */
+.taste-option {
+  align-items: center;
+  border-color: var(--premium-border);
+  background: var(--premium-card);
+}
+
+.taste-option:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.taste-option dt {
+  font-size: 1.4rem;
+}
+
+.taste-option--unavailable {
+  border-color: rgba(244, 163, 151, 0.6);
+}
+
+/* Buttons at the end without the framed band, as in the reference. */
+.tasting__actions {
+  justify-content: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Taste Information palette from the reference: dark brown cards, muted caramel edges,
+   orange-caramel icons, bright caramel bars and hover (no yellow gold). */
+.tasting {
+  --taste-card: linear-gradient(160deg, #36210f 0%, #2a180c 100%);
+  --taste-edge: rgba(176, 118, 70, 0.7);
+  --taste-caramel: #e3a868;
+  --taste-icon: #d98c45;
+}
+
+.tasting .eyebrow {
+  color: var(--taste-caramel);
+}
+
+.tasting .eyebrow--rule::after {
+  background: linear-gradient(90deg, var(--taste-edge), transparent);
+}
+
+.tasting__panel,
+.taste-option {
+  border-color: var(--taste-edge);
+  background: var(--taste-card);
+}
+
+.taste-option:hover {
+  border-color: var(--taste-caramel);
+  box-shadow:
+    0 0 0 1px var(--taste-caramel),
+    var(--shadow-md);
+}
+
+.taste-option--unavailable,
+.taste-option--unavailable:hover {
+  border-color: rgba(244, 163, 151, 0.6);
+}
+
+.tasting__heading .icon,
+.tasting__chips .icon,
+.note-card__icon,
+.taste-option__medallion .icon {
+  color: var(--taste-icon);
+}
+
+.tasting__chips li,
+.note-card__name {
+  border-color: var(--taste-edge);
+  background: rgba(30, 17, 9, 0.7);
+}
+
+.note-card + .note-card,
+.note-card:hover {
+  border-color: rgba(176, 118, 70, 0.4);
+}
+
+.note-card__medallion,
+.taste-option__medallion {
+  border-color: var(--taste-edge);
+}
+
+.strength-meter-lg__bar {
+  border-color: rgba(110, 70, 42, 0.8);
+  background: #4a2d1a;
+}
+
+.strength-meter-lg__level--on .strength-meter-lg__bar {
+  border-color: var(--taste-caramel);
+  background: linear-gradient(180deg, #eab274, #d9944f);
+}
+
+/* Customize button: flat caramel as in the reference; Product Details: dark with caramel edge. */
+.tasting__actions a:first-child {
+  border-color: var(--taste-caramel);
+  background: linear-gradient(180deg, #eab274, #d9944f);
+  box-shadow: none;
+}
+
+.tasting__actions a:not(:first-child) {
+  border-color: var(--taste-edge);
+  background: rgba(30, 17, 9, 0.7);
+}
