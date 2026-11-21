@@ -2,7 +2,7 @@
 
 **Team:** Rabbia Akhtar (25i-2523), Bismah Chaudhry (25i-2079), Hafza Naz (25i-2086), Section SE-3C
 **Course:** SE-1001 Introduction to Software Engineering
-**Status of this report:** Draft. The measured results are in (`MANUAL_TESTS.md`, "Results", 21 Nov 2026). Still **"To fill"**: each member confirms their row in Section 7.
+**Status of this report:** Final (21 November 2026). The measured results are in `MANUAL_TESTS.md` ("Results"), and all three members confirmed Section 7.
 
 > This report records the product and the process (ADR-002 Amendment 4). `PRD.md`, `architecture.md` and the ADRs decide; if this report disagrees with them, they win.
 
@@ -198,7 +198,7 @@ Full details are in `docs/contribution-log.md`.
 | Rabbia Akhtar | S-03 Filtering, S-04 Customization and quote, S-09 Edit Cart line, S-10 UI design | S-02/S-03 merge fix; `plan.md` v1.0; README; the evidence and contribution logs |
 | Hafza Naz | S-05 Add to Cart, S-06 Cart management, S-07 Cart recheck | Project documents PR #4 (`AGENTS.md`, `PRD.md`, ADRs) |
 
-Every member must be able to explain the whole product, the architecture, the plan and the main decisions (D4, Group Work). **To fill:** each member confirms their row.
+Every member must be able to explain the whole product, the architecture, the plan and the main decisions (D4, Group Work). All three members confirmed their rows on 21 November 2026.
 
 ---
 
