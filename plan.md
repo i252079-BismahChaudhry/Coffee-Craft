@@ -1,8 +1,8 @@
 # Coffee Craft — Plan
 
-**Version:** v2.1
+**Version:** v2.4
 
-**Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11) is Done: every check passed and all `docs/` entries are complete. S-12 (Accessories page, instructor addition after D4) is Done.
+**Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11) is Done: every check passed and all `docs/` entries are complete. S-12 (Accessories page, instructor addition after D4) and S-13 (About Us page) are Done.
 
 > This plan records the build order and progress (ADR-002 Amendment 4). It does not add or change requirements, rules or architecture. If it disagrees with `PRD.md`, `architecture.md` or an Accepted ADR, those decide, and the difference is raised with the team. The Git history of this file is the plan history.
 
@@ -74,6 +74,7 @@ Priority: **P1** means the slice is needed for the main task (find, understand, 
 | 10 | S-10 UI design improvement (D4) | P2 | S-01 to S-09 | NFR-01, NFR-04, NFR-06; ADR-002 Amendments 5 and 6; ADR-005 Amendment 3 | Done |
 | 11 | S-11 Final validation | P1 | S-01 to S-10 | PRD 15, PRD 9.5, NFR-01 to NFR-07, Gate 5 | Done |
 | 12 | S-12 Accessories page (instructor addition) | P1 | S-01 to S-10 | Accessories browse and cart | Done |
+| 13 | S-13 About Us page | P2 | S-10 | FR-13 (PRD v1.3) | Done |
 
 Dependency order: S-01 → S-02 → (S-03, S-04) → S-05 → S-06 → S-07 → S-09. S-08 needs S-02 and S-04. S-10 restyles every screen after S-09. S-11 comes last.
 
@@ -193,7 +194,7 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
   - Lucide icons placed next to text labels (ADR-002 Amendment 5).
   - Google Fonts and decorative Unsplash photos (ADR-005 Amendment 3).
   - A bundled Home hero image (ADR-002 Amendment 6).
-  - A Cart count in the navigation bar (the sum of Cart Quantity, counted only).
+  - A Cart count in the navigation bar (the sum of Cart Quantity, counted only), shown as a small badge on the cart icon to the right of the plain "Cart" link.
   - A − / + Cart Quantity stepper.
 - **Acceptance criteria:**
   - Every automated test still passes.
@@ -228,6 +229,12 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 - **Acceptance criteria:** PRD 9.6 (AC-AC-01 to AC-AC-04); manual steps AC-1 to AC-6 in `MANUAL_TESTS.md`; all prior tests pass (server 115, client 107), plus the new tests.
 - **Evidence:** server 118/118, client 121/121, build passes (21 Nov 2026). Manual steps AC-1 to AC-6 not yet recorded in the "Results" table.
 
+#### S-13 About Us page — P2 — Done
+- **Order / depends on:** 13 / S-10 (theme). Recorded in PRD v1.3 (3.1, FR-13) and ADR-002 Amendment 8.
+- **Scope:** `/about` with an "About" link in the navigation bar: hero (bundled Home hero image), "Our Story" (PRD 1.2, 1.3), "What You Can Do", "Our Promise" (BR-12, BR-17, BR-19, BR-20) and "Our Team" (the three members, Section SE-3C). Static: no API call, no new module.
+- **Acceptance criteria:** the page shows only PRD facts; it works at 360px and 1280px with no horizontal scrolling; keyboard focus is visible; all prior tests pass.
+- **Evidence:** server 118/118, client 121/121, build passes (21 Nov 2026); manual steps AB-1 to AB-3 in `MANUAL_TESTS.md`, not yet recorded in the "Results" table.
+
 ---
 
 ## 4. Next Steps
@@ -259,3 +266,6 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 | v1.10 | 21 Nov 2026 | `docs/workflow-evidence.md` and `docs/contribution-log.md` corrected to the Git history at the team's request: S-02 and S-08 led by Bismah, S-05 to S-07 by Hafza; six Products; Taste Information fields as in the PRD; commits, PRs and test results restored. |
 | v2.0 | 21 Nov 2026 | S-12 added: Accessories page (mugs, brewing tools, grinders, kettles, scales, gift sets) — instructor-directed addition after D4 completion. |
 | v2.1 | 21 Nov 2026 | S-12 recorded in PRD v1.2 and the ADR amendments (ADR-002 A7, ADR-003 A2, ADR-004 A2, ADR-005 A4, ADR-006 A1); `architecture.md` and `AGENTS.md` updated; scope now follows the Accessories reference design with team photos and Cart thumbnails. |
+| v2.2 | 21 Nov 2026 | S-13 added: About Us page (PRD v1.3, FR-13; ADR-002 Amendment 8). |
+| v2.3 | 21 Nov 2026 | S-10: the navigation-bar Cart is now a plain link like the others, with the cart icon to its right and the item count as a badge on the icon (U-7 updated). |
+| v2.4 | 21 Nov 2026 | Bismah Chaudhry and Hafza Naz confirmed PRD v1.2 (Accessories) and v1.3 (About Us) and the ADR amendments for S-12 and S-13; all three members agree. |

@@ -1,9 +1,9 @@
 # Coffee Craft — Product Requirements Document (PRD)
 
-**Document status:** Final validated PRD — Version 1.2  
+**Document status:** Final validated PRD — Version 1.3  
 **Project:** Coffee Craft  
 **Team:** Rabbia Akhtar (25i-2523), Bismah Chaudhry (25i-2079), Hafza Naz (25i-2086) — Section SE-3C  
-**Last updated:** 21 November 2026 (Version 1.1: decisions D3-OI-1 to D3-OI-4, Section 10.3; Version 1.2: Accessories, Sections 6.8 and 10.4)  
+**Last updated:** 21 November 2026 (Version 1.1: decisions D3-OI-1 to D3-OI-4, Section 10.3; Version 1.2: Accessories, Sections 6.8 and 10.4; Version 1.3: About Us page, FR-13)  
 **Supersedes:** Draft 0.3 (Deliverable 2, 23 Oct 2026) and Draft 0.4 (8 Nov 2026)  
 **Source of truth:** Deliverable 1 prototype, Deliverable 2 requirements discovery, the TA/client feedback after the Deliverable 2 demo, and the team decisions recorded in Section 10.  
 **Approval status:** Approved by the project team as the final baseline for Deliverable 3 (architecture) and the final AI-assisted build. Acceptance by the TAs (acting as clients) is shown at the demo using the acceptance criteria in Section 9. See Section 15.
@@ -80,6 +80,7 @@ Coffee Craft helps users browse and filter coffee Products, understand their cha
 - Availability checks before adding to the Cart and again whenever the Cart is rechecked.
 - The documented edge cases (Section 8).
 - Accessories (Version 1.2, instructor-directed addition): browse the accessories by category and add them to the same Cart (Section 6.8). No customization.
+- About Us page (Version 1.3): a static page about Coffee Craft and the team (FR-13).
 
 ### 3.2 Out of Scope
 Everything in Section 2.2.
@@ -143,6 +144,7 @@ All ten FRs are **final**.
 | FR-10 | The system shall recheck Product and option availability and current price for every Cart item whenever the Cart is opened or the user selects "Recheck availability", flag unavailable items, and show the Cart's confirmation-readiness status, so that unavailable items cannot be confirmed at a future order-confirmation stage. | Final |
 | FR-11 | The system shall show the accessories (Section 6.8) on an Accessories page, with a category filter (All, Mugs & Cups, Brewing Tools, Grinders, Kettles, Scales, Gift Sets) and a sort (Featured, Price: Low to High, Price: High to Low). | Final |
 | FR-12 | The system shall let the user add an available accessory to the Cart, review it there with its price, Cart Quantity and line total, change its Cart Quantity, and remove it (BR-24, BR-25). | Final |
+| FR-13 | The system shall show an About Us page with what Coffee Craft is and the problem it solves (1.1 to 1.3), what users can do, its promises (no account, no personal data, clear prices and availability: BR-12, BR-17, BR-19, BR-20) and the team. It shows only these facts and calls no API. | Final |
 
 ### 5.1 Acceptance Criteria for Core FRs
 
@@ -483,7 +485,7 @@ Decided by Rabbia Akhtar on 21 November 2026. Confirmation by Bismah Chaudhry an
 
 ### 10.4 Accessories (Version 1.2), prefixed D4-AC
 
-Decided by the project team on 21 November 2026, after the instructor asked for an Accessories page.
+Decided by the project team on 21 November 2026, after the instructor asked for an Accessories page. Confirmed by all three members (Rabbia Akhtar, Bismah Chaudhry, Hafza Naz) on 21 November 2026 (Section 15, change control).
 
 | ID | Question | Decision | Where |
 |---|---|---|---|
@@ -629,6 +631,14 @@ Accessory identifier (`accessoryId`: A1 to A12); name; description; price in who
 | Edge cases | EC-01 to EC-22 | EC-23, EC-24 |
 | Acceptance checks | 9.1 to 9.5 | 9.6 (AC-AC-01 to AC-AC-04) |
 | Messages | Appendix A | Three accessory texts added |
+
+### 16.5 Changes from Version 1.2 to Version 1.3
+| Area | Version 1.2 | Version 1.3 |
+|---|---|---|
+| Scope | Coffee and accessories | About Us page added (3.1) |
+| Requirements | FR-01 to FR-12 | FR-13 (About Us page) |
+
+Versions 1.2 and 1.3 were confirmed by all three members (Rabbia Akhtar, Bismah Chaudhry, Hafza Naz) on 21 November 2026 (Section 15, change control).
 
 ---
 

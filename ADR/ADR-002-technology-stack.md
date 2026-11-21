@@ -247,3 +247,13 @@ Closes the last minor questions from the third validation round.
 | `client/public/images/` | Team images served as they are: `accessories-hero.jpg` (Accessories hero) and the accessory photos of A2, A3, A4, A7, A8, A10 and A12 |
 
 **Consequences:** `client/public/` is the only folder Vite serves as it is; it holds images only. The new server folders hold only the accessory files. AGENTS.md section 3 lists them.
+
+---
+
+## Amendment 8 — 21 November 2026: About Us Page Files (S-13)
+
+**Status:** Accepted, 21 November 2026; decided by the project team (PRD v1.3, FR-13).
+
+**Decision:** two files are added in `client/src/app/pages/`: `AboutPage.jsx` and `AboutPage.css`, with the route `/about` and an "About" link in the navigation bar. The page is static: no API call, no new module, no new dependency. It reuses the bundled Home hero image (Amendment 6) and the Lucide icons (Amendment 5).
+
+**Consequences:** none for the server, the modules, the API or the data.

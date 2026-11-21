@@ -1,0 +1,156 @@
+/* About Us page (S-13). Uses the existing tokens and the shared hero, card, eyebrow and button
+   styles; no new colour tokens. One column at 360px, two to four columns on wider screens. */
+
+/* ---------- Hero (the Home hero styles, with a smaller title) ---------- */
+.about-hero {
+  min-height: clamp(18rem, 42vh, 24rem);
+  margin-bottom: var(--space-7);
+}
+
+.hero__title.about-hero__title {
+  max-width: 26rem;
+  font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem);
+}
+
+/* ---------- Our story ---------- */
+.about-story {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0 0 var(--space-8);
+}
+
+@media (min-width: 900px) {
+  .about-story {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: var(--space-7);
+  }
+}
+
+.about-story__intro .collection-intro__title {
+  margin: 0;
+}
+
+.about-story__cards {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 600px) {
+  .about-story__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Sections ---------- */
+.about-section {
+  margin: 0 0 var(--space-8);
+}
+
+.about-section__title {
+  margin: 0 0 var(--space-5);
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);
+  font-weight: 500;
+}
+
+.about-section__lead {
+  max-width: 40rem;
+  margin: calc(-1 * var(--space-3)) 0 var(--space-5);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  color: var(--cream-muted);
+}
+
+.about-grid,
+.about-team {
+  list-style: none;
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+}
+
+.about-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.about-team {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+/* ---------- Cards ---------- */
+.about-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition:
+    transform var(--slow) var(--ease),
+    border-color var(--slow) var(--ease),
+    box-shadow var(--slow) var(--ease);
+}
+
+.about-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: var(--glow);
+}
+
+.about-card .card__title {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.about-card p {
+  margin: 0;
+  color: var(--cream-muted);
+}
+
+.about-card__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.5rem;
+  box-sizing: content-box;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--gold);
+}
+
+/* ---------- Team ---------- */
+.about-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.about-member .card__title {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.about-member__avatar {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid var(--caramel);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(233, 216, 191, 0.22), transparent 55%),
+    radial-gradient(circle, #6a4635, #2d1b13);
+  box-shadow: var(--shadow-sm);
+}
+
+.about-member__avatar .icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--gold);
+}
+
+.about-member__id {
+  margin: 0;
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  color: var(--cream-muted);
+}

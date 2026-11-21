@@ -2,17 +2,39 @@
    (refrence image/Coffee_Craft_Cart_Overview.png). One column at 360px; line cards and the summary
    side by side from 1000px, once the summary is shown. No horizontal scrolling (NFR-04). */
 
-/* ---------- Cart count in the navigation bar ---------- */
+/* ---------- Cart count in the navigation bar: a small badge on the cart icon ---------- */
+.site-header__cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.site-header__cart-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.site-header__cart-icon > .icon {
+  width: 1.45rem;
+  height: 1.45rem;
+  color: var(--gold);
+}
+
 .cart-count {
+  position: absolute;
+  top: -0.55rem;
+  right: -0.7rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.6rem;
-  height: 1.6rem;
-  padding: 0 0.4rem;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.3rem;
+  border: 1.5px solid var(--nav-bg);
   border-radius: var(--radius-pill);
-  background: var(--sage);
+  background: var(--caramel);
   color: var(--on-accent);
+  line-height: 1;
   font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: 700;
