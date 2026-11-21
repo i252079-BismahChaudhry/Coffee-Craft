@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
+  addAccessoryLine,
+  accessoryLineTotal,
+  accessoriesSubtotal,
   findPriceChanges,
   changeCartQuantity,
   removeLine,
@@ -232,5 +235,41 @@ describe('editLine (BR-16)', () => {
 
   it('throws for an unknown line instead of adding one', () => {
     expect(() => editLine(CART, 'nope', { ...configurationOf(EXAMPLE_1), packagePrice: 1200 })).toThrow();
+  });
+});
+
+// S-12 accessory lines.
+
+describe('S-12 accessory lines', () => {
+  const cup = { accessoryId: 'A1', name: 'Espresso Cup', price: 850, imageUrl: '/images/cup.jpg' };
+
+  it('adds a new accessory line with Cart Quantity 1 and type "accessory"', () => {
+    const lines = addAccessoryLine([], cup, 'x1');
+    expect(lines).toEqual([
+      { lineId: 'x1', accessoryId: 'A1', name: 'Espresso Cup', price: 850, cartQuantity: 1, type: 'accessory', imageUrl: '/images/cup.jpg' },
+    ]);
+  });
+
+  it('adds 1 to the same accessory instead of a new line, and stops at 10', () => {
+    let lines = addAccessoryLine([], cup, 'x1');
+    lines = addAccessoryLine(lines, cup, 'x2');
+    expect(lines).toHaveLength(1);
+    expect(lines[0].cartQuantity).toBe(2);
+    const full = [{ ...lines[0], cartQuantity: 10 }];
+    expect(() => addAccessoryLine(full, cup, 'x3')).toThrow('Cart Quantity must be between 1 and 10.');
+  });
+
+  it('never merges an accessory with a coffee line, and keeps the 20-line limit', () => {
+    const coffee = { lineId: 'c1', productId: 'P1', name: 'Classic Blend', beanType: 'Arabica', roastLevel: 'Medium', grind: 'Whole Bean', amount: '250g', cartQuantity: 1, packagePrice: 1200 };
+    expect(addAccessoryLine([coffee], cup, 'x1')).toHaveLength(2);
+    const twenty = Array.from({ length: 20 }, (_, i) => ({ ...coffee, lineId: `c${i}` }));
+    expect(() => addAccessoryLine(twenty, cup, 'x1')).toThrow('Your Cart can hold at most 20 different items.');
+  });
+
+  it('line total is price × Cart Quantity; the subtotal counts only accessory lines', () => {
+    const line = { lineId: 'x1', accessoryId: 'A1', name: 'Espresso Cup', price: 850, cartQuantity: 3, type: 'accessory' };
+    expect(accessoryLineTotal(line)).toBe(2550);
+    const coffee = { lineId: 'c1', productId: 'P1', cartQuantity: 2, packagePrice: 1200 };
+    expect(accessoriesSubtotal([line, coffee, { ...line, lineId: 'x2', price: 1200, cartQuantity: 1 }])).toBe(3750);
   });
 });

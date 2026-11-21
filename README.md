@@ -69,6 +69,13 @@ cd server
 npm run seed
 ```
 
+The twelve accessories (PRD v1.2, section 6.8) have their own seed, into the `accessories` collection. It updates them by `accessoryId` and removes accessories that are no longer in the list:
+
+```bash
+cd server
+npm run seed:accessories
+```
+
 ## Run the application
 
 Use two terminals.

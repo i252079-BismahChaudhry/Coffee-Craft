@@ -1,0 +1,246 @@
+/* Accessories page (S-12), after the "Accessories Collection" reference design. Uses the existing
+   tokens and the shared hero, card, button, badge and price styles; no new colour tokens. */
+
+/* ---------- Hero (the Home hero styles, with a smaller title) ---------- */
+.accessories-hero {
+  min-height: clamp(16rem, 34vh, 20rem);
+  margin-bottom: var(--space-5);
+}
+
+.hero__title.accessories-hero__title {
+  max-width: 24rem;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  line-height: 1.12;
+}
+
+.accessories-hero .hero__content {
+  padding: var(--space-6) 0;
+}
+
+/* The photo spans the whole hero: its left side is already dark, so the text sits on it and
+   the grinder, jar and pour-over stay on the right. */
+.accessories-hero .hero__image {
+  width: 100%;
+  object-position: right center;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* ---------- Category tabs ---------- */
+.accessory-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+}
+
+.accessory-tab {
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 5rem;
+  padding: var(--space-3);
+  border: 1px solid var(--premium-border, var(--line-strong));
+  border-radius: var(--radius);
+  background: var(--premium-card, var(--espresso-900));
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--cream);
+  box-shadow: var(--shadow-sm);
+}
+
+.accessory-tab .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--gold);
+}
+
+.accessory-tab:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--cream);
+  box-shadow: var(--glow);
+}
+
+/* The chosen tab: caramel fill and a gold edge; aria-pressed and the bold label say it too. */
+.accessory-tab.accessory-tab--active {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(217, 154, 85, 0.35), rgba(122, 74, 42, 0.55));
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--gold), var(--shadow-md);
+}
+
+/* ---------- Collection heading and sort ---------- */
+#collection {
+  scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+}
+
+.accessory-collection__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+}
+
+.accessory-collection__title {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);
+  font-weight: 500;
+}
+
+.accessory-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.35rem 0.5rem 0.35rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  color: var(--cream-muted);
+}
+
+.accessory-sort select {
+  min-height: 2.25rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  /* A solid colour, not transparent: on Windows the open list takes this background, and a
+     transparent one turns white, hiding the cream option text. */
+  background: var(--espresso-900);
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+}
+
+.accessory-sort select option {
+  background: var(--espresso-900);
+  color: var(--cream);
+}
+
+/* ---------- Grid: 2 columns on phones, 3 on tablets, 4 on desktop ---------- */
+.accessory-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 720px) {
+  .accessory-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 1100px) {
+  .accessory-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.accessory-grid > li {
+  min-width: 0;
+}
+
+/* ---------- Card: photo on top with the badge on it, details below ---------- */
+.product-card.accessory-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card__media.accessory-card__media {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+}
+
+/* Shown only when there is no photo or it does not load: the photo covers it. */
+.accessory-card__fallback {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--gold);
+  opacity: 0.6;
+}
+
+.accessory-card__badge {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 1;
+}
+
+.product-card__body.accessory-card__body {
+  flex: 1;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.product-card .accessory-card__title {
+  margin: 0;
+  font-size: clamp(1rem, 0.92rem + 0.4vw, 1.2rem);
+}
+
+.accessory-card__description {
+  margin: var(--space-1) 0 var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--cream-muted);
+}
+
+/* Price on the left, Add to Cart on the right, at the bottom of every card. */
+.accessory-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: auto;
+}
+
+.product-card .accessory-card__price {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.button.accessory-card__add {
+  min-height: 2.4rem;
+  padding: 0.4rem 1rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+}
+
+.accessory-card__message {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--success);
+}
+
+.accessory-card__message--error {
+  color: var(--danger);
+}
+
+/* Phones: tighter padding so two cards fit at 360px; the button takes the full width. */
+@media (max-width: 480px) {
+  .product-card__body.accessory-card__body {
+    padding: var(--space-3);
+  }
+
+  .accessory-card__description {
+    font-size: var(--text-xs);
+  }
+
+  .button.accessory-card__add {
+    width: 100%;
+    padding-inline: var(--space-2);
+    font-size: 0.85rem;
+  }
+
+  .accessory-tab {
+    min-height: 4.25rem;
+    font-size: 0.85rem;
+  }
+}

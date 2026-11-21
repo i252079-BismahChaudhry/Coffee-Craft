@@ -22,7 +22,8 @@ Coffee Craft is an online coffee store that helps coffee drinkers understand cof
 | Change Cart Quantity, remove a line, keep the Cart after a reload | FR-09, BR-16, BR-19 | S-05, S-06 | Done |
 | Recheck availability and prices; "Price updated from Rs. X to Rs. Y"; "Needs attention" / "Ready for confirmation" | FR-10, BR-11, BR-12, BR-17 | S-07 | Done |
 | Edit a Cart line (with the merge and the merge limit) | BR-13, BR-16, EC-14, AC-AV-05 | S-09 | Done |
-| Visual design improvement: theme, icons, fonts, decorative photos, Cart count | NFR-01, NFR-04, NFR-06 | S-10 | Implemented; manual checks pending |
+| Visual design improvement: theme, icons, fonts, decorative photos, Cart count | NFR-01, NFR-04, NFR-06 | S-10 | Done |
+| Accessories page (instructor addition after D4): twelve accessories by category, sort, add to the same Cart | FR-11, FR-12, BR-23 to BR-25 (PRD v1.2) | S-12 | Done; manual steps AC-1 to AC-6 to record |
 
 **Out of scope, as the PRD says (CON-01 to CON-07):** checkout, payment, orders, delivery, accounts and login, admin panel, inventory software, cross-device Cart. Adding an item to the Cart is not an order.
 
@@ -204,4 +205,4 @@ Every member must be able to explain the whole product, the architecture, the pl
 
 ## 8. How to Run
 
-See `README.md` for the setup (`server/.env` from `server/.env.example`), how to seed (`npm run seed` in `server/`), how to run (`npm run dev` in `server/` and in `client/`, then open http://localhost:5173) and how to test (`npx vitest run` in each folder).
+See `README.md` for the setup (`server/.env` from `server/.env.example`), how to seed (`npm run seed` and `npm run seed:accessories` in `server/`), how to run (`npm run dev` in `server/` and in `client/`, then open http://localhost:5173) and how to test (`npx vitest run` in each folder).

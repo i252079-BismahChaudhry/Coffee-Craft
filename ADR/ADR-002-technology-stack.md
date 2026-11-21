@@ -225,3 +225,25 @@ Closes the last minor questions from the third validation round.
 
 **Size (accepted by the team):** the file is 673 × 354 pixels, so it can look soft on large or high-density screens. The team accepts this size for the demo; a larger version (at least 1800 pixels wide) would be an optional later improvement. **Source (confirmed by the team):** the team generated the image with an AI image tool, so no third-party licence applies. The `refrence image/` folder that held the design reference has been removed from Git and added to `.gitignore`.
 
+---
+
+## Amendment 7 — 21 November 2026: Accessories Files (S-12)
+
+**Status:** Accepted, 21 November 2026; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
+
+**Context:** PRD v1.2 adds Accessories (FR-11, FR-12). The project structure in AGENTS.md section 3 had no place for their files, and the accessory photos supplied by the team need to be served by the client.
+
+**Decision:** these files and folders are added. No new dependency, tool or framework.
+
+| Where | Files |
+|---|---|
+| `server/` | `seedAccessories.js` (seeds and exports the twelve accessories; `npm run seed:accessories`) |
+| `server/src/models/` | `Accessory.js` (Mongoose model, collection `accessories`) |
+| `server/src/routes/` | `accessories.js` (`GET /api/accessories`, registered in `app.js`) |
+| `server/src/modules/accessories/` | `accessoryRepository.js` (the only file that imports the Accessory model), `accessoriesService.js` |
+| `server/tests/` | `accessories.api.test.js` |
+| `client/src/app/pages/` | `AccessoriesPage.jsx`, `AccessoriesPage.css`, `accessorySort.js` (category filter and sort, display only) and its test |
+| `client/src/services/api/` | `accessoriesApi.js`, `accessoriesApi.test.js` |
+| `client/public/images/` | Team images served as they are: `accessories-hero.jpg` (Accessories hero) and the accessory photos of A2, A3, A4, A7, A8, A10 and A12 |
+
+**Consequences:** `client/public/` is the only folder Vite serves as it is; it holds images only. The new server folders hold only the accessory files. AGENTS.md section 3 lists them.

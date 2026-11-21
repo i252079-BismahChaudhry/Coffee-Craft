@@ -171,6 +171,22 @@
 
 ---
 
+## S-12 — Accessories Page (instructor addition)
+
+| Field | Detail |
+|---|---|
+| **Lead member** | Hafza Naz |
+| **PRD items** | Instructor addition after D4; now PRD v1.2: FR-11, FR-12, BR-23 to BR-25, EC-23, EC-24, AC-AC-01 to AC-AC-04 |
+| **HITL/AFK** | HITL |
+| **AI Chat ref** | Claude Code (Claude Opus 5.5), 21 Nov 2026 session |
+| **Iterations** | Several — first version with 13 items; then rebuilt after the "Accessories Collection" reference design (12 items, hero, category tabs, sort); team photos for the hero and seven accessories; photos added to Cart thumbnails |
+| **Commits** | Not committed yet |
+| **Test result** | Pass — server 118/118 (115 earlier + 3 new), client 121/121 (107 earlier + 14 new), build passes |
+| **Accept/Revise** | Accepted — instructor-directed feature added after D4 submission, theme consistent, all prior tests pass; recorded in PRD v1.2 and the ADR amendments |
+| **PR** | Not yet |
+
+---
+
 ## Integration check on `main`
 
 | Date | Commit | Server | Client |

@@ -241,3 +241,15 @@ This amendment closes the questions found when the context was tested with a fre
 
 **Third extension (Taste Information hero):** the Taste Information page has a hero with the same decorative bean photo as that Product's card behind the Product name. It is purely decorative (`alt=""`); a dark overlay keeps the text readable and the hero is readable without the photo. Taste notes are shown with icons, not photos.
 
+---
+
+## Amendment 4 — 21 November 2026: Accessories Operation and Photos (S-12)
+
+**Status:** Accepted, 21 November 2026; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
+
+**Decision:**
+1. **Fifth operation:** `GET /api/accessories` returns a JSON array of accessories with `accessoryId`, `name`, `description`, `price`, `category`, `available` and `imageUrl`. On a server failure it returns 500 with `{ "error": { "code": "ACCESSORIES_LOAD_FAILED", "message": "Accessories could not be loaded." } }`. The other four operations are unchanged; accessory lines are never sent to `POST /api/cart/check`.
+2. **Photos:** an accessory's `imageUrl` is stored in MongoDB and sent through this operation. It is either a free Unsplash photo on `images.unsplash.com` (credited with its photographer and page in `server/seedAccessories.js`) or a team image path under `/images/` (served from `client/public/images/`). This is the one exception to Amendment 3's rule that photo URLs are not stored in MongoDB or sent through the API.
+3. **Accessories hero:** the Accessories page hero uses the bundled team image `/images/accessories-hero.jpg`.
+
+**Consequences:** the photos stay decorative; the page works without them (an icon shows in the empty image area). No other external service is added.

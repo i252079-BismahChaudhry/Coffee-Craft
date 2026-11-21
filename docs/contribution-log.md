@@ -88,6 +88,13 @@ Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `
 - Wrote the final `PRD.md` after team validation
 - Wrote and updated the ADRs (ADR-001 to ADR-006) from the team decisions (PR #4, `f6b7276`)
 
+### S-12 — Accessories page (lead)
+- `/accessories` page after the reference design: hero, category tabs, sort, and the 12 reference accessories; `GET /api/accessories`, the `Accessory` model and `npm run seed:accessories`
+- "Add to Cart" for accessories; accessory lines in the Cart with Cart Quantity, line total and Remove; the subtotal includes them
+- "Add to Cart" stores the accessory's photo with the line, so the Cart shows it
+- **Decisions made:** Added on instructor instruction after D4 and recorded in PRD v1.2 (6.8, 10.4) and the ADR amendments; no customization or pricing formula for accessories; kept accessory lines separate from coffee lines in cart storage to avoid breaking existing cart logic; only coffee lines go to the Cart check.
+- **AI sessions:** Claude Code (Claude Opus 5.5), 21 Nov 2026
+
 ---
 
 ## Rabbia Akhtar — 25i-2523

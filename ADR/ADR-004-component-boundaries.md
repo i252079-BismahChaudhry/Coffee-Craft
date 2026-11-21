@@ -134,3 +134,18 @@ The five modules also fit the Modular Monolith selected in ADR-001. They are int
 **Allowed dependencies (backend):** Cart → Customization, Pricing, Product Catalog. Customization → Product Catalog. Pricing → Product Catalog. Filtering → Product Catalog. Product Catalog depends on no other module. Customization, Pricing, Filtering and Product Catalog must not depend on Cart. Customization and Pricing must not depend on each other (the API layer calls Customization, then Pricing).
 
 **Cross-cutting:** error handling is still not a sixth module (ASR-03).
+
+---
+
+## Amendment 2 — 21 November 2026: Accessories (S-12)
+
+**Status:** Accepted, 21 November 2026; decided by the project team (Bismah Chaudhry, Rabbia Akhtar, Hafza Naz) after the instructor asked for an Accessories page (PRD v1.2, Section 10.4).
+
+**Context:** the Original decision allows five modules and no sixth. Accessories have no options, customization or pricing formula, so they do not fit inside Product Catalog, Customization or Pricing without mixing their responsibilities.
+
+**Decision:**
+- **Server:** a separate `accessories` module (`server/src/modules/accessories/`) lists the accessories. It depends on no other module, and no module depends on it. It holds no coffee rule.
+- **Client:** no new module. The Accessories page is in `app/pages/` (it composes `services/api/` and the `cart` module). The `cart` module owns accessory lines in the Cart (adding, Cart Quantity, removal, display).
+- **Allowed dependencies (backend):** unchanged for the five coffee modules; `accessories` stands alone.
+
+**Consequences:** the five coffee modules and their boundaries are unchanged. "No sixth module" in the Original decision now reads "no sixth module for the coffee flow".

@@ -1,7 +1,9 @@
 // Cart line rules held by the browser (PRD BR-16, EC-20; ADR-005 Amendment 2, rule 6):
 // line identity, merging the same configuration, Cart Quantity 1 to 10, at most 20 lines.
-// No prices are calculated here.
-import { MAX_CART_LINES } from './cartStorage.js';
+// Coffee line prices are never calculated here. S-12 accessory lines are the one exception (team
+// decision, 21 Nov 2026): they are not sent to the server, so their line total and their part of
+// the subtotal are price × Cart Quantity in the browser.
+import { MAX_CART_LINES, ACCESSORY_LINE, isAccessoryLine } from './cartStorage.js';
 import { CART_QUANTITY_MAX } from './CartQuantityControl.jsx';
 
 export const CART_QUANTITY_LIMIT_MESSAGE = 'Cart Quantity must be between 1 and 10.';
@@ -151,4 +153,46 @@ export function addLine(lines, line) {
         }
       : existing,
   );
+}
+
+// ---------- S-12 accessory lines ----------
+
+/**
+ * Adds one of an accessory, or adds 1 to its line if it is already in the Cart (max 10, BR-16
+ * rule reused). A new line needs room (at most 20 lines).
+ * @param {object} accessory { accessoryId, name, price, imageUrl }
+ * @param {string} lineId used only when a new line is created
+ * @returns {Array} the new list of lines (the old list is not changed)
+ */
+export function addAccessoryLine(lines, accessory, lineId) {
+  const existing = lines.find((line) => isAccessoryLine(line) && line.accessoryId === accessory.accessoryId);
+  if (existing) {
+    if (existing.cartQuantity + 1 > CART_QUANTITY_MAX) throw new CartLimitError(CART_QUANTITY_LIMIT_MESSAGE);
+    return lines.map((line) =>
+      line === existing
+        ? { ...line, cartQuantity: line.cartQuantity + 1, imageUrl: accessory.imageUrl ?? line.imageUrl ?? null }
+        : line,
+    );
+  }
+  if (lines.length >= MAX_CART_LINES) throw new CartLimitError(CART_LINES_LIMIT_MESSAGE);
+  return [
+    ...lines,
+    {
+      lineId,
+      accessoryId: accessory.accessoryId,
+      name: accessory.name,
+      price: accessory.price,
+      cartQuantity: 1,
+      type: ACCESSORY_LINE,
+      imageUrl: accessory.imageUrl ?? null,
+    },
+  ];
+}
+
+export function accessoryLineTotal(line) {
+  return line.price * line.cartQuantity;
+}
+
+export function accessoriesSubtotal(lines) {
+  return lines.filter(isAccessoryLine).reduce((total, line) => total + accessoryLineTotal(line), 0);
 }

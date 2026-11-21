@@ -1,9 +1,9 @@
 # Coffee Craft — Product Requirements Document (PRD)
 
-**Document status:** Final validated PRD — Version 1.1  
+**Document status:** Final validated PRD — Version 1.2  
 **Project:** Coffee Craft  
 **Team:** Rabbia Akhtar (25i-2523), Bismah Chaudhry (25i-2079), Hafza Naz (25i-2086) — Section SE-3C  
-**Last updated:** 21 November 2026 (Version 1.1: decisions D3-OI-1 to D3-OI-4, Section 10.3)  
+**Last updated:** 21 November 2026 (Version 1.1: decisions D3-OI-1 to D3-OI-4, Section 10.3; Version 1.2: Accessories, Sections 6.8 and 10.4)  
 **Supersedes:** Draft 0.3 (Deliverable 2, 23 Oct 2026) and Draft 0.4 (8 Nov 2026)  
 **Source of truth:** Deliverable 1 prototype, Deliverable 2 requirements discovery, the TA/client feedback after the Deliverable 2 demo, and the team decisions recorded in Section 10.  
 **Approval status:** Approved by the project team as the final baseline for Deliverable 3 (architecture) and the final AI-assisted build. Acceptance by the TAs (acting as clients) is shown at the demo using the acceptance criteria in Section 9. See Section 15.
@@ -79,12 +79,13 @@ Coffee Craft helps users browse and filter coffee Products, understand their cha
 - Cart: add, review, change Cart Quantity, edit configuration, remove, same-browser persistence.
 - Availability checks before adding to the Cart and again whenever the Cart is rechecked.
 - The documented edge cases (Section 8).
+- Accessories (Version 1.2, instructor-directed addition): browse the accessories by category and add them to the same Cart (Section 6.8). No customization.
 
 ### 3.2 Out of Scope
 Everything in Section 2.2.
 
 ### 3.3 Deliverable Format
-A working web application (browser-based, runs locally for the demo) with a seeded sample catalogue of six Products (Section 6.5).
+A working web application (browser-based, runs locally for the demo) with a seeded sample catalogue of six Products (Section 6.5) and twelve accessories (Section 6.8).
 
 ---
 
@@ -140,6 +141,8 @@ All ten FRs are **final**.
 | FR-08 | The system shall allow users to add a valid and currently available configured Product to the Cart. | Final |
 | FR-09 | The system shall allow users to review Cart items (Product, customization, Amount, Cart Quantity, configured price, line total, subtotal), change Cart Quantity, edit a configuration, and remove an item, and shall keep the Cart after a page reload in the same browser (BR-16, BR-19). | Final |
 | FR-10 | The system shall recheck Product and option availability and current price for every Cart item whenever the Cart is opened or the user selects "Recheck availability", flag unavailable items, and show the Cart's confirmation-readiness status, so that unavailable items cannot be confirmed at a future order-confirmation stage. | Final |
+| FR-11 | The system shall show the accessories (Section 6.8) on an Accessories page, with a category filter (All, Mugs & Cups, Brewing Tools, Grinders, Kettles, Scales, Gift Sets) and a sort (Featured, Price: Low to High, Price: High to Low). | Final |
+| FR-12 | The system shall let the user add an available accessory to the Cart, review it there with its price, Cart Quantity and line total, change its Cart Quantity, and remove it (BR-24, BR-25). | Final |
 
 ### 5.1 Acceptance Criteria for Core FRs
 
@@ -255,6 +258,30 @@ The catalogue below is the final sample catalogue for this project. The client's
 | BR-21 | Filters work like this: the three filters are combined with AND; several values inside one filter are combined with OR. Bean Type and Roast Level match any **supported** option of the Product (even if currently unavailable). Strength groups: Mild = 1–2, Medium = 3, Strong = 4–5. "Available only" hides Products that are unavailable. The screen always shows the number of Products found. |
 | BR-22 | The catalogue maintainer is responsible for correcting incorrect or outdated Product information (EC-04). The Product Details view shows the "last updated" date. |
 
+### 6.8 Accessories (Version 1.2, instructor-directed addition)
+Accessories are not Products: they have no Bean Type, Roast Level, grind or Amount, no customization, and no pricing formula. They are kept apart from the coffee catalogue.
+
+| ID | Rule |
+|---|---|
+| BR-23 | The accessory catalogue is the twelve accessories below. Each has an identifier, name, description, price in whole rupees, category, availability status (all available in the seed) and a decorative photo. |
+| BR-24 | Adding an accessory puts one of it in the Cart as an accessory line. Adding the same accessory again adds 1 to that line's Cart Quantity (at most 10, BR-16). A new accessory line needs room in the Cart (at most 20 lines, coffee and accessory lines together). Accessory lines are not sent to the Cart check and show no availability flag or readiness status. |
+| BR-25 | An accessory line's price is the accessory price shown when it was added. Its line total is price × Cart Quantity. The Cart subtotal is the subtotal of the available coffee lines from the Cart check (BR-15) plus the accessory line totals. A Cart with only accessory lines does not call the server and shows no readiness status. |
+
+| ID | Accessory | Category | Price |
+|---|---|---|---|
+| A1 | Premium Ceramic Mug | Mugs & Cups | Rs. 1,050 |
+| A2 | Rustic Leaf Ceramic Mug | Mugs & Cups | Rs. 1,250 |
+| A3 | Double-Wall Espresso Cup (Set of 2) | Mugs & Cups | Rs. 1,600 |
+| A4 | Travel Mug | Mugs & Cups | Rs. 2,200 |
+| A5 | French Press (600 ml) | Brewing Tools | Rs. 3,500 |
+| A6 | Pour-Over Set | Brewing Tools | Rs. 4,200 |
+| A7 | Gooseneck Kettle (900 ml) | Kettles | Rs. 4,800 |
+| A8 | Manual Coffee Grinder | Grinders | Rs. 4,200 |
+| A9 | Coffee Scale | Scales | Rs. 2,900 |
+| A10 | Milk Frother | Brewing Tools | Rs. 2,600 |
+| A11 | Reusable Coffee Filter | Brewing Tools | Rs. 650 |
+| A12 | Coffee Lover Gift Set | Gift Sets | Rs. 5,900 |
+
 ---
 
 ## 7. Constraints (CON)
@@ -301,6 +328,8 @@ All edge cases are decided.
 | EC-20 | Cart Quantity outside 1–10, or more than 20 lines | Block the change and show the limit. | Decided |
 | EC-21 | Availability recheck cannot be completed (server not reachable) | Show "Availability could not be checked" with Retry; show the saved items with their stored package price (labelled "Saved price") and Cart Quantity, but no line total, no subtotal, and no "Ready for confirmation". | Decided |
 | EC-22 | Cart is empty | Show "Your Cart is empty." with a link to Home; do not call the server; show no readiness status. | Decided |
+| EC-23 | Accessories fail to load | Show "Accessories could not be loaded." with Retry; show no accessories; no false success. | Decided |
+| EC-24 | Adding an accessory fails (Cart Quantity 10 reached, 20 lines, or the Cart cannot be saved) | Show the limit message (Appendix A) or "Your Cart could not be saved. Please try again."; the Cart is unchanged. | Decided |
 
 ---
 
@@ -376,6 +405,14 @@ The maintainer changes the Classic Blend base price from Rs. 1,200 to Rs. 1,300.
 | 1. Availability handling | AC-AV-01 | AC-AV-02 (and Example 7) |
 | 2. Customization and pricing rules | AC-CU-01, AC-CU-02 (Examples 1, 2) | AC-CU-03 (Example 3) |
 
+### 9.6 Accessory Checks (Version 1.2)
+| ID | Rule | Check | Expected |
+|---|---|---|---|
+| AC-AC-01 | FR-11, BR-23 | Open the Accessories page. | All 12 accessories; "Mugs & Cups" shows 4, "Brewing Tools" 4, the other categories 1 each. |
+| AC-AC-02 | FR-12, BR-24 | Add Premium Ceramic Mug twice. | One accessory line, Cart Quantity 2. |
+| AC-AC-03 | BR-25 | Cart: Example 1 (Classic Blend, Rs. 1,200) and Premium Ceramic Mug × 2. | Mug line total Rs. 2,100; only the coffee line is checked; subtotal Rs. 3,300. |
+| AC-AC-04 | EC-23 | The accessories cannot be loaded. | "Accessories could not be loaded." with Retry. |
+
 ---
 
 ## 10. Decision Register — Former Open Questions, All Closed
@@ -444,6 +481,17 @@ Decided by Rabbia Akhtar on 21 November 2026. Confirmation by Bismah Chaudhry an
 | D3-OI-3 | What if an edited line's saved option name is no longer listed? | The field opens with no selection; the missing-selection message names it; no substitution. | BR-17, EC-15 |
 | D3-OI-4 | Should "Edit" show on a line whose Product is no longer in the catalogue? | No; such a line shows only "Remove". | BR-17 |
 
+### 10.4 Accessories (Version 1.2), prefixed D4-AC
+
+Decided by the project team on 21 November 2026, after the instructor asked for an Accessories page.
+
+| ID | Question | Decision | Where |
+|---|---|---|---|
+| D4-AC-1 | Are accessories in scope? | Yes: browse by category and add to the same Cart; no customization. | 3.1, FR-11, FR-12 |
+| D4-AC-2 | Which accessories and prices? | The twelve accessories in 6.8. | BR-23 |
+| D4-AC-3 | Are accessory lines checked by the server? | No: they are not sent to the Cart check and have no readiness status. | BR-24 |
+| D4-AC-4 | How are accessory totals calculated? | Price × Cart Quantity in the browser, added to the server's coffee subtotal. | BR-25 |
+
 ---
 
 ## 11. Non-Functional Requirements (final)
@@ -483,6 +531,8 @@ Decided by Rabbia Akhtar on 21 November 2026. Confirmation by Bismah Chaudhry an
 | Line total | Configured package price × Cart Quantity. |
 | Subtotal | Sum of line totals of available items. |
 | Catalogue maintainer | The person who updates catalogue data (1.4). |
+| Accessory | A cup, mug, brewing tool or gift set sold as it is, without customization (6.8). Not a Product. |
+| Accessory line | A Cart line for one accessory, with its price and Cart Quantity (BR-24). |
 | Ready for confirmation / Needs attention | The Cart readiness status shown after an availability recheck. |
 
 ---
@@ -499,6 +549,9 @@ Name, short description, origin, brewing suggestion, options offered, starting p
 - The catalogue is the only source of Product, price, and availability data.
 - Availability is a status, not a stock count (CON-04).
 - No other attributes, data sources, or integrations are assumed.
+
+### 13.4 Accessory record (Version 1.2)
+Accessory identifier (`accessoryId`: A1 to A12); name; description; price in whole rupees; category (`mugs`, `brewing`, `grinders`, `kettles`, `scales`, `gift-sets`); availability status; decorative photo address (`imageUrl`). Accessories are kept in their own collection, apart from the Product catalogue.
 
 ---
 
@@ -567,6 +620,16 @@ Name, short description, origin, brewing suggestion, options offered, starting p
 | Saved option no longer listed | Not covered | Field opens empty with the EC-15 message (BR-17, D3-OI-3) |
 | Edit on a line whose Product is gone | Not covered | No "Edit"; only "Remove" (BR-17, D3-OI-4) |
 
+### 16.4 Changes from Version 1.1 to Version 1.2
+| Area | Version 1.1 | Version 1.2 |
+|---|---|---|
+| Scope | Coffee Products only | Accessories added (3.1, instructor-directed) |
+| Requirements | FR-01 to FR-10 | FR-11 (Accessories page), FR-12 (accessories in the Cart) |
+| Business rules | BR-01 to BR-22 | BR-23 to BR-25 (6.8) |
+| Edge cases | EC-01 to EC-22 | EC-23, EC-24 |
+| Acceptance checks | 9.1 to 9.5 | 9.6 (AC-AC-01 to AC-AC-04) |
+| Messages | Appendix A | Three accessory texts added |
+
 ---
 
 ## 17. Source and Traceability Notes
@@ -606,3 +669,6 @@ The application shows these texts exactly. `{Option}`, `{Product}`, `{field}`, `
 | Cart readiness (FR-10) | "Ready for confirmation" or "Needs attention" |
 | Optional information missing (EC-03) | "Not available" |
 | Product label in the list | "Unavailable" |
+| Accessories cannot be loaded (EC-23) | "Accessories could not be loaded." with a "Retry" button |
+| No accessories in the chosen category | "No accessories found" |
+| An accessory was added (FR-12) | "Added to your Cart." |

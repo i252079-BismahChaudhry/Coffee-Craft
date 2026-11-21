@@ -7,6 +7,9 @@
 // S-07: "Recheck availability" runs the same check again on request (FR-10, BR-11).
 // S-09: "Edit" opens the Customization screen for that line (?lineId=); "Save changes" there
 // replaces or merges the line, then this screen opens and checks the whole Cart (BR-13, BR-16).
+// S-12: accessory lines (type "accessory") are shown with name, price, Cart Quantity, line total
+// and Remove. They are not sent to the Cart check; their line totals are price × Cart Quantity
+// and are added to the server's coffee subtotal (team decision, 21 Nov 2026).
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import {
@@ -30,7 +33,14 @@ import { formatPrice } from '../../shared/format/formatPrice.js';
 import LoadingState from '../../shared/components/LoadingState.jsx';
 import { useCart } from './CartContext.jsx';
 import CartQuantityStepper from './CartQuantityStepper.jsx';
-import { CartLimitError, findPriceChanges, SAVE_FAILED_MESSAGE } from './cartLines.js';
+import {
+  accessoriesSubtotal,
+  accessoryLineTotal,
+  CartLimitError,
+  findPriceChanges,
+  SAVE_FAILED_MESSAGE,
+} from './cartLines.js';
+import { isAccessoryLine } from './cartStorage.js';
 import './Cart.css';
 
 const READINESS_TEXT = { ready: 'Ready for confirmation', needs_attention: 'Needs attention' };
@@ -197,6 +207,68 @@ function CartLine({ line, checked, priceNotice, checkDone, onChangeQuantity, onR
   );
 }
 
+// S-12: one accessory in the Cart. No customization, no availability flag.
+function AccessoryCartLine({ line, onChangeQuantity, onRemove, actionError }) {
+  return (
+    <li className="cart-line cart-line--accessory">
+      {/* The accessory's photo; the icon under it shows when there is no photo or it fails. */}
+      <div className="cart-line__media">
+        <ShoppingBag className="icon" aria-hidden="true" />
+        {line.imageUrl && (
+          <img
+            src={line.imageUrl}
+            alt={line.name}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            width="400"
+            height="400"
+          />
+        )}
+      </div>
+
+      <div className="cart-line__main">
+        <div className="cart-line__head">
+          <h2 className="cart-line__name">{line.name}</h2>
+        </div>
+        <p className="cart-line__price">
+          <strong>{formatPrice(line.price)}</strong> per item
+        </p>
+        <div className="cart-line__actions">
+          <CartQuantityStepper
+            id={`cart-quantity-${line.lineId}`}
+            value={line.cartQuantity}
+            onChange={(cartQuantity) => onChangeQuantity(line.lineId, cartQuantity)}
+            itemLabel={line.name}
+          />
+          <span className="cart-line__divider" aria-hidden="true" />
+          <button
+            type="button"
+            className="cart-line__link cart-line__link--danger"
+            onClick={() => onRemove(line.lineId)}
+            aria-label={`Remove ${line.name} from the Cart`}
+          >
+            <Trash2 className="icon" aria-hidden="true" />
+            Remove
+          </button>
+        </div>
+        {actionError && (
+          <p className="status-message status-message--error cart-line__error" role="alert">
+            {actionError}
+          </p>
+        )}
+      </div>
+
+      <div className="cart-line__total">
+        <Bean className="icon cart-line__decor" aria-hidden="true" />
+        <dl>
+          <dt>Line total</dt>
+          <dd className="price">{formatPrice(accessoryLineTotal(line))}</dd>
+        </dl>
+      </div>
+    </li>
+  );
+}
+
 // lineImage(productId) and lineImageAlt: the decorative photo for a line, passed in by app/.
 export default function CartScreen({ lineImage = null, lineImageAlt = '' }) {
   const { lines, restoreFailed, replacePrices, setCartQuantity, removeLine } = useCart();
@@ -230,24 +302,28 @@ export default function CartScreen({ lineImage = null, lineImageAlt = '' }) {
     if (runChange(lineId, () => removeLine(lineId))) headingRef.current?.focus();
   };
 
-  const checkKey = checkKeyOf(lines);
+  // Only coffee lines go to the Cart check (S-12).
+  const coffeeLines = lines.filter((line) => !isAccessoryLine(line));
+  const hasCoffee = coffeeLines.length > 0;
+  const checkKey = checkKeyOf(coffeeLines);
   const isEmpty = lines.length === 0;
   // FR-10: "Recheck availability" and "Retry" run the same check of every current line again.
   const recheck = () => setAttempt((count) => count + 1);
 
   useEffect(() => {
     // EC-22: an empty Cart does not call the server and shows no readiness status.
-    if (isEmpty) {
+    // S-12: a Cart with only accessory lines does not call the server either.
+    if (!hasCoffee) {
       setCheck({ status: 'idle', result: null });
       return undefined;
     }
     const controller = new AbortController();
     setCheck({ status: 'loading', result: null });
 
-    checkCart(lines, { signal: controller.signal }).then(
+    checkCart(coffeeLines, { signal: controller.signal }).then(
       (result) => {
         // BR-17: show and keep the current price where it changed (saved to Local Storage).
-        const { prices, notices } = findPriceChanges(lines, result.lines);
+        const { prices, notices } = findPriceChanges(coffeeLines, result.lines);
         if (Object.keys(prices).length > 0) {
           setPriceNotices((previous) => ({ ...previous, ...notices }));
           replacePrices(prices);
@@ -266,6 +342,9 @@ export default function CartScreen({ lineImage = null, lineImageAlt = '' }) {
 
   const checkedById = Object.fromEntries((check.result?.lines ?? []).map((line) => [line.lineId, line]));
   const checkDone = check.status === 'success';
+  // The summary needs the coffee check to have succeeded (EC-21), unless there is no coffee line.
+  const showSummary = !isEmpty && (checkDone || !hasCoffee);
+  const subtotal = (checkDone ? check.result.availableSubtotal : 0) + accessoriesSubtotal(lines);
   // Number of packages shown in the summary: the sum of Cart Quantity (same as the navigation bar).
   const totalPackages = lines.reduce((total, line) => total + line.cartQuantity, 0);
 
@@ -286,7 +365,7 @@ export default function CartScreen({ lineImage = null, lineImageAlt = '' }) {
             ))}
           </ul>
         </div>
-        {!isEmpty && (
+        {hasCoffee && (
           <div className="cart-recheck">
             <button
               type="button"
@@ -331,7 +410,16 @@ export default function CartScreen({ lineImage = null, lineImageAlt = '' }) {
 
           <div className="cart-layout">
             <ul className="cart-lines">
-              {lines.map((line) => (
+              {lines.map((line) =>
+                isAccessoryLine(line) ? (
+                  <AccessoryCartLine
+                    key={line.lineId}
+                    line={line}
+                    onChangeQuantity={changeQuantity}
+                    onRemove={remove}
+                    actionError={actionError?.lineId === line.lineId ? actionError.message : null}
+                  />
+                ) : (
                 <CartLine
                   key={line.lineId}
                   line={line}
@@ -344,10 +432,11 @@ export default function CartScreen({ lineImage = null, lineImageAlt = '' }) {
                   lineImage={lineImage}
                   lineImageAlt={lineImageAlt}
                 />
-              ))}
+                ),
+              )}
             </ul>
 
-            {checkDone && (
+            {showSummary && (
               <section className="cart-summary" aria-labelledby="cart-summary-heading">
                 <div className="cart-summary__head">
                   <h2 id="cart-summary-heading">Cart Summary</h2>
@@ -363,9 +452,10 @@ export default function CartScreen({ lineImage = null, lineImageAlt = '' }) {
                   </div>
                   <div className="cart-summary__row cart-summary__row--subtotal">
                     <dt>Subtotal</dt>
-                    <dd className="price">{formatPrice(check.result.availableSubtotal)}</dd>
+                    <dd className="price">{formatPrice(subtotal)}</dd>
                   </div>
                 </dl>
+                {checkDone && (
                 <p
                   className={`cart-summary__readiness cart-summary__readiness--${check.result.readiness}`}
                   role="status"
@@ -377,6 +467,7 @@ export default function CartScreen({ lineImage = null, lineImageAlt = '' }) {
                   )}
                   {READINESS_TEXT[check.result.readiness]}
                 </p>
+                )}
                 <Link to="/" className="button button--secondary cart-summary__continue">
                   <ArrowLeft className="icon" aria-hidden="true" />
                   Continue Shopping

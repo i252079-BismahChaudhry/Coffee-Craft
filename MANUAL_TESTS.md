@@ -167,6 +167,20 @@ Only where a real range or set of classes exists. The automated tests that alrea
 | Selection value | EP | offered and available; offered but unavailable; not offered; missing | `ok`; `unavailable`; `invalid` with the Appendix A text; `MISSING_SELECTION` with "Please choose a …" (200) | `server/tests/quote.api.test.js`, `cart.api.test.js` |
 | Saved Cart in Local Storage | EP | valid list; not JSON; not a list; missing field; wrong type; duplicate `lineId` | valid → restored; every other class → empty Cart with "Your saved Cart could not be restored." | `client/src/modules/cart/cartStorage.test.js` |
 
+## S-12 Accessories page (instructor addition)
+
+Seed first: `npm run seed:accessories` in `server/`.
+
+| # | Steps | Expected |
+|---|---|---|
+| AC-1 | Click "Accessories" in the navigation bar. | `/accessories` shows the hero "Everything for a Better Coffee Experience", seven category tabs, "Accessories Collection" with "Sort by", and 12 cards (A1 Premium Ceramic Mug to A12 Coffee Lover Gift Set), each with photo, "Available", name, description, "Rs. X" and "Add to Cart". Two columns at 360px, four at 1280px, no horizontal scrolling. |
+| AC-1b | Press each category tab, then each sort option. | Mugs & Cups shows 4 cards, Brewing Tools 4, Grinders, Kettles, Scales and Gift Sets 1 each; the pressed tab is highlighted. "Price: Low to High" starts with Reusable Coffee Filter (Rs. 650); "Price: High to Low" starts with Coffee Lover Gift Set (Rs. 5,900). |
+| AC-2 | Stop the server, open `/accessories`. | "Accessories could not be loaded." with "Retry"; no cards. Start the server, press Retry: the cards appear. |
+| AC-3 | Press "Add to Cart" on Premium Ceramic Mug twice. | "Added to your Cart." each time; the Cart count in the navigation bar goes up by 1 each time; `coffeeCraftCart` holds one line `{ accessoryId: "A1", price: 1050, cartQuantity: 2, type: "accessory" }`. |
+| AC-4 | Open `/cart` with Example 1 (Classic Blend) and the Premium Ceramic Mug line (Cart Quantity 2), DevTools → Network open. | The mug line shows the mug photo, "Rs. 1,050 per item", Cart Quantity 2, line total Rs. 2,100 and Remove, but no chips or Edit. `POST /api/cart/check` contains only the coffee line. Subtotal Rs. 3,300 (1,200 + 2,100). |
+| AC-5 | With only accessory lines in the Cart, open `/cart`. | No `POST /api/cart/check`; no "Recheck availability" and no readiness status; the subtotal is the sum of the accessory line totals. |
+| AC-6 | Set the Premium Ceramic Mug line to Cart Quantity 10, then press "Add to Cart" on it again. | "Cart Quantity must be between 1 and 10."; the Cart is unchanged. |
+
 ## Results
 
 Fill in one row per check when it is run (Testing guide: Actual result and Pass/Fail). Copy the ID from the tables above. A check that has not been run is not a Pass.

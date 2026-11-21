@@ -8,3 +8,4 @@ export { useEditCartLine } from './useEditCartLine.js';
 export { default as CartScreen } from './CartScreen.jsx';
 export { default as CartCount } from './CartCount.jsx';
 export { default as CartQuantityStepper } from './CartQuantityStepper.jsx';
+export { CartLimitError, SAVE_FAILED_MESSAGE } from './cartLines.js';

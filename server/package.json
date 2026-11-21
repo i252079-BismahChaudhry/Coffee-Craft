@@ -7,6 +7,7 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "seed": "node src/db/seed.js",
+    "seed:accessories": "node seedAccessories.js",
     "test": "vitest run"
   },
   "dependencies": {

@@ -97,3 +97,28 @@ describe('loadCart / saveCart', () => {
     expect(() => saveCart([LINE], storage)).toThrow();
   });
 });
+
+// S-12: accessory lines are saved and restored with coffee lines.
+
+describe('S-12 accessory lines in the saved Cart', () => {
+  const accessory = { lineId: 'x1', accessoryId: 'A1', name: 'Espresso Cup', price: 850, cartQuantity: 2, type: 'accessory', imageUrl: '/images/cup.jpg' };
+  const coffee = { lineId: 'c1', productId: 'P1', name: 'Classic Blend', beanType: 'Arabica', roastLevel: 'Medium', grind: 'Whole Bean', amount: '250g', cartQuantity: 1, packagePrice: 1200 };
+
+  it('restores a Cart with coffee and accessory lines', () => {
+    const result = parseSavedCart(JSON.stringify([coffee, accessory]));
+    expect(result).toEqual({ status: 'restored', lines: [coffee, accessory] });
+  });
+
+  it('restores an older accessory line without imageUrl, with imageUrl null', () => {
+    const { imageUrl, ...older } = accessory;
+    expect(imageUrl).toBe('/images/cup.jpg');
+    expect(parseSavedCart(JSON.stringify([older])).lines).toEqual([{ ...older, imageUrl: null }]);
+    expect(parseSavedCart(JSON.stringify([{ ...accessory, imageUrl: 5 }])).status).toBe('unreadable');
+  });
+
+  it('treats a damaged accessory line as an unreadable Cart (EC-18)', () => {
+    expect(parseSavedCart(JSON.stringify([coffee, { ...accessory, price: 'x' }])).status).toBe('unreadable');
+    expect(parseSavedCart(JSON.stringify([{ ...accessory, cartQuantity: 11 }])).status).toBe('unreadable');
+    expect(parseSavedCart(JSON.stringify([{ ...coffee, type: 'gift' }])).status).toBe('unreadable');
+  });
+});

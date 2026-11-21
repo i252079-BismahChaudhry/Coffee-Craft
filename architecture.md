@@ -2,11 +2,11 @@
 
 **Document:** `architecture.md`  
 **Project:** Coffee Craft  
-**Architecture status:** Consolidated from the six Accepted ADRs and their amendments (ADR-002 Amendments 1 to 6, ADR-003 and ADR-004 Amendment 1, ADR-005 Amendments 1 to 3; see section 12)  
-**Source requirements:** `PRD.md` — Final validated PRD, Version 1.1  
-**Scope:** Customer browsing-to-Cart review flow
+**Architecture status:** Consolidated from the six Accepted ADRs and their amendments (ADR-002 Amendments 1 to 7, ADR-003 and ADR-004 Amendments 1 and 2, ADR-005 Amendments 1 to 4, ADR-006 Amendment 1; see section 12)  
+**Source requirements:** `PRD.md` — Final validated PRD, Version 1.2  
+**Scope:** Customer browsing-to-Cart review flow, plus Accessories (PRD v1.2, section 6.8)
 
-> **Source note:** This architecture is based on the final validated PRD v1.1. All business rules in that PRD (customization validation, pricing, availability, Cart behaviour, NFR targets) are final and are implemented as written. Earlier statements in the ADRs that call a rule "proposed" or "pending" are superseded by PRD v1.0 and by the ADR amendments.
+> **Source note:** This architecture is based on the final validated PRD v1.2. All business rules in that PRD (customization validation, pricing, availability, Cart behaviour, NFR targets) are final and are implemented as written. Earlier statements in the ADRs that call a rule "proposed" or "pending" are superseded by PRD v1.0 and by the ADR amendments.
 
 ## 1. System Overview
 
@@ -63,7 +63,7 @@ The architecture is intended to:
 
 ### 3.2 Architecture Significant Requirements (ASRs)
 
-All ASRs below are **final** (PRD v1.1). Not every requirement is an ASR: simple display requirements (for example FR-01, FR-04) and usability (NFR-01) do not change the structure and are not listed.
+All ASRs below are **final** (PRD v1.2). Not every requirement is an ASR: simple display requirements (for example FR-01, FR-04) and usability (NFR-01) do not change the structure and are not listed.
 
 | ASR | Source requirement | Why it is architecturally significant | Architectural concern created | Architectural response |
 |---|---|---|---|---|
@@ -215,6 +215,10 @@ Error handling is an architectural concern driven by ASR-03, not a sixth approve
 - Cart-add failures must inform the user, avoid false success, and offer retry (EC-11).
 - Frontend and backend responsibilities must communicate operation outcomes accurately.
 
+### 6.6a Accessories (PRD v1.2, ADR-004 Amendment 2)
+
+A separate server module, outside the coffee flow. It lists the twelve accessories (PRD 6.8) and holds no coffee rule. It depends on no other module and no module depends on it. In the browser there is no new module: the Accessories page sits in `app/pages/`, and the Cart module owns accessory lines (add, Cart Quantity, removal, display). Accessory lines are not sent to the Cart check; their line totals are calculated in the browser and added to the server's coffee subtotal (ADR-006 Amendment 1).
+
 ### 6.7 Where each module runs
 
 | Module | Server (Node.js / Express) | Browser (React) |
@@ -224,6 +228,7 @@ Error handling is an architectural concern driven by ASR-03, not a sixth approve
 | Customization | Option rules and validation. | Selection state across screens; shows messages. |
 | Pricing | The only price calculator. | Displays prices. |
 | Cart | Stateless check of Cart lines. | Cart state, screens, Local Storage. |
+| Accessories (S-12, ADR-004 Amendment 2) | Lists the accessories from MongoDB (`GET /api/accessories`). | The Accessories page (`app/pages/`); accessory lines are held by the Cart module. |
 
 Allowed backend dependencies: Cart → Customization, Pricing, Product Catalog; Customization → Product Catalog; Pricing → Product Catalog; Filtering → Product Catalog. Product Catalog depends on no other module. No module depends on Cart. Customization and Pricing do not depend on each other; the API layer calls them in order.
 
@@ -238,14 +243,15 @@ Allowed backend dependencies: Cart → Customization, Pricing, Product Catalog; 
 - The frontend must not connect directly to MongoDB.
 - The frontend must present failures clearly and must not report false success for failed operations.
 
-**Required API operations (ADR-005 Amendments 1 and 2; Amendment 2 holds the exact request and response fields):**
+**Required API operations (ADR-005 Amendments 1, 2 and 4; Amendment 2 holds the exact request and response fields of the first four):**
 
 | Operation | Purpose |
 |---|---|
 | `GET /api/products` (filter query values) | Browse and filter. |
 | `GET /api/products/:productId` | Product information, Taste Information, Product Details, option lists. |
 | `POST /api/configurations/quote` | Validate one configuration, check availability, return the package price. |
-| `POST /api/cart/check` | Check Cart lines (the whole Cart on recheck; the one new line before adding); return line statuses, current prices, available subtotal, and readiness. |
+| `POST /api/cart/check` | Check Cart lines (the whole Cart on recheck; the one new line before adding); return line statuses, current prices, available subtotal, and readiness. Coffee lines only. |
+| `GET /api/accessories` | The twelve accessories (ADR-005 Amendment 4); 500 with `ACCESSORIES_LOAD_FAILED` on a server failure. |
 
 An invalid or unavailable configuration is a normal answer (200) listing the problems. Malformed request: 400; unknown Product: 404; server failure: 500, with a JSON error body. No other endpoints, payload fields, or versioning rules may be added without human approval.
 
@@ -275,9 +281,10 @@ These are responsibility-level interactions, not a specification of API endpoint
 | Product and catalogue information, including price, taste data, option lists, and availability status | Product Catalog | MongoDB | Stored in the application database; changed by the maintainer outside the application. |
 | Customization selections | Customization (browser) | Browser memory (React state) | Preserved between screens (EC-10); not kept after a reload (BR-19). |
 | Cart contents | Cart | Browser Local Storage | Retained after page reload in the same browser if stored browser data has not been cleared. |
+| Accessories (name, description, price, category, availability, photo address) | Accessories (server module) | MongoDB, collection `accessories` (ADR-003 Amendment 2) | Seeded by `npm run seed:accessories`. |
 | Cart on another device/browser | Cart persistence boundary | Not supported | No cross-device or cross-browser synchronization. |
 
-Cart Local Storage holds, per line: a line identifier, the Product identifier and name, the selected Bean Type, Roast Level, grind, Amount, Cart Quantity, and the price shown when the line was added (a snapshot). Because Local Storage is browser-side, the React frontend reads and writes this persisted Cart state; the backend Cart module remains the logical Cart responsibility and does not directly access browser storage.
+Accessory lines in the same Local Storage key hold `{ lineId, accessoryId, name, price, cartQuantity, type: "accessory", imageUrl }` (ADR-003 Amendment 2). Cart Local Storage holds, per coffee line: a line identifier, the Product identifier and name, the selected Bean Type, Roast Level, grind, Amount, Cart Quantity, and the price shown when the line was added (a snapshot). Because Local Storage is browser-side, the React frontend reads and writes this persisted Cart state; the backend Cart module remains the logical Cart responsibility and does not directly access browser storage.
 
 ### Persistence limitations
 
@@ -297,7 +304,7 @@ Cart Local Storage holds, per line: a line identifier, the Product identifier an
 | Google Fonts | Playfair Display (headings), Inter (body text) | One `<link>` in `client/index.html` (`display=swap`, `referrerpolicy="no-referrer"`) | Fallback fonts named in the CSS; every screen stays readable |
 | Unsplash | Decorative coffee photos on the browse cards, the Product Details image column, the Cart line thumbnails and the Taste Information hero background. (The Home hero uses a bundled team image, ADR-002 Amendment 6.) They are not Product information: PRD 13.1 has no product images. | Fixed URLs in `client/src/modules/catalog/cardImages.js` (`referrerpolicy="no-referrer"`, `loading="lazy"`) | The card keeps its image area; nothing else changes |
 
-These services receive only the ordinary request for a font or image file. No Cart contents, selections, filter values or identifiers are sent, and the server does not use them. The application collects no personal data (BR-20). Lucide React icons are an npm package bundled into the client (ADR-002 Amendment 5), not an external service.
+Accessory photos (ADR-005 Amendment 4) are either free Unsplash photos, whose addresses are stored in MongoDB and sent by `GET /api/accessories`, or team images served from `client/public/images/`, as is the Accessories hero. These services receive only the ordinary request for a font or image file. No Cart contents, selections, filter values or identifiers are sent, and the server does not use them. The application collects no personal data (BR-20). Lucide React icons are an npm package bundled into the client (ADR-002 Amendment 5), not an external service.
 
 Apart from that exception, the application uses its approved internal stack and data storage arrangement. In particular:
 
@@ -322,6 +329,7 @@ Any future external integration, any other external service (including another f
 - Display the configured price.
 - Add configured items to Cart and review them.
 - Persist Cart contents after reload in the same browser.
+- Browse accessories by category and add them to the same Cart (PRD v1.2, FR-11, FR-12).
 
 ### 10.2 Explicit exclusions
 
@@ -341,7 +349,7 @@ The Cart availability recheck (FR-10) must not be interpreted as implementing an
 
 ### 10.3 Business decisions
 
-There are no open or pending business decisions. Every question in the earlier PRD drafts was closed in PRD v1.1, Section 10. The architecture applies those decisions: filters (BR-21), validation (BR-14), pricing (BR-15), availability (BR-08 to BR-13), Cart (BR-16, BR-17, BR-19), and data rules (BR-18, BR-20, BR-22).
+There are no open or pending business decisions. Every question in the earlier PRD drafts was closed in PRD v1.2, Section 10 (10.4 covers the accessories). The architecture applies those decisions: filters (BR-21), validation (BR-14), pricing (BR-15), availability (BR-08 to BR-13), Cart (BR-16, BR-17, BR-19), and data rules (BR-18, BR-20, BR-22).
 
 ## 11. Architecture Diagram
 
@@ -404,11 +412,11 @@ flowchart TB
 The six accepted ADRs are the authority for the architectural decisions consolidated here. Relative links assume `architecture.md` is located at the project root alongside the `ADR/` directory.
 
 1. [ADR-001 — Architecture Style](ADR/ADR-001-architecture-style.md) — Accepted Modular Monolith.
-2. [ADR-002 — Technology Stack](ADR/ADR-002-technology-stack.md) — Accepted MERN stack; Amendment 5 adds Lucide React icons (client); Amendment 6 adds the bundled Home hero image.
-3. [ADR-003 — Data Persistence](ADR/ADR-003-data-persistence.md) — MongoDB catalogue data and Browser Local Storage Cart persistence.
-4. [ADR-004 — Component Boundaries](ADR/ADR-004-component-boundaries.md) — Accepted five functional modules and their responsibilities.
-5. [ADR-005 — Communication and Integration](ADR/ADR-005-communication-and-integration.md) — REST/JSON frontend-backend communication, internal function calls, no external integration; Amendment 1 lists the API operations; Amendment 2 is the full API contract; Amendment 3 allows read-only display services (Google Fonts, Unsplash) for the UI.
-6. [ADR-006 — Responsibility Split and Cart Revalidation](ADR/ADR-006-responsibility-split-and-cart-revalidation.md) — the server applies all business rules; the browser holds state; a stateless Cart check rechecks availability and prices.
+2. [ADR-002 — Technology Stack](ADR/ADR-002-technology-stack.md) — Accepted MERN stack; Amendment 5 adds Lucide React icons (client); Amendment 6 adds the bundled Home hero image; Amendment 7 adds the accessory files.
+3. [ADR-003 — Data Persistence](ADR/ADR-003-data-persistence.md) — MongoDB catalogue data and Browser Local Storage Cart persistence; Amendment 2 adds the `accessories` collection and accessory Cart lines.
+4. [ADR-004 — Component Boundaries](ADR/ADR-004-component-boundaries.md) — Accepted five functional modules and their responsibilities; Amendment 2 adds the separate `accessories` server module.
+5. [ADR-005 — Communication and Integration](ADR/ADR-005-communication-and-integration.md) — REST/JSON frontend-backend communication, internal function calls, no external integration; Amendment 1 lists the API operations; Amendment 2 is the full API contract; Amendment 3 allows read-only display services (Google Fonts, Unsplash) for the UI; Amendment 4 adds `GET /api/accessories` and the accessory photos.
+6. [ADR-006 — Responsibility Split and Cart Revalidation](ADR/ADR-006-responsibility-split-and-cart-revalidation.md) — the server applies all business rules; the browser holds state; a stateless Cart check rechecks availability and prices; Amendment 1 lets the browser total the accessory lines.
 
 ADR-002, ADR-003, ADR-004, and ADR-005 each end with an **Amendment 1** that records supporting tools, final PRD effects, module placement, and API operations. ADR-002 and ADR-005 also have an **Amendment 2** (project set-up details; full API contract) that came out of the validation run described in the process evidence. ADR-002 Amendments 3 to 6 record default values, the D4 project documents, Lucide React icons and the bundled Home hero image; ADR-005 Amendment 3 records the read-only display services for the UI.
 
@@ -417,9 +425,9 @@ ADR-002, ADR-003, ADR-004, and ADR-005 each end with an **Amendment 1** that rec
 ## Architecture Consistency Notes
 
 - This document does not change any Accepted ADR decision. It adds ADR-006 and the amendments listed in section 12.
-- Constraint IDs CON-01 to CON-09 and requirement IDs (FR, BR, EC, NFR) follow PRD v1.1.
-- The five modules remain internal modules of one Modular Monolith; no sixth module exists.
+- Constraint IDs CON-01 to CON-09 and requirement IDs (FR, BR, EC, NFR) follow PRD v1.2.
+- The five coffee modules remain internal modules of one Modular Monolith; the only other module is the separate `accessories` module (ADR-004 Amendment 2).
 - The MERN stack is selected by ADR-002, not by the PRD.
 - All ASRs (ASR-01 to ASR-10) are final; there are no pending or candidate ASRs.
-- The architecture applies the final catalogue, pricing, availability, and Cart rules from PRD v1.1.
-- The scope ends at Cart review; no excluded feature has been added.
+- The architecture applies the final catalogue, pricing, availability, and Cart rules from PRD v1.2.
+- The scope ends at Cart review; Accessories (PRD v1.2) are browse-and-add only; no excluded feature has been added.
