@@ -296,7 +296,7 @@ Cart Local Storage holds, per line: a line identifier, the Product identifier an
 | Service | Used for | Where | If it cannot be reached |
 |---|---|---|---|
 | Google Fonts | Playfair Display (headings), Inter (body text) | One `<link>` in `client/index.html` (`display=swap`, `referrerpolicy="no-referrer"`) | Fallback fonts named in the CSS; every screen stays readable |
-| Unsplash | Decorative coffee photos on the browse cards. They are not Product information: PRD 13.1 has no product images. | Fixed URLs in `client/src/modules/catalog/cardImages.js` (`referrerpolicy="no-referrer"`, `loading="lazy"`) | The card keeps its image area; nothing else changes |
+| Unsplash | Decorative coffee photos on the browse cards, the Product Details image column, the Cart line thumbnails and the Taste Information hero background. (The Home hero uses a bundled team image, ADR-002 Amendment 6.) They are not Product information: PRD 13.1 has no product images. | Fixed URLs in `client/src/modules/catalog/cardImages.js` (`referrerpolicy="no-referrer"`, `loading="lazy"`) | The card keeps its image area; nothing else changes |
 
 These services receive only the ordinary request for a font or image file. No Cart contents, selections, filter values or identifiers are sent, and the server does not use them. The application collects no personal data (BR-20). Lucide React icons are an npm package bundled into the client (ADR-002 Amendment 5), not an external service.
 

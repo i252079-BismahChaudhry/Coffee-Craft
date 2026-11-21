@@ -1,9 +1,158 @@
-/* Card styles are in shared/styles/global.css (.card, .badge, .price, .facts). */
+/* Product grid and cards, after the reference "Shop" design: photo on the left, details on the
+   right. Two columns on desktop (three on very wide screens); on phones the photo goes on top.
+   Base .card styles are in shared/styles/base.css. */
 .product-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr));
+  gap: var(--space-5);
+}
+
+.product-card {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 38%) minmax(0, 1fr);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(73, 48, 36, 0.96), rgba(63, 42, 32, 0.98));
+  box-shadow:
+    inset 0 1px 0 rgba(233, 216, 191, 0.06),
+    var(--shadow-md);
+  transition:
+    transform var(--slow) var(--ease),
+    box-shadow var(--slow) var(--ease),
+    border-color var(--slow) var(--ease);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--caramel);
+  box-shadow: var(--glow);
+}
+
+/* Photo column: fills the card height; a fixed area keeps the layout if the photo fails. */
+.product-card__media {
+  position: relative;
+  overflow: hidden;
+  min-height: 15rem;
+  background: linear-gradient(135deg, var(--espresso-800), #6b4329);
+}
+
+.product-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 0.8s var(--ease),
+    filter 0.8s var(--ease);
+}
+
+/* Gentle image zoom on hover. */
+.product-card:hover .product-card__media img {
+  transform: scale(1.04);
+}
+
+/* The photo of an unavailable Product is muted; the "Unavailable" text label says why. */
+.product-card:has(.badge--unavailable) .product-card__media img {
+  filter: grayscale(0.8) brightness(0.7);
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+}
+
+.product-card .card__title {
+  margin: var(--space-2) 0 0;
+  font-size: 1.45rem;
+  font-style: normal;
+  line-height: 1.15;
+}
+
+.product-card .card__title a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.product-card .card__title a:hover {
+  color: var(--gold);
+}
+
+.product-card__taste {
+  margin: var(--space-1) 0 var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--cream-muted);
+}
+
+/* Bean Type, Roast Level and Strength as small outlined chips with icons. */
+.product-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+}
+
+.product-card__chip dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(36, 21, 15, 0.45);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--cream);
+}
+
+.product-card__chip .icon {
+  color: var(--gold);
+}
+
+.product-card .price {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+/* The buttons sit at the bottom of every card, whatever the text length. */
+.product-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.product-card__actions .button {
+  flex: 1 1 7rem;
+  min-height: 2.5rem;
+  padding: 0.45rem var(--space-3);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+}
+
+/* Phones: the photo on top of the details. */
+@media (max-width: 480px) {
+  .product-card {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card__media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .product-card__body {
+    padding: var(--space-4);
+  }
 }

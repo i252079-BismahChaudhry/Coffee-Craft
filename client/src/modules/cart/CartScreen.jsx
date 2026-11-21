@@ -9,15 +9,46 @@
 // replaces or merges the line, then this screen opens and checks the whole Cart (BR-13, BR-16).
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import {
+  ArrowLeft,
+  Bean,
+  CircleAlert,
+  CircleCheck,
+  Coffee,
+  Flame,
+  Mountain,
+  Package,
+  Pencil,
+  RefreshCw,
+  ShoppingBag,
+  ShoppingCart,
+  Sparkles,
+  Trash2,
+} from 'lucide-react';
 import { checkCart } from '../../services/api/cartApi.js';
 import { formatPrice } from '../../shared/format/formatPrice.js';
 import LoadingState from '../../shared/components/LoadingState.jsx';
 import { useCart } from './CartContext.jsx';
-import CartQuantityControl from './CartQuantityControl.jsx';
+import CartQuantityStepper from './CartQuantityStepper.jsx';
 import { CartLimitError, findPriceChanges, SAVE_FAILED_MESSAGE } from './cartLines.js';
 import './Cart.css';
 
 const READINESS_TEXT = { ready: 'Ready for confirmation', needs_attention: 'Needs attention' };
+
+// D4 design: the line's four selections as chips. The label stays as hidden text (NFR-06).
+const OPTION_CHIPS = [
+  { field: 'beanType', label: 'Bean Type', Icon: Bean },
+  { field: 'roastLevel', label: 'Roast Level', Icon: Flame },
+  { field: 'grind', label: 'Grind', Icon: Coffee },
+  { field: 'amount', label: 'Amount', Icon: Package },
+];
+
+// Decorative highlights under the page title (D4 design). Display text only.
+const CART_HIGHLIGHTS = [
+  { text: 'Premium Blends', Icon: Bean },
+  { text: 'Single Origins', Icon: Mountain },
+  { text: 'Rich Flavours', Icon: Sparkles },
+];
 
 // What is sent to the check. The stored price and name are left out, so replacing the stored
 // price after a check does not start another check.
@@ -41,95 +72,127 @@ function lineMessages(line, checked) {
   return checked.problems.map((problem) => problem.message);
 }
 
-function CartLine({ line, checked, priceNotice, checkDone, onChangeQuantity, onRemove, actionError }) {
+function CartLine({ line, checked, priceNotice, checkDone, onChangeQuantity, onRemove, actionError, lineImage, lineImageAlt }) {
   const messages = lineMessages(line, checked);
   const unavailable = checked && checked.status !== 'ok';
+  const itemLabel = `${line.name}, ${line.beanType}, ${line.roastLevel}, ${line.grind}, ${line.amount}`;
+  const hasPackagePrice = checked?.packagePrice !== null && checked?.packagePrice !== undefined;
+  const hasLineTotal = checkDone && checked?.status === 'ok' && checked.lineTotal !== null;
 
   return (
     <li className="cart-line">
-      <h2 className="cart-line__name">{line.name}</h2>
-      {unavailable && checked.status === 'unavailable' && (
-        <span className="badge badge--unavailable">Unavailable</span>
-      )}
-      {messages.length > 0 && (
-        <ul className="cart-line__problems" role="alert">
-          {messages.map((message) => (
-            <li key={message}>{message}</li>
+      {/* The same decorative bean photo as the Product's card (ADR-005 Amendment 3), given by app/.
+          Not Product information. The tile and its icon stay as the fallback when no photo loads. */}
+      <div className="cart-line__media">
+        <Coffee className="icon" aria-hidden="true" />
+        {lineImage && (
+          <img
+            src={lineImage(line.productId)}
+            alt={lineImageAlt}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            width="400"
+            height="400"
+          />
+        )}
+      </div>
+
+      <div className="cart-line__main">
+        <div className="cart-line__head">
+          <h2 className="cart-line__name">{line.name}</h2>
+          {unavailable && checked.status === 'unavailable' && (
+            <span className="badge badge--unavailable">Unavailable</span>
+          )}
+        </div>
+        {messages.length > 0 && (
+          <ul className="cart-line__problems" role="alert">
+            {messages.map((message) => (
+              <li key={message}>{message}</li>
+            ))}
+          </ul>
+        )}
+
+        <dl className="cart-line__chips">
+          {OPTION_CHIPS.map(({ field, label, Icon }) => (
+            <div key={field} className="chip">
+              <dt className="visually-hidden">{label}</dt>
+              <dd>
+                <Icon className="icon" aria-hidden="true" />
+                {line[field]}
+              </dd>
+            </div>
           ))}
-        </ul>
-      )}
-      <dl className="facts">
-        <dt>Bean Type</dt>
-        <dd>{line.beanType}</dd>
-        <dt>Roast Level</dt>
-        <dd>{line.roastLevel}</dd>
-        <dt>Grind</dt>
-        <dd>{line.grind}</dd>
-        <dt>Amount</dt>
-        <dd>{line.amount}</dd>
+        </dl>
+
         {checkDone ? (
-          <>
-            {checked?.packagePrice !== null && checked?.packagePrice !== undefined && (
-              <div className="facts__row">
-                <dt>Package price</dt>
-                <dd>{formatPrice(checked.packagePrice)}</dd>
-              </div>
-            )}
-            {checked?.status === 'ok' && checked.lineTotal !== null && (
-              <div className="facts__row">
-                <dt>Line total</dt>
-                <dd className="price">{formatPrice(checked.lineTotal)}</dd>
-              </div>
-            )}
-          </>
+          hasPackagePrice && (
+            <p className="cart-line__price">
+              <strong>{formatPrice(checked.packagePrice)}</strong> per package
+            </p>
+          )
         ) : (
           // EC-21: while the check is not done, only the stored price, labelled "Saved price".
-          <div className="facts__row">
-            <dt>Saved price</dt>
-            <dd>{formatPrice(line.packagePrice)}</dd>
-          </div>
+          <p className="cart-line__price">
+            Saved price <strong>{formatPrice(line.packagePrice)}</strong>
+          </p>
         )}
-      </dl>
-      {priceNotice && (
-        <p className="cart-line__notice" role="status">
-          Price updated from {formatPrice(priceNotice.from)} to {formatPrice(priceNotice.to)}
-        </p>
-      )}
-      <div className="cart-line__actions">
-        <CartQuantityControl
-          id={`cart-quantity-${line.lineId}`}
-          value={line.cartQuantity}
-          onChange={(cartQuantity) => onChangeQuantity(line.lineId, cartQuantity)}
-        />
-        <Link
-          className="button button--secondary"
-          to={`/products/${encodeURIComponent(line.productId)}/customize?lineId=${encodeURIComponent(line.lineId)}`}
-          // Marks an opening from the Cart: the screen starts from the line's current values.
-          state={{ editFromCart: true }}
-          aria-label={`Edit ${line.name}, ${line.beanType}, ${line.roastLevel}, ${line.grind}, ${line.amount}`}
-        >
-          Edit
-        </Link>
-        <button
-          type="button"
-          className="button button--secondary"
-          onClick={() => onRemove(line.lineId)}
-          // The configuration is named, so two lines of one Product are told apart (NFR-06).
-          aria-label={`Remove ${line.name}, ${line.beanType}, ${line.roastLevel}, ${line.grind}, ${line.amount} from the Cart`}
-        >
-          Remove
-        </button>
+        {priceNotice && (
+          <p className="cart-line__notice" role="status">
+            Price updated from {formatPrice(priceNotice.from)} to {formatPrice(priceNotice.to)}
+          </p>
+        )}
+
+        <div className="cart-line__actions">
+          <CartQuantityStepper
+            id={`cart-quantity-${line.lineId}`}
+            value={line.cartQuantity}
+            onChange={(cartQuantity) => onChangeQuantity(line.lineId, cartQuantity)}
+            itemLabel={itemLabel}
+          />
+          <Link
+            className="cart-line__link"
+            to={`/products/${encodeURIComponent(line.productId)}/customize?lineId=${encodeURIComponent(line.lineId)}`}
+            // Marks an opening from the Cart: the screen starts from the line's current values.
+            state={{ editFromCart: true }}
+            aria-label={`Edit ${itemLabel}`}
+          >
+            <Pencil className="icon" aria-hidden="true" />
+            Edit
+          </Link>
+          <span className="cart-line__divider" aria-hidden="true" />
+          <button
+            type="button"
+            className="cart-line__link cart-line__link--danger"
+            onClick={() => onRemove(line.lineId)}
+            // The configuration is named, so two lines of one Product are told apart (NFR-06).
+            aria-label={`Remove ${itemLabel} from the Cart`}
+          >
+            <Trash2 className="icon" aria-hidden="true" />
+            Remove
+          </button>
+        </div>
+        {actionError && (
+          <p className="status-message status-message--error cart-line__error" role="alert">
+            {actionError}
+          </p>
+        )}
       </div>
-      {actionError && (
-        <p className="status-message status-message--error cart-line__error" role="alert">
-          {actionError}
-        </p>
-      )}
+
+      <div className="cart-line__total">
+        <Bean className="icon cart-line__decor" aria-hidden="true" />
+        {hasLineTotal && (
+          <dl>
+            <dt>Line total</dt>
+            <dd className="price">{formatPrice(checked.lineTotal)}</dd>
+          </dl>
+        )}
+      </div>
     </li>
   );
 }
 
-export default function CartScreen() {
+// lineImage(productId) and lineImageAlt: the decorative photo for a line, passed in by app/.
+export default function CartScreen({ lineImage = null, lineImageAlt = '' }) {
   const { lines, restoreFailed, replacePrices, setCartQuantity, removeLine } = useCart();
   const [attempt, setAttempt] = useState(0);
   const [check, setCheck] = useState({ status: 'idle', result: null });
@@ -197,12 +260,41 @@ export default function CartScreen() {
 
   const checkedById = Object.fromEntries((check.result?.lines ?? []).map((line) => [line.lineId, line]));
   const checkDone = check.status === 'success';
+  // Number of packages shown in the summary: the sum of Cart Quantity (same as the navigation bar).
+  const totalPackages = lines.reduce((total, line) => total + line.cartQuantity, 0);
 
   return (
     <main className="cart-page">
-      <h1 ref={headingRef} tabIndex={-1}>
-        Your Cart
-      </h1>
+      <div className="cart-page__header">
+        <div className="cart-page__intro">
+          <h1 ref={headingRef} tabIndex={-1} className="page-title">
+            Your Coffee <span className="page-title__accent">Cart</span>
+          </h1>
+          <p className="cart-page__subtitle">A curated selection of your favorite coffee blends.</p>
+          <ul className="cart-highlights" aria-label="Coffee Craft highlights">
+            {CART_HIGHLIGHTS.map(({ text, Icon }) => (
+              <li key={text}>
+                <Icon className="icon" aria-hidden="true" />
+                {text}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {!isEmpty && (
+          <div className="cart-recheck">
+            <button
+              type="button"
+              className="button button--secondary"
+              onClick={recheck}
+              disabled={check.status === 'loading'}
+            >
+              <RefreshCw className="icon" aria-hidden="true" />
+              Recheck availability
+            </button>
+            {check.status === 'loading' && <LoadingState text="Checking availability…" />}
+          </div>
+        )}
+      </div>
 
       {restoreFailed && (
         <p className="status-message status-message--error" role="alert">
@@ -211,25 +303,17 @@ export default function CartScreen() {
       )}
 
       {isEmpty ? (
-        <div className="status-message">
+        <div className="status-message cart-empty">
+          <ShoppingBag className="icon cart-empty__icon" aria-hidden="true" />
           <p>Your Cart is empty.</p>
           <p>
-            <Link to="/">Go to Home</Link>
+            <Link to="/" className="button">
+              Go to Home
+            </Link>
           </p>
         </div>
       ) : (
         <>
-          <div className="cart-recheck">
-            <button
-              type="button"
-              className="button button--secondary"
-              onClick={recheck}
-              disabled={check.status === 'loading'}
-            >
-              Recheck availability
-            </button>
-            {check.status === 'loading' && <LoadingState text="Checking availability…" />}
-          </div>
           {check.status === 'error' && (
             <div className="status-message status-message--error" role="alert">
               <p>Availability could not be checked.</p>
@@ -239,32 +323,61 @@ export default function CartScreen() {
             </div>
           )}
 
-          <ul className="cart-lines">
-            {lines.map((line) => (
-              <CartLine
-                key={line.lineId}
-                line={line}
-                checked={checkedById[line.lineId]}
-                priceNotice={checkDone ? priceNotices[line.lineId] : null}
-                checkDone={checkDone}
-                onChangeQuantity={changeQuantity}
-                onRemove={remove}
-                actionError={actionError?.lineId === line.lineId ? actionError.message : null}
-              />
-            ))}
-          </ul>
+          <div className="cart-layout">
+            <ul className="cart-lines">
+              {lines.map((line) => (
+                <CartLine
+                  key={line.lineId}
+                  line={line}
+                  checked={checkedById[line.lineId]}
+                  priceNotice={checkDone ? priceNotices[line.lineId] : null}
+                  checkDone={checkDone}
+                  onChangeQuantity={changeQuantity}
+                  onRemove={remove}
+                  actionError={actionError?.lineId === line.lineId ? actionError.message : null}
+                  lineImage={lineImage}
+                  lineImageAlt={lineImageAlt}
+                />
+              ))}
+            </ul>
 
-          {checkDone && (
-            <section className="cart-summary" aria-label="Cart summary">
-              <dl className="facts">
-                <dt>Subtotal</dt>
-                <dd className="price">{formatPrice(check.result.availableSubtotal)}</dd>
-              </dl>
-              <p className="cart-summary__readiness" role="status">
-                {READINESS_TEXT[check.result.readiness]}
-              </p>
-            </section>
-          )}
+            {checkDone && (
+              <section className="cart-summary" aria-labelledby="cart-summary-heading">
+                <div className="cart-summary__head">
+                  <h2 id="cart-summary-heading">Cart Summary</h2>
+                  <Coffee className="icon" aria-hidden="true" />
+                </div>
+                <dl className="cart-summary__rows">
+                  <div className="cart-summary__row">
+                    <dt>
+                      <ShoppingCart className="icon" aria-hidden="true" />
+                      Total Packages
+                    </dt>
+                    <dd>{totalPackages}</dd>
+                  </div>
+                  <div className="cart-summary__row cart-summary__row--subtotal">
+                    <dt>Subtotal</dt>
+                    <dd className="price">{formatPrice(check.result.availableSubtotal)}</dd>
+                  </div>
+                </dl>
+                <p
+                  className={`cart-summary__readiness cart-summary__readiness--${check.result.readiness}`}
+                  role="status"
+                >
+                  {check.result.readiness === 'ready' ? (
+                    <CircleCheck className="icon" aria-hidden="true" />
+                  ) : (
+                    <CircleAlert className="icon" aria-hidden="true" />
+                  )}
+                  {READINESS_TEXT[check.result.readiness]}
+                </p>
+                <Link to="/" className="button button--secondary cart-summary__continue">
+                  <ArrowLeft className="icon" aria-hidden="true" />
+                  Continue Shopping
+                </Link>
+              </section>
+            )}
+          </div>
         </>
       )}
     </main>

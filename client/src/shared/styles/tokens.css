@@ -1,0 +1,71 @@
+/* Coffee Craft design tokens (D4 redesign). Plain CSS custom properties (ADR-002 Amendment 1).
+   Dark espresso backgrounds, caramel/gold accents, cream type. Fonts: Playfair Display and Inter
+   from Google Fonts (ADR-005 Amendment 3), with fallbacks so every screen stays readable. */
+:root {
+  color-scheme: dark; /* native radios, checkboxes and selects render dark */
+
+  /* Colour */
+  --espresso-950: #24150f; /* deep mocha: page background */
+  --nav-bg: #170b06; /* dark espresso: navigation */
+  --hero-bg: #302016; /* dark chocolate: hero sections */
+  --espresso-900: #2d1b13; /* surfaces between page and cards */
+  --espresso-800: #493024; /* lighter coffee brown: feature and product cards */
+  --espresso-700: #5a3c2d; /* hover surfaces */
+  --caramel: #d99a55; /* caramel gold: buttons, highlights, borders */
+  --gold: #d99a55; /* caramel gold accent text: 5.0:1 on cards, 7.3:1 on the page */
+  --caramel-light: #d99a55; /* button colour: dark text 8:1 */
+  --latte: #c6ad91; /* latte beige (secondary text colour) */
+  --sage: #788568; /* sage green: small accents and badges (dark text 4.9:1) */
+  --cream: #f3e4d0; /* warm ivory: main text */
+  --text-body: #f3e4d0; /* warm ivory: main text */
+  --cream-muted: #c6ad91; /* latte beige: secondary text, 5.7:1 on cards */
+  --line: rgba(217, 154, 85, 0.28); /* caramel dividers */
+  --line-strong: rgba(217, 154, 85, 0.6); /* caramel borders */
+  --success: #9fd6a9;
+  --success-bg: rgba(159, 214, 169, 0.12);
+  --danger: #f4a397;
+  --danger-bg: rgba(244, 163, 151, 0.12);
+  --focus: #f2c46d; /* focus ring, visible on every background (NFR-06) */
+  --on-accent: #170b06; /* text on gold/caramel-light buttons: 5.6:1 or more */
+
+  /* Type */
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Prices: bold serif with modern (lining) figures, so "Rs. 12,800" never reads as "12,8oo". */
+  --font-price: 'Playfair Display', Georgia, serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Shape and depth */
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --glow: 0 0 0 1px var(--line-strong), 0 14px 40px rgba(217, 154, 85, 0.18);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fast: 0.18s;
+  --slow: 0.5s;
+
+  /* Layout */
+  --page-width: 1200px;
+  --gutter: 16px;
+  --nav-height: 4.5rem;
+}

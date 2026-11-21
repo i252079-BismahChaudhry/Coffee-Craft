@@ -6,3 +6,5 @@ export { CartProvider, useCart } from './CartContext.jsx';
 export { useAddToCart } from './useAddToCart.js';
 export { useEditCartLine } from './useEditCartLine.js';
 export { default as CartScreen } from './CartScreen.jsx';
+export { default as CartCount } from './CartCount.jsx';
+export { default as CartQuantityStepper } from './CartQuantityStepper.jsx';

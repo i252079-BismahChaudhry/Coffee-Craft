@@ -8,6 +8,7 @@
 // Then the Cart opens and checks the whole Cart. An unknown lineId is an unknown page (EC-17).
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
+import { ArrowLeft, Coffee, Info, Pencil } from 'lucide-react';
 import { useProduct, OPTION_CATEGORIES } from '../../modules/catalog/index.js';
 import {
   useSelections,
@@ -18,7 +19,7 @@ import {
 } from '../../modules/customization/index.js';
 import { ConfiguredPrice } from '../../modules/pricing/index.js';
 import {
-  CartQuantityControl,
+  CartQuantityStepper,
   AddToCartButton,
   useAddToCart,
   useEditCartLine,
@@ -119,15 +120,28 @@ export default function CustomizationPage() {
       {status === 'error' && <ErrorState message="Products could not be loaded." onRetry={retry} />}
       {status === 'success' && (
         <>
-          <p>
+          <p className="back-link">
             {editing ? (
-              <Link to="/cart">Back to Cart</Link>
+              <Link to="/cart">
+                <ArrowLeft className="icon" aria-hidden="true" />
+                Back to Cart
+              </Link>
             ) : (
-              <Link to={productPath}>Back to {product.name}</Link>
+              <Link to={productPath}>
+                <ArrowLeft className="icon" aria-hidden="true" />
+                Back to {product.name}
+              </Link>
             )}
           </p>
-          <h1>Customize {product.name}</h1>
-          {editing && <p>You are changing an item in your Cart.</p>}
+          <header className="customize-page__header">
+            <h1>Customize {product.name}</h1>
+            {editing && (
+              <p className="customize-page__editing">
+                <Pencil className="icon" aria-hidden="true" />
+                You are changing an item in your Cart.
+              </p>
+            )}
+          </header>
 
           {selectionsLost && (
             <p className="status-message status-message--error" role="alert">
@@ -154,6 +168,16 @@ export default function CustomizationPage() {
 
               <section className="customize-page__summary" aria-labelledby="summary-heading">
                 <h2 id="summary-heading">Your configuration</h2>
+                {/* The current selections, shown again for review. Validity and price come from
+                    the server's quote below. */}
+                <dl className="summary-selections">
+                  {SELECTION_FIELDS.map(({ field, label }) => (
+                    <div key={field} className="summary-selections__row">
+                      <dt>{label}</dt>
+                      <dd>{selections[field] ?? '—'}</dd>
+                    </div>
+                  ))}
+                </dl>
                 <QuoteProblems problems={productProblems} />
                 <ConfiguredPrice
                   status={quoteState.status}
@@ -163,7 +187,12 @@ export default function CustomizationPage() {
                   onRetry={quoteState.retry}
                 />
                 <div className="customize-page__cart">
-                  <CartQuantityControl value={cartQuantity} onChange={setCartQuantity} />
+                  <CartQuantityStepper
+                    id="cart-quantity"
+                    value={cartQuantity}
+                    onChange={setCartQuantity}
+                    itemLabel={product.name}
+                  />
                   <AddToCartButton
                     enabled={canAdd && !busy}
                     onAdd={submit}
@@ -194,8 +223,14 @@ export default function CustomizationPage() {
                 </div>
                 {/* Selections are kept while visiting these screens and coming back (EC-10). */}
                 <nav aria-label="Product information" className="customize-page__links product-links">
-                  <Link to={`${productPath}/taste${editQuery}`}>Taste Information</Link>
-                  <Link to={`${productPath}/details${editQuery}`}>Product Details</Link>
+                  <Link to={`${productPath}/taste${editQuery}`}>
+                    <Coffee className="icon" aria-hidden="true" />
+                    Taste Information
+                  </Link>
+                  <Link to={`${productPath}/details${editQuery}`}>
+                    <Info className="icon" aria-hidden="true" />
+                    Product Details
+                  </Link>
                 </nav>
               </section>
             </div>

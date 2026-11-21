@@ -4,9 +4,21 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { FilterPanel, readFilters, writeFilters, hasActiveFilters, EMPTY_FILTERS } from '../../modules/filtering/index.js';
+import { ArrowRight, Bean, Coffee, Leaf, Mountain, Sprout } from 'lucide-react';
 import { ProductList } from '../../modules/catalog/index.js';
+// Hero photo supplied by the team; bundled with the app (ADR-002 Amendment 6).
+import heroImage from './home-hero.jpeg';
 import { fetchProducts } from '../../services/api/productsApi.js';
 import './HomePage.css';
+
+// Brand highlights under the hero (D4 redesign). Display text only.
+// Each text is split over two lines, as in the reference design.
+const HIGHLIGHTS = [
+  { first: 'Premium Coffee', second: 'Selection', Icon: Bean },
+  { first: 'Carefully', second: 'Selected Beans', Icon: Sprout },
+  { first: 'Rich', second: 'Flavour Profiles', Icon: Mountain },
+  { first: 'Crafted for', second: 'Coffee Lovers', Icon: Coffee },
+];
 
 function countText(count) {
   return count === 1 ? '1 product found' : `${count} products found`;
@@ -43,15 +55,58 @@ export default function HomePage() {
 
   return (
     <main className="home-page">
-      <header className="home-page__header">
-        <h1>Coffee Craft</h1>
-        <p>Browse our coffee and narrow it down with the filters.</p>
+      {/* Hero. The photo is decorative (alt="", ADR-005 Amendment 3); the text carries the meaning.
+          Both buttons jump within this page: to the Products and to the filters. */}
+      <header className="hero">
+        <img className="hero__image" src={heroImage} alt="" width="673" height="354" />
+        <div className="hero__content">
+          <p className="eyebrow eyebrow--rule">Handcrafted Coffee</p>
+          <h1 className="hero__title">
+            Every Cup
+            <br />
+            Tells a <em>Story.</em>
+          </h1>
+          <p className="hero__text">Discover carefully selected coffee blends, crafted for unforgettable moments.</p>
+          <div className="hero__actions">
+            <a href="#products" className="button">
+              <Coffee className="icon" aria-hidden="true" />
+              Explore Coffee
+              <ArrowRight className="icon" aria-hidden="true" />
+            </a>
+            <a href="#filters" className="button button--secondary">
+              <Leaf className="icon" aria-hidden="true" />
+              Our Blends
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <ul className="highlights" aria-label="Coffee Craft highlights">
+        {HIGHLIGHTS.map(({ first, second, Icon }) => (
+          <li key={first} className="highlights__item">
+            <Icon className="icon" aria-hidden="true" />
+            <span>
+              {first}
+              <br />
+              {second}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Coffee Selection heading (Home and Coffee Selection are one page, PRD 4.2 rule 6). */}
+      <header className="collection-intro">
+        <p className="eyebrow eyebrow--rule">Our Coffee Collection</p>
+        <h2 className="collection-intro__title">
+          Discover Our <em>Coffee Blends</em>
+        </h2>
+        <p className="collection-intro__text">Handpicked beans, rich flavours, and roasts for every coffee lover.</p>
       </header>
 
       <div className="home-page__layout">
         <FilterPanel filters={filters} onChange={changeFilters} />
 
-        <section className="home-page__results" aria-labelledby="results-heading" aria-busy={result.status === 'loading'}>
+        <section id="products" className="home-page__results" aria-labelledby="results-heading" aria-busy={result.status === 'loading'}>
           <h2 id="results-heading" className="visually-hidden">
             Products
           </h2>

@@ -2,6 +2,7 @@
 // It holds no state of its own: the filter choices come from the page address.
 // The option names below are display labels only; matching is done by the server.
 import { EMPTY_FILTERS, hasActiveFilters, toggleValue } from './filterParams.js';
+import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import './FilterPanel.css';
 
 const BEAN_TYPE_OPTIONS = ['Arabica', 'Robusta', 'Arabica–Robusta'];
@@ -39,8 +40,11 @@ export default function FilterPanel({ filters, onChange }) {
   const handleToggle = (key, value) => onChange(toggleValue(filters, key, value));
 
   return (
-    <section className="filter-panel" aria-labelledby="filter-panel-heading">
-      <h2 id="filter-panel-heading">Filters</h2>
+    <section id="filters" className="filter-panel" aria-labelledby="filter-panel-heading">
+      <h2 id="filter-panel-heading">
+        <SlidersHorizontal className="icon" aria-hidden="true" />
+        Filters
+      </h2>
 
       <CheckboxGroup
         legend="Bean Type"
@@ -80,6 +84,7 @@ export default function FilterPanel({ filters, onChange }) {
         onClick={() => onChange(EMPTY_FILTERS)}
         disabled={!hasActiveFilters(filters)}
       >
+        <RotateCcw className="icon" aria-hidden="true" />
         Clear filters
       </button>
     </section>

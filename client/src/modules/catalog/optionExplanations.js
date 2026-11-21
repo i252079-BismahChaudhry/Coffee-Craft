@@ -11,6 +11,9 @@ export const OPTION_CATEGORIES = {
   amount: ['250g', '500g', '1kg'],
 };
 
+// Strength scale (PRD 6.5): the five levels, for the strength meter on the Taste Information page.
+export const STRENGTH_LEVELS = ['Very Mild', 'Mild', 'Medium', 'Strong', 'Very Strong'];
+
 // Strength scale (PRD 6.5). The Product's own label ("3 — Medium") comes from the server.
 export const STRENGTH_SCALE_TEXT =
   'Strength scale: 1 Very Mild, 2 Mild, 3 Medium, 4 Strong, 5 Very Strong. ' +

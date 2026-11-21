@@ -79,7 +79,7 @@ Prices and messages come from `POST /api/configurations/quote`; the automated ch
 |---|---|---|
 | G-1 (Example 2) | Add Example 2 (PRD 9.1) with Cart Quantity 1, then in the Cart set its Cart Quantity to 2. | DevTools → Network shows a new `POST /api/cart/check`; Line total Rs. 5,200; the Subtotal updates. |
 | G-2 (AC-CA-04) | Reload `/cart`. | The changed Cart Quantity is kept (`coffeeCraftCart` in DevTools → Local Storage shows it). |
-| G-3 | Open the Cart Quantity list of a line. | It offers only 1 to 10 (EC-20). |
+| G-3 | On a Cart line and on the Customization screen, press − at Cart Quantity 1 and + at Cart Quantity 10. | The − button is disabled at 1 and the + button at 10: only 1 to 10 can be chosen (EC-20). |
 | G-4 (Example 6) | With the Example 6 Cart (Rs. 12,800), remove the Example 4 line. | A new Cart check; Subtotal Rs. 6,400; the other lines are unchanged; focus moves to "Your Cart". |
 | G-5 (EC-22) | Remove every line. | "Your Cart is empty." with a link to Home; no further `POST /api/cart/check`; no readiness status; after a reload the Cart is still empty. |
 | G-6 (AC-AV-02) | With an unavailable line in the Cart (see A-7), remove it. | The Cart shows "Ready for confirmation" when every remaining line is ok. |
@@ -128,3 +128,17 @@ Prices and messages come from `POST /api/configurations/quote`; the automated ch
 | E-9 (EC-17) | Open `/products/P1/customize?lineId=unknown`, and an existing line's `lineId` under a different Product. | "Page not found" with "Go to Home". |
 | E-10 (selections for new items) | On `/products/P1/customize` choose Dark (not added), then edit a Classic Blend Cart line and save; open `/products/P1/customize` again. | Dark is still selected: the edit did not change the selections for a new item. |
 | E-11 (NFR-04, NFR-06) | At 360px and 1280px, keyboard only; with a screen reader, listen to the Edit links. | Edit, Cart Quantity and Remove wrap without horizontal scrolling and have a visible focus; each Edit link names the Product and its configuration. |
+
+## UI design (D4) and read-only display services (ADR-005 Amendment 3, ADR-002 Amendment 5)
+
+| # | Steps | Expected |
+|---|---|---|
+| U-1 (Amendment 3) | DevTools → Network → block the request URLs `fonts.googleapis.com`, `fonts.gstatic.com` and `images.unsplash.com` (right-click → Block request domain), reload, then run the main flow: filter, open a Product, customize, add to the Cart, recheck. | Everything works. Text uses the fallback fonts; each card keeps its brown image area without a photo; no message, price or status changes. |
+| U-2 (Amendment 3) | DevTools → Network: inspect the font and image requests. | Only `fonts.googleapis.com`, `fonts.gstatic.com` and `images.unsplash.com` besides `localhost`; no `Referer` header is sent; no request contains Cart, selection or filter data. |
+| U-3 (NFR-06) | On the browse page, use a screen reader on a card. | The photo is read as "Roasted coffee beans" (never as the Product); the Product name, "Available"/"Unavailable", price and facts are read as text. Icons are not announced. |
+| U-6 (Amendment 3 extension) | Open `/` and `/products/P1/details` with a screen reader. | The hero photo is not announced (`alt=""`); the hero heading "Every Cup Tells a Story." and its text are. The Product Details photo is read as "Roasted coffee beans"; every PRD 13.2 field is still shown as text beside it. |
+| U-7 (Cart count) | Add Examples 1 and 2 (PRD 9.1), then change Example 2's Cart Quantity to 3, then remove every line. | The navigation bar shows "Cart 3", then "Cart 4" (sum of Cart Quantity), then no number. A screen reader reads "Cart, 4 packages". |
+| U-8 (hero buttons) | On `/`, press "Explore Coffee", then "Discover Our Blends". | The page scrolls to the Product list and to the filters; the address keeps the filter values; no new page opens. |
+| U-9 (Cart design) | Open `/cart` with the Example 6 Cart, with Arabica–Robusta of P1 set unavailable (see R-3). | Each line shows the option chips, "Rs. X per package", the − / + stepper with the "Cart Quantity" label, Edit and Remove, and "Line total" on the right (none for the flagged line). The Cart Summary shows Total Packages 4, Subtotal Rs. 7,600, "Needs attention" (the exact text) and "Continue Shopping", which opens Home. A screen reader names every chip ("Bean Type", "Roast Level", …) and each stepper button with the Product and configuration. |
+| U-4 (NFR-06) | Keyboard only: Tab through the navigation bar, the cards, the Customization chips and the Cart buttons. | Every control has a visible focus ring (a cream ring on the dark bar; a ring around the whole card on the browse page). |
+| U-5 (NFR-04) | View `/`, a Product page, Customization, the Cart (with items and empty) and "Page not found" at 360px and 1280px. | No horizontal scrolling; prices stay on one line; the Cart summary is beside the lines at 1280px and below them at 360px. |

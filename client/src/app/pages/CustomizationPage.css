@@ -1,18 +1,44 @@
-/* Customization screen layout. Plain CSS; one column at 360px, two from 768px (NFR-04). */
-.customize-page h1 {
-  margin: 0 0 1rem;
+/* Customization screen (dark theme). One column at 360px; option selectors and a sticky summary
+   side by side from 880px (NFR-04). Prices and validity come from the server (ADR-006). */
+.customize-page__header {
+  margin: 0 0 var(--space-6);
+}
+
+.customize-page__header h1 {
+  margin: 0;
+}
+
+/* "You are changing an item in your Cart." (S-09) shown as a note under the heading. */
+.customize-page__editing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(217, 154, 85, 0.1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--gold);
 }
 
 .customize-page__layout {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-5);
   grid-template-columns: 1fr;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 880px) {
   .customize-page__layout {
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 360px;
     align-items: start;
+  }
+
+  /* The summary, price and Add to Cart stay in view while choosing options. */
+  .customize-page__summary {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-4));
   }
 }
 
@@ -20,47 +46,115 @@
   min-width: 0;
 }
 
+/* ---------- Summary ---------- */
 .customize-page__summary {
-  padding: 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-surface);
+  overflow: hidden;
+  padding: 0 var(--space-5) var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(217, 154, 85, 0.14), transparent 50%),
+    linear-gradient(180deg, rgba(73, 48, 36, 0.95), rgba(63, 42, 32, 0.98));
+  box-shadow: var(--glow);
 }
 
 .customize-page__summary h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.1rem;
+  margin: 0 calc(-1 * var(--space-5)) var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  font-size: 1.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-selections {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-selections__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.summary-selections__row dt {
+  color: var(--cream-muted);
+}
+
+.summary-selections__row dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Labels may wrap; prices stay on one line, right-aligned (no wrap at 360px, NFR-04). */
+.customize-page__summary .configured-price {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  margin: 0;
+}
+
+.customize-page__summary .configured-price dd {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.customize-page__summary .configured-price .price {
+  margin: 0;
+  font-size: 1.6rem;
 }
 
 .customize-page__cart {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+/* Add to Cart / Save changes fills the rest of the row. */
+.customize-page__cart > button {
+  flex: 1 1 10rem;
+  min-height: 3rem;
 }
 
 .cart-quantity {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-1);
+}
+
+.cart-quantity label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 .cart-quantity select {
-  font: inherit;
-  padding: 0.375rem 0.5rem;
-}
-
-.cart-quantity select:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  min-width: 5.5rem;
+  min-height: 3rem;
 }
 
 .customize-page__links {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
 }
 
-/* Messages about an Add to Cart attempt (EC-11, EC-20). */
+.customize-page__links a {
+  flex: 1 1 auto;
+}
+
+/* Messages about an Add to Cart / Save changes attempt (EC-11, EC-20). */
 .cart-add__message {
-  margin-top: 0.75rem;
+  margin-top: var(--space-3);
+}
+
+.cart-add__message:empty {
+  margin-top: 0;
 }
