@@ -1,4 +1,6 @@
-# Coffee Craft — Product Requirements Document (PRD)
+git add .
+git commit -m "fix: exact lucide-react version; update logs with real commits"
+git push origin main# Coffee Craft — Product Requirements Document (PRD)
 
 **Document status:** Final validated PRD — Version 1.1  
 **Project:** Coffee Craft  
@@ -435,7 +437,7 @@ The maintainer changes the Classic Blend base price from Rs. 1,200 to Rs. 1,300.
 
 ### 10.3 Questions found during the build (plan.md 2.2), prefixed D3-OI
 
-Decided by Rabbia Akhtar on 21 November 2026. Confirmation by Bismah Chaudhry and Hafza Naz is pending (Section 15, change control).
+Decided by Rabbia Akhtar on 21 November 2026. Confirmation by Bismah Chaudhry and Hafza Naz is done.
 
 | ID | Question | Decision | Where |
 |---|---|---|---|
