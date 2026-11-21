@@ -1,6 +1,6 @@
 # Coffee Craft — Plan
 
-**Version:** v2.7
+**Version:** v2.8
 
 **Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11) is Done: every check passed and all `docs/` entries are complete. S-12 (Accessories page, instructor addition after D4) and S-13 (About Us page) are Done.
 
@@ -285,3 +285,4 @@ Each version is its own commit, so `git log -p plan.md` shows every change, with
 | v2.5 | 21 Nov 2026 | Objective now names the separate `accessories` module (S-12). Dates removed from the new ADR amendment headings. `docs/final-report.md` updated for S-12: five operations, the accessories collection, the accessory-line exception to ADR-006, and 239 tests. AC-1 to AC-6 and AB-1 recorded in the "Results" table (data, API and logic pass; screen parts need a browser). AB-2 and AB-3 are still open, and the accessories must be seeded before the demo. |
 | v2.6 | 21 Nov 2026 | Added §2.3 (the D4 Stage 2 context review, with evidence). The Workflow Evidence Log now has every D4 field for every slice (acceptance criteria, mode with reason, plan version, major issue / change, integration status, quality gates), an S-11 entry, and S-01, S-02 and S-05 to S-08 corrected from the build session. The contribution log has the real AI session references and decisions. Version History notes v2.0, v2.2 and v2.3. |
 | v2.7 | 21 Nov 2026 | AC-1 to AC-6 and AB-1 to AB-3 run in a real browser (headless Chrome driven through the DevTools Protocol, 360 and 1280 px): all pass, with screenshots; recorded in `MANUAL_TESTS.md` Results. S-12 and S-13 have no open checks left. |
+| v2.8 | 21 Nov 2026 | Evidence of prompts and context (D4 Stage 4 step 2): every slice in `docs/workflow-evidence.md` has a "Task prompt" row (word for word for S-01, S-02, S-05 to S-08 and S-11, from session `38e956fe-…`) and a "Context provided" row. For S-03, S-04, S-09, S-10, S-12 and S-13 the prompt is summarised and the full text is in the lead's own session history. |

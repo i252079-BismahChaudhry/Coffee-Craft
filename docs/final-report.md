@@ -228,6 +228,7 @@ Where to find the evidence for each item in the D4 Final Demo list. Every answer
 | "How did a slice pass its quality gates?" | The "Quality gates" row of that slice in `docs/workflow-evidence.md` | G1 criteria, G2 tests, G3 ADR check, G4 regression |
 | "Show one CCP trade-off." | Section 5.3 of this report; ADR-006 §6 | Server-only rules cost one request per change, but the price shown is always the price enforced |
 | "Who did what?" | `docs/contribution-log.md`; `git log --format="%h %an %s"` | Each member led their slices and merged their PRs |
+| "Which prompt and context did you give the agent?" | `docs/workflow-evidence.md`: the "Task prompt" and "Context provided" rows of that slice | Every slice prompt started with "Read AGENTS.md and PRD.md carefully before writing any code", plus only the PRD items, ADRs and earlier code that slice needed |
 | "Did you review the context for gaps first?" | `plan.md` §2.3; `Architecture_Process_Evidence.md` | Three AI review rounds (33 → 20 → 12 items), all closed before S-01 |
 | "What if the server or the photos are down?" | Stop the server: "Products could not be loaded." / "Accessories could not be loaded." with Retry; block the image hosts (U-1) | Never a false success (NFR-03, EC-08, EC-23) |
 
