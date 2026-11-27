@@ -189,6 +189,22 @@ Seed first: `npm run seed:accessories` in `server/`.
 | AB-2 | At 360px and 1280px. | No horizontal scrolling; cards stack on phones and sit side by side on desktop. |
 | AB-3 | Keyboard only: Tab through the page. | Every link has a visible focus; the "About" link is shown as active. |
 
+## S-14 Demo Checkout (PRD v1.4, FR-14, BR-26, BR-27, EC-25 to EC-28)
+
+The contact-details checks are automated in `client/src/app/pages/checkoutForm.test.js`; the steps below check the screens.
+
+| # | Steps | Expected |
+|---|---|---|
+| CO-1 (AC-CO-01) | Add Classic Blend (defaults, 250g) and Premium Ceramic Mug × 2. Open the Cart. | "Ready for confirmation" and a "Proceed to Checkout" button above "Continue Shopping". Press it: `/checkout` lists both lines (Rs. 1,200 and Rs. 2,100), "Total Rs. 3,300", "Ready for confirmation", and a form with Full name, Phone number, Email address and Delivery address. No card field. |
+| CO-2 (AC-CO-03) | On `/checkout`, press "Place demo order" with every field empty. | "Please enter your full name.", "Please enter your phone number.", "Please enter your email address.", "Please enter your delivery address." under the fields; focus moves to Full name; the Cart is not changed. |
+| CO-3 (AC-CO-04) | Enter phone "12345" and email "ayesha@example"; press "Place demo order". | "Please enter a valid phone number (10 to 15 digits)." and "Please enter a valid email address."; not placed. Typing in a field removes its message. |
+| CO-4 (AC-CO-02) | Enter valid details (for example "Ayesha Khan", "0300 1234567", "ayesha@example.com", an address); press "Place demo order". | "Thank you, Ayesha Khan!", "Your demo order has been placed.", "Order total Rs. 3,300" and "This is a demo: no payment was taken, and your details were not sent or saved." The navigation-bar count is gone; the Cart shows "Your Cart is empty." DevTools → Application → Local Storage: `coffeeCraftCart` is `[]` and no contact detail is stored anywhere. DevTools → Network: no request carried the details. |
+| CO-5 (EC-25) | Reload `/checkout` after CO-4, or open it with an empty Cart. | "Your Cart is empty." with "Go to Home"; no form. |
+| CO-6 (AC-CO-05, EC-26) | Set up Example 7 (Arabica–Robusta unavailable for Classic Blend, Cart with that line). Open the Cart, then open `/checkout` directly. | The Cart shows "Needs attention" and no "Proceed to Checkout". `/checkout` shows "Needs attention" and "Your Cart needs attention. Please review it in the Cart before placing the order." with "Back to Cart"; no form. Re-seed afterwards. |
+| CO-7 (EC-26) | With a coffee line in the Cart, stop the server and open `/checkout`. | "Availability could not be checked." with "Retry"; no form. Start the server, press Retry: the form appears. |
+| CO-8 | Cart with only accessory lines: open the Cart. | "Proceed to Checkout" is shown (no readiness status, no server call); `/checkout` shows the form and the total. |
+| CO-9 (NFR-04, NFR-06) | At 360px and 1280px; then keyboard only. | No horizontal scrolling; form and summary stack at 360px and sit side by side at 1280px. Every field and button can be reached with Tab and has a visible focus; each field has a text label; an invalid field shows a text message and a thicker border, not colour alone. |
+
 ## Results
 
 Fill in one row per check when it is run (Testing guide: Actual result and Pass/Fail). Copy the ID from the tables above. A check that has not been run is not a Pass.

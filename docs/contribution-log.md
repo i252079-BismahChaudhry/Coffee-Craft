@@ -143,6 +143,11 @@ Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `
 - **Decisions made:** only facts from the PRD (1.1 to 1.3, BR-12, BR-17, BR-19, BR-20) and the team list; no invented history or claims; recorded in PRD v1.3 (FR-13) and ADR-002 Amendment 8
 - **AI sessions:** Claude Code (Claude Opus 5.5), 21 Nov 2026
 
+### S-14 — Demo Checkout (lead)
+- "Proceed to Checkout" in the Cart; `/checkout` with the Cart check, order summary and the contact form (name, phone, email, address); demo confirmation; Cart emptied
+- **Decisions made (27 Nov 2026):** demo only, no card and no payment; the four details; nothing sent or saved; total = Cart subtotal; recorded in PRD v1.4 (10.5) and the S-14 ADR amendments
+- **AI sessions:** Claude Code (Claude Opus 5.5), 27 Nov 2026
+
 ### Documents (21 Nov 2026)
 - PRD v1.1 and `plan.md` v1.1, v1.5 to v1.7; manual check results in `MANUAL_TESTS.md`; Unsplash photo pages; `architecture.md` and `AGENTS.md` alignment
 - **AI sessions:** Claude Code (Claude Opus 5.5)
@@ -168,6 +173,7 @@ Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `
 | `Architecture_Process_Evidence.md` allowed at the root (AGENTS.md section 3) | 21 Nov 2026 | All three |
 | PRD v1.2: Accessories (S-12) and the ADR amendments ADR-002 A7, ADR-003 A2, ADR-004 A2, ADR-005 A4, ADR-006 A1 | 21 Nov 2026 | All three |
 | PRD v1.3: About Us page (S-13) and ADR-002 Amendment 8 | 21 Nov 2026 | All three |
+| PRD v1.4: demo Checkout (S-14) and ADR-002 A9, ADR-003 A3, ADR-004 A3, ADR-005 A5, ADR-006 A2 | 27 Nov 2026 | Rabbia; Bismah and Hafza to confirm |
 
 ---
 

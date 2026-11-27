@@ -10,10 +10,13 @@
 // S-12: accessory lines (type "accessory") are shown with name, price, Cart Quantity, line total
 // and Remove. They are not sent to the Cart check; their line totals are price × Cart Quantity
 // and are added to the server's coffee subtotal (team decision, 21 Nov 2026).
+// S-14: "Proceed to Checkout" opens the demo Checkout page, only when the Cart is "Ready for
+// confirmation", or holds only accessory lines (PRD v1.4 FR-14, BR-26).
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import {
   ArrowLeft,
+  ArrowRight,
   Bean,
   CircleAlert,
   CircleCheck,
@@ -347,6 +350,8 @@ export default function CartScreen({ lineImage = null, lineImageAlt = '' }) {
   const subtotal = (checkDone ? check.result.availableSubtotal : 0) + accessoriesSubtotal(lines);
   // Number of packages shown in the summary: the sum of Cart Quantity (same as the navigation bar).
   const totalPackages = lines.reduce((total, line) => total + line.cartQuantity, 0);
+  // S-14: checkout only from a Cart that is ready (or holds no coffee line to check).
+  const canCheckout = showSummary && (!hasCoffee || check.result.readiness === 'ready');
 
   return (
     <main className="cart-page">
@@ -467,6 +472,12 @@ export default function CartScreen({ lineImage = null, lineImageAlt = '' }) {
                   )}
                   {READINESS_TEXT[check.result.readiness]}
                 </p>
+                )}
+                {canCheckout && (
+                  <Link to="/checkout" className="button cart-summary__checkout">
+                    Proceed to Checkout
+                    <ArrowRight className="icon" aria-hidden="true" />
+                  </Link>
                 )}
                 <Link to="/" className="button button--secondary cart-summary__continue">
                   <ArrowLeft className="icon" aria-hidden="true" />

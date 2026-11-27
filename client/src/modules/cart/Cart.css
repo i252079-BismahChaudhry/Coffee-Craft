@@ -607,6 +607,20 @@
   font-weight: 500;
 }
 
+/* S-14: the demo Checkout link, above "Continue Shopping". */
+.cart-summary__checkout {
+  width: 100%;
+  min-height: 3.25rem;
+  margin-top: var(--space-5);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.cart-summary__checkout + .cart-summary__continue {
+  margin-top: var(--space-3);
+}
+
 /* ---------- Empty Cart ---------- */
 .cart-empty {
   max-width: 30rem;

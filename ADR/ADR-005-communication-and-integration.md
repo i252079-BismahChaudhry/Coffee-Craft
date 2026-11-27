@@ -253,3 +253,14 @@ This amendment closes the questions found when the context was tested with a fre
 3. **Accessories hero:** the Accessories page hero uses the bundled team image `/images/accessories-hero.jpg`.
 
 **Consequences:** the photos stay decorative; the page works without them (an icon shows in the empty image area). No other external service is added.
+
+
+---
+
+## Amendment 5 — Demo Checkout Uses No New Operation (S-14)
+
+**Status:** Accepted; decided by Rabbia Akhtar on 27 November 2026 after the instructor asked for a payment page that takes the user's details (PRD v1.4, Section 10.5). Confirmation by Bismah Chaudhry and Hafza Naz is still needed (AGENTS.md section 16).
+
+**Decision:** the demo Checkout uses only the existing `POST /api/cart/check` (operation 4), unchanged, to check the coffee lines again when the page opens (PRD BR-26). No endpoint is added: the contact details are never sent to the server, and no payment or order service is integrated. The five operations stay as listed in Amendments 1 and 4.
+
+**Consequences:** no change to the API contract (Amendment 2) or to the external services (Amendment 3).

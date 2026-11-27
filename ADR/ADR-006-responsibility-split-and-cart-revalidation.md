@@ -84,3 +84,19 @@ Drivers: ASR-04 (validation), ASR-05 (pricing consistency), ASR-06 (availability
 - a Cart with only accessory lines does not call the server and shows no readiness status.
 
 **Consequences:** every coffee rule (validation, pricing, availability, the Cart check) stays on the server exactly as before.
+
+
+---
+
+## Amendment 2 — Demo Checkout Form Checks in the Browser (S-14)
+
+**Status:** Accepted; decided by Rabbia Akhtar on 27 November 2026 after the instructor asked for a payment page that takes the user's details (PRD v1.4, Section 10.5). Confirmation by Bismah Chaudhry and Hafza Naz is still needed (AGENTS.md section 16).
+
+**Context:** the Original decision puts every business rule on the server. The demo Checkout (PRD 6.9) asks for contact details that, by PRD BR-20 and ADR-003 Amendment 3, never leave the browser, so the server cannot check them.
+
+**Decision:**
+- The required-field, phone and email checks of PRD BR-27 run in the browser (`client/src/app/pages/checkoutForm.js`). They are form checks only; they decide nothing about Products, options, prices or availability.
+- Readiness stays on the server: the Checkout page sends the coffee lines to `POST /api/cart/check` when it opens and shows the form only when `readiness` is `ready` (or there is no coffee line). The total is the server's `availableSubtotal` plus the accessory line totals (Amendment 1); the browser does no other price arithmetic.
+- "Place demo order" empties the Cart in the browser and shows a demo confirmation. Nothing is sent to the server.
+
+**Consequences:** every coffee rule (validation, pricing, availability, the Cart check) stays on the server exactly as before.

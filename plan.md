@@ -1,8 +1,8 @@
 # Coffee Craft — Plan
 
-**Version:** v2.8
+**Version:** v2.9
 
-**Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11) is Done: every check passed and all `docs/` entries are complete. S-12 (Accessories page, instructor addition after D4) and S-13 (About Us page) are Done.
+**Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11) is Done: every check passed and all `docs/` entries are complete. S-12 (Accessories page, instructor addition after D4) and S-13 (About Us page) are Done. S-14 (demo Checkout, instructor addition) is built; its manual checks CO-1 to CO-9 and the team confirmation are still to be done.
 
 > This plan records the build order and progress (ADR-002 Amendment 4). It does not add or change requirements, rules or architecture. If it disagrees with `PRD.md`, `architecture.md` or an Accepted ADR, those decide, and the difference is raised with the team. The Git history of this file is the plan history.
 
@@ -12,7 +12,7 @@
 
 Build Coffee Craft as a working web application that runs locally. It lets a coffee drinker browse and filter the six-Product sample catalogue (PRD 6.5), understand each Product (Taste Information and Product Details), configure Bean Type, Roast Level, grind and Amount, see the configured price, and add a valid, available configuration to a Cart. The Cart can then be managed, rechecked and edited, and it is kept in the same browser after a reload.
 
-The flow ends at the Cart (PRD 2.2, CON-01, CON-07). Checkout, payment, orders, accounts, admin and inventory are out of scope.
+The flow ends at the Cart (PRD 2.2, CON-01, CON-07), followed only by the demo Checkout (PRD v1.4, 6.9), which takes no payment and sends or saves nothing. Real checkout, payment, orders, accounts, admin and inventory are out of scope.
 
 The build follows the approved architecture: a Modular Monolith on the MERN stack (ADR-001, ADR-002) with five modules: Product Catalog, Filtering, Customization, Pricing and Cart (ADR-004), plus, since S-12, a separate server-only `accessories` module (ADR-004 Amendment 2). React talks to Express through the four REST operations (ADR-005 Amendments 1 and 2). MongoDB holds the catalogue and browser Local Storage holds the Cart (ADR-003). All validation, pricing and availability rules run on the server (ADR-006).
 
@@ -86,6 +86,7 @@ Priority: **P1** means the slice is needed for the main task (find, understand, 
 | 11 | S-11 Final validation | P1 | S-01 to S-10 | PRD 15, PRD 9.5, NFR-01 to NFR-07, Gate 5 | Done |
 | 12 | S-12 Accessories page (instructor addition) | P1 | S-01 to S-10 | Accessories browse and cart | Done |
 | 13 | S-13 About Us page | P2 | S-10 | FR-13 (PRD v1.3) | Done |
+| 14 | S-14 Demo Checkout (instructor addition) | P1 | S-07, S-12 | FR-14, BR-26, BR-27, EC-25 to EC-28 (PRD v1.4) | Built; manual checks to run |
 
 Dependency order: S-01 → S-02 → (S-03, S-04) → S-05 → S-06 → S-07 → S-09. S-08 needs S-02 and S-04. S-10 restyles every screen after S-09. S-11 comes last.
 
@@ -246,6 +247,18 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 - **Acceptance criteria:** the page shows only PRD facts; it works at 360px and 1280px with no horizontal scrolling; keyboard focus is visible; all prior tests pass.
 - **Evidence:** server 118/118, client 121/121, build passes (21 Nov 2026); manual steps AB-1 to AB-3 in `MANUAL_TESTS.md`: AB-1 to AB-3 pass in a real browser (headless Chrome, 360 and 1280 px).
 
+#### S-14 Demo Checkout (instructor addition) — P1 — Built; manual checks to run
+- **Order / depends on:** 14 / S-07 (readiness from the Cart check), S-12 (accessory totals). The instructor asked for a payment page that takes the user's details; Rabbia decided on 27 Nov 2026: demo only, details name / phone / email / address, no card, nothing saved, total = Cart subtotal. Recorded in PRD v1.4 (3.1, FR-14, 6.9, EC-25 to EC-28, 9.7, 10.5, Appendix A) and in ADR-002 Amendment 9, ADR-003 Amendment 3, ADR-004 Amendment 3, ADR-005 Amendment 5 and ADR-006 Amendment 2.
+- **Scope:**
+  - "Proceed to Checkout" in the Cart summary, only when the Cart is "Ready for confirmation" or holds only accessory lines.
+  - `/checkout` (`app/pages/CheckoutPage.jsx`): checks the coffee lines again with `POST /api/cart/check`; shows the lines and the total (server coffee subtotal + accessory line totals) and the form only when ready; "Needs attention" or "Availability could not be checked." otherwise.
+  - The form: full name, phone, email, delivery address, checked in the browser (`checkoutForm.js`); kept in page state only, never sent or saved.
+  - "Place demo order" empties the Cart (`clearCart` in the `cart` module) and shows the demo confirmation.
+  - No server change, no new endpoint, no new dependency.
+- **Acceptance criteria:** PRD 9.7 (AC-CO-01 to AC-CO-05); manual steps CO-1 to CO-9 in `MANUAL_TESTS.md`; all prior tests pass, plus `checkoutForm.test.js`.
+- **Evidence:** server 118/118, client 128/128 (7 new), build passes (27 Nov 2026). CO-1 to CO-9 still to be run in a browser and recorded in `MANUAL_TESTS.md` Results.
+- **Open:** Bismah Chaudhry and Hafza Naz must confirm PRD v1.4 and the S-14 ADR amendments (PRD 15 change control).
+
 ---
 
 ## 4. Next Steps
@@ -257,6 +270,7 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 5. Done: all three members filled in their entries in `docs/workflow-evidence.md` and `docs/contribution-log.md` (21 Nov 2026).
 6. Before the demo, on the demo laptop: run `npm run seed` and `npm run seed:accessories` in `server/`. Then rehearse the demo before 27 Nov: the PRD 9.5 cases (AC-AV-01, AC-AV-02 / Example 7, AC-CU-01 to AC-CU-03), the plan history (`git log plan.md`), one complete slice loop, a revised or rejected AI output (`docs/final-report.md` section 3), and one CCP trade-off. Every member must be able to explain each part.
 7. Record each change to this plan as its own commit, with a new version number at the top.
+8. S-14: run CO-1 to CO-9 in a browser and record them; Bismah and Hafza confirm PRD v1.4 and the S-14 ADR amendments.
 
 ---
 
@@ -286,3 +300,4 @@ Each version is its own commit, so `git log -p plan.md` shows every change, with
 | v2.6 | 21 Nov 2026 | Added §2.3 (the D4 Stage 2 context review, with evidence). The Workflow Evidence Log now has every D4 field for every slice (acceptance criteria, mode with reason, plan version, major issue / change, integration status, quality gates), an S-11 entry, and S-01, S-02 and S-05 to S-08 corrected from the build session. The contribution log has the real AI session references and decisions. Version History notes v2.0, v2.2 and v2.3. |
 | v2.7 | 21 Nov 2026 | AC-1 to AC-6 and AB-1 to AB-3 run in a real browser (headless Chrome driven through the DevTools Protocol, 360 and 1280 px): all pass, with screenshots; recorded in `MANUAL_TESTS.md` Results. S-12 and S-13 have no open checks left. |
 | v2.8 | 21 Nov 2026 | Evidence of prompts and context (D4 Stage 4 step 2): every slice in `docs/workflow-evidence.md` has a "Task prompt" row (word for word for S-01, S-02, S-05 to S-08 and S-11, from session `38e956fe-…`) and a "Context provided" row. For S-03, S-04, S-09, S-10, S-12 and S-13 the prompt is summarised and the full text is in the lead's own session history. |
+| v2.9 | 27 Nov 2026 | S-14 added: demo Checkout (instructor addition): PRD v1.4 and ADR-002 A9, ADR-003 A3, ADR-004 A3, ADR-005 A5, ADR-006 A2; `architecture.md`, `AGENTS.md`, `MANUAL_TESTS.md` (CO-1 to CO-9) and `docs/` updated. Built; manual checks and team confirmation open. |

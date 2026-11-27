@@ -149,3 +149,14 @@ The five modules also fit the Modular Monolith selected in ADR-001. They are int
 - **Allowed dependencies (backend):** unchanged for the five coffee modules; `accessories` stands alone.
 
 **Consequences:** the five coffee modules and their boundaries are unchanged. "No sixth module" in the Original decision now reads "no sixth module for the coffee flow".
+
+
+---
+
+## Amendment 3 — Demo Checkout (S-14)
+
+**Status:** Accepted; decided by Rabbia Akhtar on 27 November 2026 after the instructor asked for a payment page that takes the user's details (PRD v1.4, Section 10.5). Confirmation by Bismah Chaudhry and Hafza Naz is still needed (AGENTS.md section 16).
+
+**Decision:** no new module, on the client or the server. The Checkout page is in `app/pages/` and composes the `cart` module (Cart lines, totals, `clearCart`) and `services/api/` (the Cart check). The `cart` module only links to `/checkout`; it does not import the page. The contact-details checks are form checks of that page (`checkoutForm.js`), not a coffee rule.
+
+**Consequences:** the five coffee modules, the `accessories` module and the dependency directions are unchanged.
