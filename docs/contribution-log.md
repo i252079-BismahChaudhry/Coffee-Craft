@@ -13,9 +13,9 @@
 |---|---|---|---|
 | Bismah Chaudhry | S-01, S-02, S-08 | #1, #3, #9 | ADR-002 Amendment 4 (`d20aa93`); D4 completeness check, `plan.md` v1.2, v1.3 and v1.9, removal of `refrence image/`; owner of the GitHub repository |
 | Hafza Naz | S-05, S-06, S-07, S-12 | #4, #6, #7, #8 | Project documents `AGENTS.md`, `PRD.md`, ADRs (PR #4, `f6b7276`); verified the seed fields in S-01 |
-| Rabbia Akhtar | S-03, S-04, S-09, S-10, S-13, S-14 | #2, #5, #10, #11, #12 | S-02/S-03 merge fix (`65cb696`); `plan.md` v1.0 and later versions; README; PRD v1.1 decisions; manual check results |
+| Rabbia Akhtar | S-03, S-04, S-09, S-10, S-13, S-14 | #2, #5, #10, #11, #12, and the S-14 pull request (`7001a16`) | S-02/S-03 merge fix (`65cb696`); `plan.md` v1.0 and later versions; README; PRD v1.1 decisions; manual check results |
 
-Each slice PR was merged by its lead, except #11 (S-12, led by Hafza, merged by Rabbia). S-01, S-10 and S-14 were committed directly to `main` (no PR).
+Each slice PR was merged by its lead, except #11 (S-12, led by Hafza, merged by Rabbia). S-01 and S-10 were committed directly to `main` (no PR).
 
 ---
 
@@ -143,7 +143,7 @@ Each slice PR was merged by its lead, except #11 (S-12, led by Hafza, merged by 
 - **Decisions made:** only facts from the PRD (1.1 to 1.3, BR-12, BR-17, BR-19, BR-20) and the team list; no invented history or claims; recorded in PRD v1.3 (FR-13) and ADR-002 Amendment 8
 - **AI sessions:** Claude Code (Claude Opus 5.5), 21 Nov 2026
 
-### S-14 — Demo Checkout (lead) — `482d157`
+### S-14 — Demo Checkout (lead) — `482d157`, pull request merge `7001a16`
 - "Proceed to Checkout" in the Cart; `/checkout` with the Cart check, order summary and the contact form (name, phone, email, address); demo confirmation; Cart emptied
 - **Decisions made (27 Nov 2026):** demo only, no card and no payment; the four details; nothing sent or saved; total = Cart subtotal; recorded in PRD v1.4 (10.5) and the S-14 ADR amendments
 - **AI sessions:** Claude Code (Claude Opus 5.5), 27 Nov 2026
@@ -157,7 +157,8 @@ Each slice PR was merged by its lead, except #11 (S-12, led by Hafza, merged by 
 ## Final check and fixes (27 November 2026)
 - Checked the project against the three D4 course PDFs, then fixed the findings: the sideways scrolling on `/checkout` and in narrow desktop windows (NFR-04), line totals breaking on `/checkout`, `loading="lazy"` on two photos (ADR-005 Amendment 3), the root reference image removed from Git, and out-of-date documents
 - Ran CO-1 to CO-9 and the layout check in headless Chrome and recorded them in `MANUAL_TESTS.md`
-- **Member who ran the session:** to be filled in
+- Committed with the Git user set on that laptop (Hafza Naz, `f6049b4`)
+- **Decision:** all members accept S-14, the fixes and the updated documents (reported 27 Nov 2026 in the session)
 - **AI sessions:** Claude Code, 27 Nov 2026, on the team laptop
 
 ---
@@ -181,7 +182,7 @@ Each slice PR was merged by its lead, except #11 (S-12, led by Hafza, merged by 
 | `Architecture_Process_Evidence.md` allowed at the root (AGENTS.md section 3) | 21 Nov 2026 | All three |
 | PRD v1.2: Accessories (S-12) and the ADR amendments ADR-002 A7, ADR-003 A2, ADR-004 A2, ADR-005 A4, ADR-006 A1 | 21 Nov 2026 | All three |
 | PRD v1.3: About Us page (S-13) and ADR-002 Amendment 8 | 21 Nov 2026 | All three |
-| PRD v1.4: demo Checkout (S-14) and ADR-002 A9, ADR-003 A3, ADR-004 A3, ADR-005 A5, ADR-006 A2 | 27 Nov 2026 | Rabbia; Bismah and Hafza to confirm |
+| PRD v1.4: demo Checkout (S-14) and ADR-002 A9, ADR-003 A3, ADR-004 A3, ADR-005 A5, ADR-006 A2 | 27 Nov 2026 | All three |
 
 ---
 

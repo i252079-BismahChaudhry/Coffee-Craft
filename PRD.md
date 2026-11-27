@@ -519,7 +519,7 @@ Decided by the project team on 21 November 2026, after the instructor asked for 
 
 ### 10.5 Demo Checkout (Version 1.4), prefixed D5-CO
 
-Decided by Rabbia Akhtar on 27 November 2026, after the instructor asked for a payment page that takes the user's details. Confirmation by Bismah Chaudhry and Hafza Naz is still needed (Section 15, change control).
+Decided by Rabbia Akhtar on 27 November 2026, after the instructor asked for a payment page that takes the user's details. Confirmed by Bismah Chaudhry and Hafza Naz (reported 27 November 2026), so all three members agree (Section 15, change control).
 
 | ID | Question | Decision | Where |
 |---|---|---|---|
@@ -686,7 +686,7 @@ Accessory identifier (`accessoryId`: A1 to A12); name; description; price in who
 | Messages | Appendix A | Checkout texts added |
 | NFR-07 | No personal data collected | No personal data stored or sent |
 
-Versions 1.2 and 1.3 were confirmed by all three members (Rabbia Akhtar, Bismah Chaudhry, Hafza Naz) on 21 November 2026 (Section 15, change control).
+Versions 1.2 and 1.3 were confirmed by all three members (Rabbia Akhtar, Bismah Chaudhry, Hafza Naz) on 21 November 2026, and Version 1.4 by all three on 27 November 2026 (Section 15, change control).
 
 ---
 

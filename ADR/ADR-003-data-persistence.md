@@ -150,7 +150,7 @@ The decision also respects the project boundary:
 
 ## Amendment 3 — Demo Checkout Contact Details (S-14)
 
-**Status:** Accepted; decided by Rabbia Akhtar on 27 November 2026 after the instructor asked for a payment page that takes the user's details (PRD v1.4, Section 10.5). Confirmation by Bismah Chaudhry and Hafza Naz is still needed (AGENTS.md section 16).
+**Status:** Accepted; decided by Rabbia Akhtar on 27 November 2026 after the instructor asked for a payment page that takes the user's details (PRD v1.4, Section 10.5). Confirmed by Bismah Chaudhry and Hafza Naz (reported 27 November 2026), so all three members agree (AGENTS.md section 16).
 
 **Decision:**
 1. **Contact details are not persisted.** The full name, phone number, email address and delivery address typed on the demo Checkout (PRD BR-27) live only in React state on that page. They are not saved in Local Storage, not sent to the server, and not stored in MongoDB. They are gone when the demo order is placed, the page is left or the page is reloaded.

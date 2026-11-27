@@ -2,7 +2,7 @@
 
 **Team:** Rabbia Akhtar (25i-2523), Bismah Chaudhry (25i-2079), Hafza Naz (25i-2086), Section SE-3C
 **Course:** SE-1001 Introduction to Software Engineering
-**Status of this report:** Final, updated 27 November 2026 (S-14 and the final check). The measured results are in `MANUAL_TESTS.md` ("Results"). All three members confirmed Section 7 on 21 November; the entries for S-12 to S-14 added since then are still to be confirmed.
+**Status of this report:** Final, updated 27 November 2026 (S-14 and the final check). The measured results are in `MANUAL_TESTS.md` ("Results"). All three members confirmed Section 7 on 21 November, and again on 27 November with the entries for S-12 to S-14.
 
 > This report records the product and the process (ADR-002 Amendment 4). `PRD.md`, `architecture.md` and the ADRs decide; if this report disagrees with them, they win.
 
@@ -25,7 +25,7 @@ Coffee Craft is an online coffee store that helps coffee drinkers understand cof
 | Visual design improvement: theme, icons, fonts, decorative photos, Cart count | NFR-01, NFR-04, NFR-06 | S-10 | Done |
 | Accessories page (instructor addition after D4): twelve accessories by category, sort, add to the same Cart | FR-11, FR-12, BR-23 to BR-25 (PRD v1.2) | S-12 | Done |
 | About Us page: what Coffee Craft is, what users can do, its promises and the team | FR-13 (PRD v1.3) | S-13 | Done |
-| Demo Checkout (instructor addition): contact details, demo order, no payment, nothing saved | FR-14, BR-26, BR-27 (PRD v1.4) | S-14 | Built; CO-1 to CO-9 passed (27 Nov); team acceptance pending |
+| Demo Checkout (instructor addition): contact details, demo order, no payment, nothing saved | FR-14, BR-26, BR-27 (PRD v1.4) | S-14 | Done; CO-1 to CO-9 passed and accepted by the team (27 Nov) |
 
 **Out of scope, as the PRD says (CON-01 to CON-07):** real checkout, payment, orders, delivery, accounts and login, admin panel, inventory software, cross-device Cart. Adding an item to the Cart is not an order, and the demo Checkout (PRD v1.4) takes no payment and sends or saves nothing.
 
@@ -61,9 +61,9 @@ Coffee Craft is an online coffee store that helps coffee drinkers understand cof
 
 ## 3. Development Process (summary)
 
-- **Vertical slices:** the product was built as 12 feature slices (S-01 to S-09 and S-12 to S-14), one improvement slice (S-10) and a final validation slice (S-11). Each feature slice delivers one user-visible capability through the parts of the system it needs (`plan.md` section 3). Slices were built on `slice/…` branches and merged through pull requests (PRs #1 to #12; #4 holds the project documents). The exceptions are S-01, S-10 and S-14, which went directly to `main` (`plan.md` A-5, OI-9; S-14 in `docs/workflow-evidence.md`).
+- **Vertical slices:** the product was built as 12 feature slices (S-01 to S-09 and S-12 to S-14), one improvement slice (S-10) and a final validation slice (S-11). Each feature slice delivers one user-visible capability through the parts of the system it needs (`plan.md` section 3). Slices were built on `slice/…` branches and merged through pull requests (PRs #1 to #12, where #4 holds the project documents, and the S-14 pull request, `7001a16`). The exceptions are S-01 and S-10, which went directly to `main` (`plan.md` A-5, OI-9).
 - **AI-native loop:** the slice prompts told the coding agent (Claude Code) to read the context files first. The agent implemented the slice and ran the tests. A team member then reviewed the result and decided Accept, Revise or Reject before merging. The details per slice are in `docs/workflow-evidence.md`.
-- **Plan history:** `plan.md` v1.0 to v3.0 are in the Git history (ADR-002 Amendment 4), except v2.0, v2.2 and v2.3, which were committed together with later versions (`plan.md` section 5). `plan.md` v1.0 was written after S-01 to S-09 were built, so the earlier planning is reconstructed from the Git history and the PRs. This is stated openly in the plan.
+- **Plan history:** `plan.md` v1.0 to v3.1 are in the Git history (ADR-002 Amendment 4), except v2.0, v2.2 and v2.3, which were committed together with later versions (`plan.md` section 5). `plan.md` v1.0 was written after S-01 to S-09 were built, so the earlier planning is reconstructed from the Git history and the PRs. This is stated openly in the plan.
 - **AI output revised or rejected (examples for the demo):**
 
 | Case | What the AI or the prompt proposed | Human decision and reason |
@@ -185,7 +185,7 @@ See section 2, "How the modules work together".
 
 ## 6. Limitations and Known Issues
 
-- The demo Checkout is a screen only: no payment, no order record, and the details are not sent or saved. PRD v1.4 and its ADR amendments still need confirmation by Bismah and Hafza (PRD 15 change control).
+- The demo Checkout is a screen only: no payment, no order record, and the details are not sent or saved.
 - Most manual checks of 21 November are recorded as reported, in one row without per-check details; N-1 times and the slowest N-2 time were not recorded.
 - The 27 November checks (CO-1 to CO-9, layout) were run by the AI agent in headless Chrome only.
 - The Home hero image is small (673 × 354) and can look soft on large screens (ADR-002 Amendment 6).
@@ -205,7 +205,7 @@ Full details are in `docs/contribution-log.md`.
 | Rabbia Akhtar | S-03 Filtering, S-04 Customization and quote, S-09 Edit Cart line, S-10 UI design, S-13 About Us, S-14 demo Checkout | S-02/S-03 merge fix; `plan.md` v1.0; README; the evidence and contribution logs |
 | Hafza Naz | S-05 Add to Cart, S-06 Cart management, S-07 Cart recheck, S-12 Accessories | Project documents PR #4 (`AGENTS.md`, `PRD.md`, ADRs) |
 
-Every member must be able to explain the whole product, the architecture, the plan and the main decisions (D4, Group Work). All three members confirmed their rows on 21 November 2026; S-12 to S-14 were added afterwards and are still to be confirmed.
+Every member must be able to explain the whole product, the architecture, the plan and the main decisions (D4, Group Work). All three members confirmed their rows on 21 November 2026, and the rows with S-12 to S-14 on 27 November 2026.
 
 ---
 
@@ -223,8 +223,8 @@ Where to find the evidence for each item in the D4 Final Demo list. Every answer
 |---|---|---|
 | "Show the working product and the main flow." | `npm run seed` and `npm run seed:accessories`, then `npm run dev` in `server/` and `client/`; Home → filter → Product → Customize → Add to Cart → Cart → Recheck → Edit | Everything is checked on the server; the browser only shows the answer (ADR-006) |
 | "Are the promised requirements met?" | PRD 9.5 cases: AC-AV-01, AC-AV-02 / Example 7 (Rs. 7,600 "Needs attention", then edit to Arabica → Rs. 12,400 "Ready for confirmation"), AC-CU-01 to AC-CU-03 (Rs. 1,200; Rs. 2,600 / Rs. 5,200; Espresso Blend + Light Roast invalid) | Automated tests use the same PRD numbers: `server/tests/quote.api.test.js`, `cart.api.test.js` |
-| "How did `plan.md` evolve?" | `git log --oneline -- plan.md`, then `git show <commit>:plan.md`; `plan.md` §5 | v1.0 → v3.0; v1.0 was written after S-01 to S-09, and §5 says so |
-| "Show the vertical slices." | `plan.md` §3.1: S-01 to S-14 with order, dependencies and status | Slices follow user capabilities; most were merged by a PR (S-01, S-10 and S-14 went directly to `main`) |
+| "How did `plan.md` evolve?" | `git log --oneline -- plan.md`, then `git show <commit>:plan.md`; `plan.md` §5 | v1.0 → v3.1; v1.0 was written after S-01 to S-09, and §5 says so |
+| "Show the vertical slices." | `plan.md` §3.1: S-01 to S-14 with order, dependencies and status | Slices follow user capabilities; most were merged by a PR (S-01 and S-10 went directly to `main`) |
 | "Show one complete implementation loop." | `docs/workflow-evidence.md`, S-05: prompt → agent asks about the Cart shape → team decision → tests (112 + 74) → Accept → PR #6 → v1.0 | The loop is select → context → criteria → mode → AI → tests → review → integrate → update plan |
 | "Show an AI output you revised or rejected." | Section 3 of this report; `docs/workflow-evidence.md` S-01, S-05, S-06 | S-05: the requested Cart shape stored a total in the browser, which breaks ADR-006, so it was rejected |
 | "How did you integrate the slices?" | PRs #1 to #12 (`git log --merges`); `docs/workflow-evidence.md` "Integration check on `main`" | All earlier tests ran again at each merge (Gate 4) |

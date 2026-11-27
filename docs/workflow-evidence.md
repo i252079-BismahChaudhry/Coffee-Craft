@@ -323,14 +323,14 @@
 | **Task prompt** | "mam … keh ri thi ke payment page bhi bano or usme user ki info lelo" — then the answers: demo payment; name, phone, email, address; no card; option (a) nothing saved; total of the Cart; update all documents. Fix prompt, after the check report: "chalo ye sara fix kro seubmission ready krna h h" |
 | **Context provided** | `AGENTS.md`, `PRD.md` v1.3, `architecture.md`, ADR-002 to ADR-006 with amendments, `plan.md`, the Cart module code. For the check: the three D4 course PDFs, the repository and the running application |
 | **Iterations** | 2 — (1) one clarification round before coding, then the build. (2) The 27 Nov check **failed CO-9**: `/checkout` scrolled sideways (91px at 1280, 22 to 24px at 360) because the title's flourish was stretched by the grid; line totals broke over two lines at 360; in a 360px desktop window the Cart badge added 8px of sideways scrolling. Fixed in `CheckoutPage.css` and `global.css`, then retested |
-| **Commits** | `482d157` (committed from Rabbia Akhtar's Git account; its message says "S-13", but the work is S-14). The 27 Nov fixes are in the commit that adds this text |
+| **Commits** | `482d157` (committed from Rabbia Akhtar's Git account on the branch `slice/s13-about-page`; the branch name and the commit message say "S-13", but the work is S-14). The 27 Nov fixes are in `f6049b4` |
 | **Test result** | Server 118/118, client 128/128 (including `checkoutForm.test.js`, 7 tests), build passes. CO-1 to CO-9 pass after the fix (32 of 32 headless Chrome checks, `MANUAL_TESTS.md` Results) |
-| **Accept/Revise** | **Revise** (27 Nov 2026): the team asked for the fix after the check reported the failures. Final Accept / Reject: to be filled in by the lead after the team's own review |
-| **PR** | None: committed directly to `main` |
+| **Accept/Revise** | **Revise** (27 Nov 2026): the team asked for the fix after the check reported the failures. Then **Accept**: all members accept S-14 with the fixes (reported 27 Nov 2026 in the Claude Code session) |
+| **PR** | Pull request merged on GitHub by Rabbia (`7001a16`, 27 Nov 2026 13:34), before the check. The fixes were committed to `main` |
 | **Acceptance criteria** | AC-CO-01 to AC-CO-05; CO-1 to CO-9 — `plan.md` §3.2 S-14 |
 | **Major issue / change** | Conflict found: PRD v1.3 excluded checkout and payment (NG-01, NG-02, CON-02) → PRD v1.4 and ADR-002 A9, ADR-003 A3, ADR-004 A3, ADR-005 A5, ADR-006 A2. Later: the NFR-04 failure above |
 | **Plan version** | Added in v2.9; check results in v3.0 |
-| **Integration status** | On `main`, with no slice branch or PR. Team confirmation of PRD v1.4 by Bismah and Hafza: still needed |
+| **Integration status** | Merged to `main` by the pull request (`7001a16`); fixes in `f6049b4`. PRD v1.4 and the S-14 ADR amendments confirmed by Bismah and Hafza (reported 27 Nov 2026) |
 | **Quality gates** | G1 criteria in PRD 9.7 · G2 CO-1 to CO-9 and automated tests pass after the fix · G3 no server change, no new endpoint or dependency · G4 all earlier tests pass; no sideways scrolling on 10 routes at 360 and 1280px |
 
 ---

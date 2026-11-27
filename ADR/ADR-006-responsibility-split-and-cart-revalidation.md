@@ -90,7 +90,7 @@ Drivers: ASR-04 (validation), ASR-05 (pricing consistency), ASR-06 (availability
 
 ## Amendment 2 — Demo Checkout Form Checks in the Browser (S-14)
 
-**Status:** Accepted; decided by Rabbia Akhtar on 27 November 2026 after the instructor asked for a payment page that takes the user's details (PRD v1.4, Section 10.5). Confirmation by Bismah Chaudhry and Hafza Naz is still needed (AGENTS.md section 16).
+**Status:** Accepted; decided by Rabbia Akhtar on 27 November 2026 after the instructor asked for a payment page that takes the user's details (PRD v1.4, Section 10.5). Confirmed by Bismah Chaudhry and Hafza Naz (reported 27 November 2026), so all three members agree (AGENTS.md section 16).
 
 **Context:** the Original decision puts every business rule on the server. The demo Checkout (PRD 6.9) asks for contact details that, by PRD BR-20 and ADR-003 Amendment 3, never leave the browser, so the server cannot check them.
 
