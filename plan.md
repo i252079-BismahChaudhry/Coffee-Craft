@@ -1,8 +1,8 @@
 # Coffee Craft — Plan
 
-**Version:** v3.0
+**Version:** v3.1
 
-**Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11) is Done: every check passed on 21 Nov. S-12 (Accessories page, instructor addition after D4) and S-13 (About Us page) are Done. S-14 (demo Checkout, instructor addition) is built and on `main`; CO-1 to CO-9 passed on 27 Nov after a fix. Still to be done: the team's final acceptance of S-14 and the confirmation of PRD v1.4 by Bismah and Hafza.
+**Status:** All nine feature slices (S-01 to S-09) are Done and merged into `main`. The D4 UI improvement (S-10) is Done. Final validation (S-11) is Done: every check passed on 21 Nov. S-12 (Accessories page, instructor addition after D4) and S-13 (About Us page) are Done. S-14 (demo Checkout, instructor addition) is Done: merged into `main`, CO-1 to CO-9 passed on 27 Nov after a fix, accepted by the team, and PRD v1.4 confirmed by all three members.
 
 > This plan records the build order and progress (ADR-002 Amendment 4). It does not add or change requirements, rules or architecture. If it disagrees with `PRD.md`, `architecture.md` or an Accepted ADR, those decide, and the difference is raised with the team. The Git history of this file is the plan history.
 
@@ -90,7 +90,7 @@ Priority: **P1** means the slice is needed for the main task (find, understand, 
 | 11 | S-11 Final validation | P1 | S-01 to S-10 | PRD 15, PRD 9.5, NFR-01 to NFR-07, Gate 5 | Done |
 | 12 | S-12 Accessories page (instructor addition) | P1 | S-01 to S-10 | Accessories browse and cart | Done |
 | 13 | S-13 About Us page | P2 | S-10 | FR-13 (PRD v1.3) | Done |
-| 14 | S-14 Demo Checkout (instructor addition) | P1 | S-07, S-12 | FR-14, BR-26, BR-27, EC-25 to EC-28 (PRD v1.4) | Built; checks passed; team acceptance pending |
+| 14 | S-14 Demo Checkout (instructor addition) | P1 | S-07, S-12 | FR-14, BR-26, BR-27, EC-25 to EC-28 (PRD v1.4) | Done |
 
 Dependency order: S-01 → S-02 → (S-03, S-04) → S-05 → S-06 → S-07 → S-09. S-08 needs S-02 and S-04. S-10 restyles every screen after S-09. S-11 comes last.
 
@@ -251,7 +251,7 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 - **Acceptance criteria:** the page shows only PRD facts; it works at 360px and 1280px with no horizontal scrolling; keyboard focus is visible; all prior tests pass.
 - **Evidence:** server 118/118, client 121/121, build passes (21 Nov 2026); manual steps AB-1 to AB-3 in `MANUAL_TESTS.md`: AB-1 to AB-3 pass in a real browser (headless Chrome, 360 and 1280 px).
 
-#### S-14 Demo Checkout (instructor addition) — P1 — Built; checks passed; team acceptance pending
+#### S-14 Demo Checkout (instructor addition) — P1 — Done
 - **Order / depends on:** 14 / S-07 (readiness from the Cart check), S-12 (accessory totals). The instructor asked for a payment page that takes the user's details; Rabbia decided on 27 Nov 2026: demo only, details name / phone / email / address, no card, nothing saved, total = Cart subtotal. Recorded in PRD v1.4 (3.1, FR-14, 6.9, EC-25 to EC-28, 9.7, 10.5, Appendix A) and in ADR-002 Amendment 9, ADR-003 Amendment 3, ADR-004 Amendment 3, ADR-005 Amendment 5 and ADR-006 Amendment 2.
 - **Scope:**
   - "Proceed to Checkout" in the Cart summary, only when the Cart is "Ready for confirmation" or holds only accessory lines.
@@ -260,8 +260,8 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
   - "Place demo order" empties the Cart (`clearCart` in the `cart` module) and shows the demo confirmation.
   - No server change, no new endpoint, no new dependency.
 - **Acceptance criteria:** PRD 9.7 (AC-CO-01 to AC-CO-05); manual steps CO-1 to CO-9 in `MANUAL_TESTS.md`; all prior tests pass, plus `checkoutForm.test.js`.
-- **Evidence:** commit `482d157` (its message says "S-13"; the work is S-14); server 118/118, client 128/128 (7 new), build passes (27 Nov 2026). The first browser check failed CO-9 (OI-12); after the fix CO-1 to CO-9 passed in headless Chrome (`MANUAL_TESTS.md` Results).
-- **Open:** the lead's final Accept / Reject; Bismah Chaudhry and Hafza Naz must confirm PRD v1.4 and the S-14 ADR amendments (PRD 15 change control).
+- **Evidence:** commit `482d157` (its message and branch name say "S-13"; the work is S-14), merged by pull request (`7001a16`); fixes in `f6049b4`; server 118/118, client 128/128 (7 new), build passes (27 Nov 2026). The first browser check failed CO-9 (OI-12); after the fix CO-1 to CO-9 passed in headless Chrome (`MANUAL_TESTS.md` Results).
+- **Decision:** accepted by all members, and Bismah Chaudhry and Hafza Naz confirmed PRD v1.4 and the S-14 ADR amendments (PRD 15 change control), reported 27 Nov 2026.
 
 ---
 
@@ -274,7 +274,7 @@ Acceptance criteria refer to the PRD (Sections 5.1, 8, 9 and Appendix A). Manual
 5. Done: all three members filled in their entries in `docs/workflow-evidence.md` and `docs/contribution-log.md` (21 Nov 2026).
 6. Before the demo, on the demo laptop: run `npm run seed` and `npm run seed:accessories` in `server/`. Then rehearse the demo before 27 Nov: the PRD 9.5 cases (AC-AV-01, AC-AV-02 / Example 7, AC-CU-01 to AC-CU-03), the plan history (`git log plan.md`), one complete slice loop, a revised or rejected AI output (`docs/final-report.md` section 3), and one CCP trade-off. Every member must be able to explain each part.
 7. Record each change to this plan as its own commit, with a new version number at the top.
-8. Done: CO-1 to CO-9 run and recorded (27 Nov 2026). Open: the final decision on S-14, and the confirmation of PRD v1.4 and the S-14 ADR amendments by Bismah and Hafza.
+8. Done: CO-1 to CO-9 run and recorded; S-14 accepted; PRD v1.4 and the S-14 ADR amendments confirmed by all three members (27 Nov 2026).
 
 ---
 
@@ -306,3 +306,4 @@ Each version is its own commit, so `git log -p plan.md` shows every change, with
 | v2.8 | 21 Nov 2026 | Evidence of prompts and context (D4 Stage 4 step 2): every slice in `docs/workflow-evidence.md` has a "Task prompt" row (word for word for S-01, S-02, S-05 to S-08 and S-11, from session `38e956fe-…`) and a "Context provided" row. For S-03, S-04, S-09, S-10, S-12 and S-13 the prompt is summarised and the full text is in the lead's own session history. |
 | v2.9 | 27 Nov 2026 | S-14 added: demo Checkout (instructor addition): PRD v1.4 and ADR-002 A9, ADR-003 A3, ADR-004 A3, ADR-005 A5, ADR-006 A2; `architecture.md`, `AGENTS.md`, `MANUAL_TESTS.md` (CO-1 to CO-9) and `docs/` updated. Built; manual checks and team confirmation open. |
 | v3.0 | 27 Nov 2026 | Final check against the D4 PDFs: CO-9 failed (sideways scrolling), then fixed and retested; CO-1 to CO-9 recorded; OI-11 to OI-13 added and closed; the objective now says five operations; final report and both logs brought up to date. S-14 acceptance and team confirmation still open. |
+| v3.1 | 27 Nov 2026 | S-14 Done: all members accept it; Bismah and Hafza confirmed PRD v1.4 and the S-14 ADR amendments. Corrected: S-14 was merged into `main` by a pull request (`7001a16`), which the check behind v3.0 had not fetched. |
