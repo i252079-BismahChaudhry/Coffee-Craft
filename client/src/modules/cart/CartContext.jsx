@@ -67,6 +67,10 @@ export function CartProvider({ children }) {
     [commit],
   );
 
+  // S-14 demo Checkout (PRD v1.4 BR-26): after the demo order is placed the Cart is emptied.
+  // Throws a save error and then changes nothing.
+  const clearCart = useCallback(() => commit([]), [commit]);
+
   // BR-17: after a Cart check the stored price is replaced by the current one.
   // If saving fails here the new prices are still shown; the next check replaces them again.
   const replacePrices = useCallback(
@@ -94,8 +98,9 @@ export function CartProvider({ children }) {
       setCartQuantity,
       removeLine,
       replacePrices,
+      clearCart,
     }),
-    [state, addLine, addAccessory, editLine, setCartQuantity, removeLine, replacePrices],
+    [state, addLine, addAccessory, editLine, setCartQuantity, removeLine, replacePrices, clearCart],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

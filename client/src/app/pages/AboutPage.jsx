@@ -44,7 +44,7 @@ const FEATURES = [
 
 const PROMISES = [
   { Icon: UserX, title: 'No account needed', text: 'There is no sign-up and no login. Just browse and choose.' },
-  { Icon: Lock, title: 'No personal data', text: 'We collect no personal data and use no tracking.' },
+  { Icon: Lock, title: 'No personal data', text: 'We store no personal data and use no tracking.' },
   {
     Icon: ReceiptText,
     title: 'Clear prices',

@@ -7,7 +7,7 @@ Coffee Craft is an online coffee store. It helps coffee drinkers understand coff
 - configure Bean Type, Roast Level, grind and Amount, and see the configured price;
 - add a valid, available configuration to the Cart, then change, edit, remove and recheck the items.
 
-The Cart is kept in the browser's Local Storage. The flow ends at the Cart: there is no checkout, payment or order placement.
+The Cart is kept in the browser's Local Storage. The flow ends at the Cart, followed only by a demo Checkout (PRD v1.4, section 6.9): the user enters name, phone, email and address and places a demo order. There is no real payment or order placement, and the details are not sent or saved.
 
 It is a Modular Monolith on the MERN stack: a React (Vite) client and a Node.js / Express server, with MongoDB holding the Product catalogue. See `PRD.md`, `architecture.md`, `ADR/` and `plan.md` for the requirements, the architecture and the build plan.
 

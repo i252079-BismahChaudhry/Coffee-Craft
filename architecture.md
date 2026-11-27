@@ -2,11 +2,11 @@
 
 **Document:** `architecture.md`  
 **Project:** Coffee Craft  
-**Architecture status:** Consolidated from the six Accepted ADRs and their amendments (ADR-002 Amendments 1 to 8, ADR-003 and ADR-004 Amendments 1 and 2, ADR-005 Amendments 1 to 4, ADR-006 Amendment 1; see section 12)  
-**Source requirements:** `PRD.md` — Final validated PRD, Version 1.3  
-**Scope:** Customer browsing-to-Cart review flow, plus Accessories (PRD v1.2, section 6.8) and an About Us page (PRD v1.3, FR-13)
+**Architecture status:** Consolidated from the six Accepted ADRs and their amendments (ADR-002 Amendments 1 to 9, ADR-003 and ADR-004 Amendments 1 to 3, ADR-005 Amendments 1 to 5, ADR-006 Amendments 1 and 2; see section 12)  
+**Source requirements:** `PRD.md` — Final validated PRD, Version 1.4  
+**Scope:** Customer browsing-to-Cart review flow, plus Accessories (PRD v1.2, section 6.8), an About Us page (PRD v1.3, FR-13) and a demo Checkout page (PRD v1.4, section 6.9)
 
-> **Source note:** This architecture is based on the final validated PRD v1.2. All business rules in that PRD (customization validation, pricing, availability, Cart behaviour, NFR targets) are final and are implemented as written. Earlier statements in the ADRs that call a rule "proposed" or "pending" are superseded by PRD v1.0 and by the ADR amendments.
+> **Source note:** This architecture is based on the final validated PRD v1.4. All business rules in that PRD (customization validation, pricing, availability, Cart behaviour, NFR targets) are final and are implemented as written. Earlier statements in the ADRs that call a rule "proposed" or "pending" are superseded by PRD v1.0 and by the ADR amendments.
 
 ## 1. System Overview
 
@@ -20,6 +20,7 @@ The current customer journey supports:
 - Seeing the configured package price and line total.
 - Adding a valid, available configured item to the Cart, then reviewing it, changing Cart Quantity, editing, and removing items.
 - Rechecking Cart availability and prices, with a "Ready for confirmation" or "Needs attention" status.
+- A demo Checkout (PRD v1.4, section 6.9): from a ready Cart, the user enters name, phone, email and address and places a demo order. No payment; nothing is sent or saved.
 
 The approved prototype reference sequence is:
 
@@ -27,7 +28,7 @@ The approved prototype reference sequence is:
 
 This is a reference flow, not a mandatory linear-navigation rule.
 
-**The current system scope ends at Cart addition and review.** A Cart item is not an order, payment, or confirmation of purchase. The Cart availability recheck (FR-10) shows readiness for a future order-confirmation stage; it does not bring checkout or order placement into the current scope (CON-07).
+**The current system scope ends at Cart addition and review, followed only by the demo Checkout.** A Cart item is not an order, payment, or confirmation of purchase. The Cart availability recheck (FR-10) shows readiness for confirmation; the demo Checkout uses it but brings no real checkout, payment or order placement into the scope (CON-02, CON-07).
 
 The application is a single Modular Monolith with five internal functional modules. The modules are logical boundaries within one application, not independently deployed services.
 
@@ -41,7 +42,7 @@ The architecture is intended to:
 4. **Separate business responsibilities.** Product Catalog, Filtering, Customization, Pricing, and Cart each have a defined responsibility.
 5. **Keep the architecture proportionate.** Use one application and avoid microservice deployment and coordination complexity that is not justified by the current scope.
 6. **Respect data ownership and persistence decisions.** MongoDB stores Product/catalogue information; Browser Local Storage persists Cart contents in the same browser.
-7. **Maintain the Cart-level boundary.** Do not introduce checkout, payment, order placement, delivery, login, or admin-panel functionality.
+7. **Maintain the Cart-level boundary.** Do not introduce real checkout, payment, order placement, delivery, login, or admin-panel functionality. The demo Checkout (PRD 6.9) takes no payment and sends or saves nothing.
 8. **Apply the final business rules in one place.** Validation, pricing, and availability rules (PRD BR-14, BR-15, BR-08 to BR-13) are applied only by the backend, so the browser can never show a price or validity that the system does not enforce (ADR-006).
 
 ## 3. Architectural Drivers
@@ -60,6 +61,7 @@ The architecture is intended to:
 | FR-08 — Add a valid, available item to the Cart | Server check at add time; Cart item stored in the browser. |
 | FR-09 — Review and manage Cart; keep after reload | Cart state and Local Storage in the browser; limits (BR-16). |
 | FR-10 — Recheck availability and price | Stateless Cart check on the server for a browser-held Cart (ADR-006). |
+| FR-14 — Demo Checkout | Reuses the Cart check for readiness; contact details stay in page memory and are checked in the browser (ADR-003 Amendment 3, ADR-006 Amendment 2). |
 
 ### 3.2 Architecture Significant Requirements (ASRs)
 
@@ -76,19 +78,19 @@ All ASRs below are **final** (PRD v1.2). Not every requirement is an ASR: simple
 | **ASR-07 — Cart consistency and persistence** | FR-09, BR-16, BR-17, BR-19, EC-12, EC-18, EC-19, EC-20 | The Cart is browser data: it can be missing, damaged, or out of date compared with the catalogue. | Persistence, validation of stored data, and reconciliation with the catalogue. | Cart in Local Storage as a snapshot; validated on read; refreshed by the server check (ADR-003 Amendment 1, ADR-006). |
 | **ASR-08 — Performance** | NFR-02 | Listing, filtering, and price quotes must answer within 2 seconds (95% of 20 actions). | Keep each user action to one server request; keep queries simple. | Filtering and quotes are single requests; catalogue is small (up to 50 Products). |
 | **ASR-09 — Responsive and accessible interface** | NFR-04, NFR-05, NFR-06 | Layout and accessibility rules affect how the frontend is built. | Frontend structure must support 360px to 1280px and keyboard use. | Plain responsive CSS; no information by colour alone; testable manual checklist. |
-| **ASR-10 — Security and privacy of data** | NFR-07, BR-20 | Browser data is untrusted; the application must not collect personal data or expose secrets. | Where input is validated; what is stored in the browser. | The server validates all incoming data; Local Storage holds only the Cart; no secrets in code (AGENTS.md section 12). |
+| **ASR-10 — Security and privacy of data** | NFR-07, BR-20 | Browser data is untrusted; the application must not store or send personal data or expose secrets. | Where input is validated; what is stored in the browser. | The server validates all incoming data; Local Storage holds only the Cart; the demo Checkout details stay in page memory only (ADR-003 Amendment 3); no secrets in code (AGENTS.md section 12). |
 
 ### 3.3 Technical and business constraints
 
 | ID | Constraint | Architectural implication |
 |---|---|---|
-| **CON-01** | Scope ends at adding to and reviewing the Cart. | Architecture stops at Cart review. |
-| **CON-02** | Checkout, payment, order placement/confirmation, and delivery are excluded. | No modules, data, or flows for these. |
+| **CON-01** | Scope ends at adding to and reviewing the Cart, followed only by the demo Checkout. | Architecture stops at Cart review plus one browser-only demo page. |
+| **CON-02** | Real checkout, payment, order placement/confirmation, and delivery are excluded. | No modules, data, or services for these; the demo Checkout stores and sends nothing. |
 | **CON-03** | Accounts, login, order tracking, and delivery management are excluded. | No authentication or account data. |
 | **CON-04** | Inventory software, stock counts, and external inventory integration are excluded. | Availability is a status in the catalogue only. |
 | **CON-05** | No administrative panel. | The maintainer edits catalogue data outside the application. |
 | **CON-06** | Technology is set by the architecture decisions, not by the PRD; local demo, no cloud hosting required. | MERN (ADR-002) with the supporting tools in ADR-002 Amendment 1. |
-| **CON-07** | The availability recheck shows readiness only; it is not checkout. | No "confirm order" function. |
+| **CON-07** | The availability recheck shows readiness only; it is not checkout. | No real "confirm order" function; the demo order is a screen message only. |
 | **CON-08** | Three students; build due 27 November 2026; no budget; Git mandatory. | Keep the structure small and simple. |
 | **CON-09** | English; Pakistani rupees; grams and kilograms. | Whole-rupee prices; currency formatting in one shared place. |
 
@@ -219,6 +221,10 @@ Error handling is an architectural concern driven by ASR-03, not a sixth approve
 
 A separate server module, outside the coffee flow. It lists the twelve accessories (PRD 6.8) and holds no coffee rule. It depends on no other module and no module depends on it. In the browser there is no new module: the Accessories page sits in `app/pages/`, and the Cart module owns accessory lines (add, Cart Quantity, removal, display). Accessory lines are not sent to the Cart check; their line totals are calculated in the browser and added to the server's coffee subtotal (ADR-006 Amendment 1).
 
+### 6.6b Demo Checkout (PRD v1.4, ADR-004 Amendment 3)
+
+No new module. The page `app/pages/CheckoutPage.jsx` (route `/checkout`) composes the `cart` module and `services/api/`. When it opens it sends the coffee lines to `POST /api/cart/check`; the form is shown only when the Cart is ready (or holds only accessory lines). The total is the server's coffee subtotal plus the accessory line totals. The contact details (name, phone, email, address) are checked in the browser (`checkoutForm.js`, ADR-006 Amendment 2), kept only in page state, and never sent or saved (ADR-003 Amendment 3). "Place demo order" empties the Cart and shows a demo confirmation. No server change.
+
 ### 6.7 Where each module runs
 
 | Module | Server (Node.js / Express) | Browser (React) |
@@ -283,6 +289,7 @@ These are responsibility-level interactions, not a specification of API endpoint
 | Cart contents | Cart | Browser Local Storage | Retained after page reload in the same browser if stored browser data has not been cleared. |
 | Accessories (name, description, price, category, availability, photo address) | Accessories (server module) | MongoDB, collection `accessories` (ADR-003 Amendment 2) | Seeded by `npm run seed:accessories`. |
 | Cart on another device/browser | Cart persistence boundary | Not supported | No cross-device or cross-browser synchronization. |
+| Demo Checkout contact details (name, phone, email, address) | Checkout page (browser) | Page memory only (React state) | Not saved and not sent; gone after the demo order, leaving the page, or a reload (ADR-003 Amendment 3). |
 
 Accessory lines in the same Local Storage key hold `{ lineId, accessoryId, name, price, cartQuantity, type: "accessory", imageUrl }` (ADR-003 Amendment 2). Cart Local Storage holds, per coffee line: a line identifier, the Product identifier and name, the selected Bean Type, Roast Level, grind, Amount, Cart Quantity, and the price shown when the line was added (a snapshot). Because Local Storage is browser-side, the React frontend reads and writes this persisted Cart state; the backend Cart module remains the logical Cart responsibility and does not directly access browser storage.
 
@@ -291,7 +298,7 @@ Accessory lines in the same Local Storage key hold `{ lineId, accessoryId, name,
 - Cart data may be lost if the user clears browser storage or uses another browser/device.
 - Local Storage does not prove current Product availability, reserve stock, or confirm an order.
 - Missing, malformed, or unavailable stored Cart data must not be treated as a successful restoration.
-- No account, authentication, order, or payment data model is introduced.
+- No account, authentication, order, or payment data model is introduced (the demo Checkout creates no order record).
 - Reconciliation is defined (ADR-003 Amendment 1, ADR-006): the Cart check replaces the stored price with the current price and shows "Price updated from Rs. X to Rs. Y"; a Product or option that is no longer offered is flagged and kept for edit or removal, except that a line whose Product is no longer in the catalogue can only be removed (PRD v1.1 BR-17, D3-OI-4).
 - If the Cart check cannot be completed, the Cart is shown with "Availability could not be checked" and is not shown as "Ready for confirmation" (EC-21).
 
@@ -304,13 +311,13 @@ Accessory lines in the same Local Storage key hold `{ lineId, accessoryId, name,
 | Google Fonts | Playfair Display (headings), Inter (body text) | One `<link>` in `client/index.html` (`display=swap`, `referrerpolicy="no-referrer"`) | Fallback fonts named in the CSS; every screen stays readable |
 | Unsplash | Decorative coffee photos on the browse cards, the Product Details image column, the Cart line thumbnails and the Taste Information hero background. (The Home hero uses a bundled team image, ADR-002 Amendment 6.) They are not Product information: PRD 13.1 has no product images. | Fixed URLs in `client/src/modules/catalog/cardImages.js` (`referrerpolicy="no-referrer"`, `loading="lazy"`) | The card keeps its image area; nothing else changes |
 
-Accessory photos (ADR-005 Amendment 4) are either free Unsplash photos, whose addresses are stored in MongoDB and sent by `GET /api/accessories`, or team images served from `client/public/images/`, as is the Accessories hero. These services receive only the ordinary request for a font or image file. No Cart contents, selections, filter values or identifiers are sent, and the server does not use them. The application collects no personal data (BR-20). Lucide React icons are an npm package bundled into the client (ADR-002 Amendment 5), not an external service.
+Accessory photos (ADR-005 Amendment 4) are either free Unsplash photos, whose addresses are stored in MongoDB and sent by `GET /api/accessories`, or team images served from `client/public/images/`, as is the Accessories hero. These services receive only the ordinary request for a font or image file. No Cart contents, selections, filter values or identifiers are sent, and the server does not use them. The application stores and sends no personal data (BR-20). Lucide React icons are an npm package bundled into the client (ADR-002 Amendment 5), not an external service.
 
 Apart from that exception, the application uses its approved internal stack and data storage arrangement. In particular:
 
 - No external inventory service or inventory-management integration is included.
 - No external catalogue service is selected.
-- No payment gateway, checkout provider, delivery service, or order-processing integration is included.
+- No payment gateway, checkout provider, delivery service, or order-processing integration is included (the demo Checkout uses none).
 - No customer account/login service is included.
 - No external service is required for the approved Cart persistence decision.
 
@@ -331,14 +338,15 @@ Any future external integration, any other external service (including another f
 - Persist Cart contents after reload in the same browser.
 - Browse accessories by category and add them to the same Cart (PRD v1.2, FR-11, FR-12).
 - Read the About Us page (PRD v1.3, FR-13): static, in `app/pages/`, no API call.
+- Use the demo Checkout (PRD v1.4, FR-14): contact details, demo confirmation, no payment, nothing saved.
 
 ### 10.2 Explicit exclusions
 
 Do not add architecture or implementation for:
 
-- Checkout.
+- Real checkout (only the demo Checkout of PRD 6.9 exists).
 - Payment processing.
-- Order placement or order confirmation.
+- Real order placement or order confirmation.
 - Order tracking.
 - Delivery management.
 - Customer accounts or login.
@@ -350,7 +358,7 @@ The Cart availability recheck (FR-10) must not be interpreted as implementing an
 
 ### 10.3 Business decisions
 
-There are no open or pending business decisions. Every question in the earlier PRD drafts was closed in PRD v1.2, Section 10 (10.4 covers the accessories). The architecture applies those decisions: filters (BR-21), validation (BR-14), pricing (BR-15), availability (BR-08 to BR-13), Cart (BR-16, BR-17, BR-19), and data rules (BR-18, BR-20, BR-22).
+There are no open or pending business decisions. Every question in the earlier PRD drafts was closed in PRD v1.4, Section 10 (10.4 covers the accessories, 10.5 the demo Checkout). The architecture applies those decisions: filters (BR-21), validation (BR-14), pricing (BR-15), availability (BR-08 to BR-13), Cart (BR-16, BR-17, BR-19), and data rules (BR-18, BR-20, BR-22).
 
 ## 11. Architecture Diagram
 
@@ -406,18 +414,18 @@ flowchart TB
 - Customization selections and the Cart live in the browser; the Cart is saved in Local Storage.
 - Product/catalogue data and availability status are in MongoDB.
 - The Cart check on the server stores nothing.
-- No external services, microservices, checkout, payment, admin panel, or order-placement components exist.
+- No external services, microservices, real checkout, payment, admin panel, or order-placement components exist. The demo Checkout is one browser page that reuses the Cart check.
 
 ## 12. ADR References
 
 The six accepted ADRs are the authority for the architectural decisions consolidated here. Relative links assume `architecture.md` is located at the project root alongside the `ADR/` directory.
 
 1. [ADR-001 — Architecture Style](ADR/ADR-001-architecture-style.md) — Accepted Modular Monolith.
-2. [ADR-002 — Technology Stack](ADR/ADR-002-technology-stack.md) — Accepted MERN stack; Amendment 5 adds Lucide React icons (client); Amendment 6 adds the bundled Home hero image; Amendment 7 adds the accessory files; Amendment 8 adds the About Us page files.
-3. [ADR-003 — Data Persistence](ADR/ADR-003-data-persistence.md) — MongoDB catalogue data and Browser Local Storage Cart persistence; Amendment 2 adds the `accessories` collection and accessory Cart lines.
-4. [ADR-004 — Component Boundaries](ADR/ADR-004-component-boundaries.md) — Accepted five functional modules and their responsibilities; Amendment 2 adds the separate `accessories` server module.
-5. [ADR-005 — Communication and Integration](ADR/ADR-005-communication-and-integration.md) — REST/JSON frontend-backend communication, internal function calls, no external integration; Amendment 1 lists the API operations; Amendment 2 is the full API contract; Amendment 3 allows read-only display services (Google Fonts, Unsplash) for the UI; Amendment 4 adds `GET /api/accessories` and the accessory photos.
-6. [ADR-006 — Responsibility Split and Cart Revalidation](ADR/ADR-006-responsibility-split-and-cart-revalidation.md) — the server applies all business rules; the browser holds state; a stateless Cart check rechecks availability and prices; Amendment 1 lets the browser total the accessory lines.
+2. [ADR-002 — Technology Stack](ADR/ADR-002-technology-stack.md) — Accepted MERN stack; Amendment 5 adds Lucide React icons (client); Amendment 6 adds the bundled Home hero image; Amendment 7 adds the accessory files; Amendment 8 adds the About Us page files; Amendment 9 adds the demo Checkout files.
+3. [ADR-003 — Data Persistence](ADR/ADR-003-data-persistence.md) — MongoDB catalogue data and Browser Local Storage Cart persistence; Amendment 2 adds the `accessories` collection and accessory Cart lines; Amendment 3: demo Checkout details are not persisted.
+4. [ADR-004 — Component Boundaries](ADR/ADR-004-component-boundaries.md) — Accepted five functional modules and their responsibilities; Amendment 2 adds the separate `accessories` server module; Amendment 3 places the demo Checkout in `app/pages/` (no new module).
+5. [ADR-005 — Communication and Integration](ADR/ADR-005-communication-and-integration.md) — REST/JSON frontend-backend communication, internal function calls, no external integration; Amendment 1 lists the API operations; Amendment 2 is the full API contract; Amendment 3 allows read-only display services (Google Fonts, Unsplash) for the UI; Amendment 4 adds `GET /api/accessories` and the accessory photos; Amendment 5: the demo Checkout adds no operation.
+6. [ADR-006 — Responsibility Split and Cart Revalidation](ADR/ADR-006-responsibility-split-and-cart-revalidation.md) — the server applies all business rules; the browser holds state; a stateless Cart check rechecks availability and prices; Amendment 1 lets the browser total the accessory lines; Amendment 2 puts the demo Checkout form checks in the browser.
 
 ADR-002, ADR-003, ADR-004, and ADR-005 each end with an **Amendment 1** that records supporting tools, final PRD effects, module placement, and API operations. ADR-002 and ADR-005 also have an **Amendment 2** (project set-up details; full API contract) that came out of the validation run described in the process evidence. ADR-002 Amendments 3 to 6 record default values, the D4 project documents, Lucide React icons and the bundled Home hero image; ADR-005 Amendment 3 records the read-only display services for the UI.
 
@@ -426,9 +434,9 @@ ADR-002, ADR-003, ADR-004, and ADR-005 each end with an **Amendment 1** that rec
 ## Architecture Consistency Notes
 
 - This document does not change any Accepted ADR decision. It adds ADR-006 and the amendments listed in section 12.
-- Constraint IDs CON-01 to CON-09 and requirement IDs (FR, BR, EC, NFR) follow PRD v1.2.
+- Constraint IDs CON-01 to CON-09 and requirement IDs (FR, BR, EC, NFR) follow PRD v1.4.
 - The five coffee modules remain internal modules of one Modular Monolith; the only other module is the separate `accessories` module (ADR-004 Amendment 2).
 - The MERN stack is selected by ADR-002, not by the PRD.
 - All ASRs (ASR-01 to ASR-10) are final; there are no pending or candidate ASRs.
-- The architecture applies the final catalogue, pricing, availability, and Cart rules from PRD v1.2.
-- The scope ends at Cart review; Accessories (PRD v1.2) are browse-and-add only; no excluded feature has been added.
+- The architecture applies the final catalogue, pricing, availability, and Cart rules from PRD v1.4.
+- The scope ends at Cart review plus the demo Checkout (PRD v1.4); Accessories (PRD v1.2) are browse-and-add only; no real payment or order feature has been added.

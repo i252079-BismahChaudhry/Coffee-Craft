@@ -312,6 +312,27 @@
 | **Integration status** | Merged to `main` by PR #12 (`00d2ba3`, 21 Nov 2026) |
 | **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
+## S-14 — Demo Checkout (instructor addition)
+
+| Field | Detail |
+|---|---|
+| **Lead member** | Rabbia Akhtar |
+| **PRD items** | FR-14, BR-26, BR-27, EC-25 to EC-28, AC-CO-01 to AC-CO-05 (PRD v1.4) |
+| **HITL/AFK** | HITL — reason: payment and checkout were out of scope, so the AI stopped and asked before building; Rabbia decided demo only, the four details, nothing saved, total = Cart subtotal |
+| **AI Chat ref** | Claude Code (Claude Opus 5.5), 27 Nov 2026 session |
+| **Task prompt** | "mam … keh ri thi ke payment page bhi bano or usme user ki info lelo" — then the answers: demo payment; name, phone, email, address; no card; option (a) nothing saved; total of the Cart; update all documents |
+| **Context provided** | `AGENTS.md`, `PRD.md` v1.3, `architecture.md`, ADR-002 to ADR-006 with amendments, `plan.md`, the Cart module code |
+| **Iterations** | 1 (one clarification round before coding) |
+| **Commits** | To be filled in by the lead |
+| **Test result** | Server 118/118, client 128/128 (new `checkoutForm.test.js`, 7 tests), build passes; CO-1 to CO-9 still to run |
+| **Accept/Revise** | To be filled in by the lead |
+| **PR** | To be filled in |
+| **Acceptance criteria** | AC-CO-01 to AC-CO-05; CO-1 to CO-9 — `plan.md` §3.2 S-14 |
+| **Major issue / change** | Conflict found: PRD v1.3 excluded checkout and payment (NG-01, NG-02, CON-02) → PRD v1.4 and ADR-002 A9, ADR-003 A3, ADR-004 A3, ADR-005 A5, ADR-006 A2 before the code |
+| **Plan version** | Added in v2.9 |
+| **Integration status** | On branch, not merged yet |
+| **Quality gates** | G1 criteria set before coding (PRD 9.7) · G2 automated tests pass · G3 no server change, no new endpoint or dependency · G4 all earlier tests still pass |
+
 ---
 
 ## Integration check on `main`

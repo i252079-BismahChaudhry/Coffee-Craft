@@ -1,0 +1,176 @@
+/* Demo Checkout (S-14). Reuses the Cart summary card and the theme tokens. */
+.checkout-page {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.checkout-page__header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.checkout-page__subtitle {
+  margin: 0;
+  color: var(--cream-muted);
+}
+
+.checkout-page__back {
+  justify-self: start;
+}
+
+.checkout-layout {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1000px) {
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+    gap: var(--space-6);
+  }
+}
+
+/* ---------- Form ---------- */
+.checkout-form {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--espresso-900);
+}
+
+.checkout-form h2 {
+  margin: 0;
+}
+
+.checkout-field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.checkout-field label {
+  font-weight: 600;
+}
+
+.checkout-field__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--espresso-950);
+  color: var(--cream);
+  font: inherit;
+}
+
+textarea.checkout-field__input {
+  resize: vertical;
+}
+
+.checkout-field__input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Invalid: a thicker border plus the text message, not colour alone (NFR-06). */
+.checkout-field__input--invalid {
+  border: 2px solid var(--danger);
+}
+
+.checkout-field__error {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--text-sm);
+}
+
+.checkout-note {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin: 0;
+  color: var(--cream-muted);
+  font-size: var(--text-sm);
+}
+
+.checkout-note .icon {
+  flex: none;
+  margin-top: 0.15em;
+}
+
+.checkout-form__submit {
+  min-height: 3.25rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+
+/* ---------- Order summary ---------- */
+.checkout-summary__lines {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkout-summary__line {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.checkout-summary__line p {
+  margin: 0;
+}
+
+.checkout-summary__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.checkout-summary__options {
+  color: var(--cream-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Confirmation ---------- */
+.checkout-done {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  max-width: 36rem;
+  margin: var(--space-6) auto;
+  padding: var(--space-7) var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--espresso-900);
+  text-align: center;
+}
+
+.checkout-done h1 {
+  overflow-wrap: anywhere;
+}
+
+.checkout-done .checkout-done__icon {
+  width: 3rem;
+  height: 3rem;
+  color: var(--success);
+}
+
+.checkout-done__lead,
+.checkout-done__total {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.checkout-done .checkout-note {
+  justify-content: center;
+}

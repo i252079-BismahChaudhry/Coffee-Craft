@@ -6,7 +6,7 @@ This file gives future AI coding agents practical instructions for working on Co
 
 **Before making any code change, read:**
 
-1. `PRD.md` — the final validated PRD (Version 1.3): requirements, business rules, sample catalogue, worked examples, edge cases, and acceptance criteria.
+1. `PRD.md` — the final validated PRD (Version 1.4): requirements, business rules, sample catalogue, worked examples, edge cases, and acceptance criteria.
 2. `architecture.md` — the consolidated architecture.
 3. All six Accepted ADRs in `ADR/` (ADR-002 to ADR-005 each have an Amendment 1, and several ADRs have later amendments; read them all):
    - `ADR-001-architecture-style.md`
@@ -33,6 +33,7 @@ The current customer journey covers:
 - Viewing the configured price.
 - Adding valid, available configured items to the Cart, managing the Cart, and rechecking availability and prices.
 - Browsing accessories (cups, brewing tools, grinders, kettles, scales, gift sets) and adding them to the same Cart (PRD v1.2, section 6.8).
+- A demo Checkout: from a ready Cart, entering name, phone, email and address and placing a demo order, with no payment and nothing sent or saved (PRD v1.4, section 6.9).
 
 The approved prototype reference flow is:
 
@@ -40,7 +41,7 @@ The approved prototype reference flow is:
 
 This is a reference flow, **not** a requirement to force users through a single linear sequence.
 
-The current product boundary ends at **Cart addition and review**. Adding an item to the Cart is not an order, purchase, payment, or confirmation of purchase.
+The current product boundary ends at **Cart addition and review**, followed only by the **demo Checkout** (PRD 6.9). Adding an item to the Cart is not an order, purchase, payment, or confirmation of purchase, and a demo order is a screen message only.
 
 ---
 
@@ -57,9 +58,9 @@ The architecture is governed by the six Accepted ADRs (with their amendments). `
 
 ### 2.2 PRD status
 
-The PRD is **final (Version 1.3)**. Every business rule in it is decided and must be implemented exactly as written:
+The PRD is **final (Version 1.4)**. Every business rule in it is decided and must be implemented exactly as written:
 
-- Filters (BR-21), option validation (BR-14), pricing (BR-15), availability (BR-08 to BR-13), Cart rules (BR-16, BR-17, BR-19), product data rules (BR-18, BR-22), and the NFR targets (NFR-01 to NFR-07).
+- Filters (BR-21), option validation (BR-14), pricing (BR-15), availability (BR-08 to BR-13), Cart rules (BR-16, BR-17, BR-19), product data rules (BR-18, BR-22), the demo Checkout (BR-26, BR-27), and the NFR targets (NFR-01 to NFR-07).
 - The sample catalogue in PRD section 6.5 is the catalogue to seed into MongoDB. The worked examples in PRD section 9.1 are the expected values for tests.
 - Do not change a rule, a number, a product, a price, or a message text because you prefer something else.
 - If something you need is **not** in the PRD, do not guess. Stop and ask the human team. If useful, explain the alternatives and what each would affect.
@@ -126,7 +127,7 @@ coffee-craft/
   client/                      React app (Vite)
     src/
       app/                     App shell and routes (React Router), "Page not found"
-        pages/                 Composed screens, including AccessoriesPage.jsx/.css and accessorySort.js (S-12), AboutPage.jsx/.css (S-13)
+        pages/                 Composed screens, including AccessoriesPage.jsx/.css and accessorySort.js (S-12), AboutPage.jsx/.css (S-13), CheckoutPage.jsx/.css and checkoutForm.js (S-14)
       modules/
         catalog/               Browse, Product, Taste Information, Product Details screens
         filtering/             Filter panel
@@ -153,7 +154,7 @@ coffee-craft/
 
 Rules for this structure:
 - Client module folders and server module folders use the same five names. The server also has the separate `accessories` module (ADR-004 Amendment 2); the client has no accessories module (the page is in `app/pages/`, accessory lines belong to `cart`).
-- Business rules (validation, pricing, availability) exist **only** in `server/src/modules/`. Client `pricing/` and `customization/` folders display results and hold state; they do not decide validity or calculate prices.
+- Business rules (validation, pricing, availability) exist **only** in `server/src/modules/`. Client `pricing/` and `customization/` folders display results and hold state; they do not decide validity or calculate prices. The one browser-side check is the demo Checkout contact form (`app/pages/checkoutForm.js`, PRD BR-27, ADR-006 Amendment 2), because those details never reach the server.
 - `api/` routes and controllers only parse the request, call module services, and return the response. They contain no business rules.
 - Server module dependencies: Cart may use Customization, Pricing, and Catalog; Customization, Pricing, and Filtering may use Catalog; Catalog uses no other module; no module uses Cart; Customization and Pricing do not use each other.
 - Allowed extra files (ADR-002 Amendment 2): `.gitignore`, `README.md`, `MANUAL_TESTS.md` at the root; also `Architecture_Process_Evidence.md` at the root (the Deliverable 3 process record, approved by the team on 21 Nov 2026; `architecture.md` and ADR-005 Amendment 2 refer to it); `package.json` in `client/` and `server/`; `vite.config.js`, `index.html`, `src/main.jsx`, `vitest.config.js`, `server/.env.example`; per-module `index.js`, `catalogRepository.js`, `amountMultipliers.js`, `requestValidation.js`, `errorHandler.js`, `routes.js`, `seedProducts.js`, `seed.js`; small components, hooks, and `shared/` subfolders (`components`, `hooks`, `format`, `styles`). Also `client/src/modules/catalog/cardImages.js` for the decorative Unsplash photo URLs (ADR-005 Amendment 3), and `client/src/app/pages/home-hero.jpeg`, the bundled Home hero image (ADR-002 Amendment 6).
@@ -162,7 +163,7 @@ Rules for this structure:
 - Do not add new top-level folders (other than `docs/`, ADR-002 Amendment 4) or new modules beyond `accessories` (ADR-004 Amendment 2).
 - Client modules may import only from `shared/`, `services/api/`, and their own folder, with one exception: `cart` may import `customization` and `pricing` display components (editing a line opens Customization). `app/` is the only place that composes everything: screens that need parts from several modules live in `app/pages/` and pass data as props (for example the Customization screen shows the price from `pricing` and the Cart Quantity control and Add to Cart button from `cart`). The Cart Quantity control belongs to the `cart` module; the quote hook belongs to `customization`. Client code never imports from the server.
 - Each server module is used by other modules only through its `index.js`; only `catalogRepository.js` imports the Product model, and only `accessoryRepository.js` imports the Accessory model.
-- Routes: `/` Home and Coffee Selection (Product list with filters), `/accessories` (S-12), `/about` (S-13, static), `/products/:productId`, `/products/:productId/customize` (with `?lineId=` to edit a Cart line), `/products/:productId/taste`, `/products/:productId/details`, `/cart`, and `*` for "Page not found".
+- Routes: `/` Home and Coffee Selection (Product list with filters), `/accessories` (S-12), `/about` (S-13, static), `/checkout` (S-14, demo Checkout), `/products/:productId`, `/products/:productId/customize` (with `?lineId=` to edit a Cart line), `/products/:productId/taste`, `/products/:productId/details`, `/cart`, and `*` for "Page not found".
 
 ---
 
@@ -181,14 +182,15 @@ Work only on the requested part of the current browsing-to-Cart flow:
 - Same-browser Cart persistence after reload.
 - Accessories: browse by category, sort, and add to the Cart (PRD v1.2, FR-11, FR-12).
 - About Us page (PRD v1.3, FR-13): static facts from the PRD only; do not invent history, claims or people.
+- Demo Checkout (PRD v1.4, FR-14, BR-26, BR-27): full name, phone, email and address, checked in the browser and kept in page memory only; "Place demo order" empties the Cart and shows the demo confirmation (ADR-002 Amendment 9, ADR-003 Amendment 3, ADR-004 Amendment 3, ADR-005 Amendment 5, ADR-006 Amendment 2).
 
 ### 4.2 Explicitly out of scope
 
 Do **not** implement or introduce:
 
-- Checkout.
-- Payment processing or payment gateway integration.
-- Order placement, order confirmation, or order processing.
+- Real checkout (only the demo Checkout of PRD 6.9 is allowed).
+- Payment processing or payment gateway integration, and any card or payment field.
+- Real order placement, order confirmation, or order processing; sending or saving the demo Checkout details (server, MongoDB, Local Storage).
 - Delivery management or delivery tracking.
 - Customer accounts, login, or authentication.
 - Admin panel.
@@ -197,7 +199,7 @@ Do **not** implement or introduce:
 - Cross-device or cross-browser Cart synchronization.
 - Reviews, ratings, recommendations, or product comparison unless separately approved.
 
-The Cart availability recheck (FR-10) only shows whether the Cart is ready for a future order-confirmation stage. It does **not** authorize implementing checkout, payment, or order placement (CON-07).
+The Cart availability recheck (FR-10) only shows whether the Cart is ready for confirmation. The demo Checkout uses that status; it does **not** authorize implementing real checkout, payment, or order placement (CON-02, CON-07).
 
 ---
 
@@ -365,7 +367,7 @@ Browser Local Storage stores **Cart contents**.
 - The backend Cart module remains the logical Cart responsibility; it does not directly access browser Local Storage.
 - Accessory lines use the same key: `{ lineId, accessoryId, name, price, cartQuantity, type: "accessory", imageUrl }` (ADR-003 Amendment 2); a damaged accessory line makes the saved Cart unreadable, like a coffee line.
 - Persist per coffee Cart line: line identifier, Product identifier and name, Bean Type, Roast Level, grind, Amount, Cart Quantity, and the configured package price shown when added (a snapshot only). The line identifier is `crypto.randomUUID()`; use one Local Storage key, `coffeeCraftCart`. Filter choices are kept in the page address, not in Local Storage.
-- Do not store passwords, authentication tokens, payment details, or other sensitive data in Local Storage.
+- Do not store passwords, authentication tokens, payment details, the demo Checkout contact details, or other sensitive data in Local Storage.
 - Treat Local Storage as user-controlled and potentially missing, malformed, stale, or cleared.
 - Do not claim that restored Cart data proves current Product availability, reserves stock, or confirms an order.
 - If stored Cart data cannot be read safely, do not report a successful restoration. Handle the issue clearly and avoid silently corrupting or inventing Cart contents.
@@ -490,7 +492,7 @@ Apply basic secure coding practices while respecting the approved architecture:
 - Do not store sensitive information in Local Storage.
 - Treat Cart data in Local Storage as untrusted input; validate its shape before use.
 - Do not add authentication or authorization flows: authentication/customer accounts are outside the approved scope and no authentication mechanism has been selected.
-- Do not add payment, order, delivery, or inventory data.
+- Do not add payment, order, delivery, or inventory data. The demo Checkout contact details stay in page memory only.
 - Do not claim that Local Storage data is secure, authoritative, or synchronized.
 
 ---
@@ -519,7 +521,7 @@ If a test cannot be automated (components, layout, accessibility, usability), ad
 
 ## 14. Handling Missing or Unclear Requirements
 
-There are no proposed, pending, or open requirements in PRD v1.3. Section 10 of the PRD (including 10.3, the questions found during the build, and 10.4, the accessories) records the decision for every earlier open question.
+There are no proposed, pending, or open requirements in PRD v1.4. Section 10 of the PRD (including 10.3, the questions found during the build, 10.4, the accessories, and 10.5, the demo Checkout) records the decision for every earlier open question.
 
 If a task needs something that is not in the PRD, the architecture, or the ADRs:
 
@@ -568,7 +570,7 @@ A human team decision is required before:
 - Moving Cart persistence to the backend or adding cross-device synchronization.
 - Changing REST/JSON communication, or introducing external integrations or external services other than the read-only display services in ADR-005 Amendment 3. This includes adding another font, image or CDN source, or using those services for anything but display.
 - Adding or changing the five approved module boundaries or the dependency directions in section 3.
-- Adding checkout, payment, orders, delivery, accounts/login, admin, or inventory-management features.
+- Adding real checkout, payment, orders, delivery, accounts/login, admin, or inventory-management features, or changing the demo Checkout so that it sends or saves the contact details.
 - Changing any final PRD rule (pricing, availability, validation, Cart, filters), the sample catalogue, or a message text.
 - Adding an API endpoint, a new module, or a new top-level folder.
 - Adding a dependency or tool not already approved by the team.
@@ -582,7 +584,7 @@ For a proposed architecture change, explain the need, affected ASRs/modules, alt
 Before considering a task complete, verify:
 
 - [ ] The change follows `architecture.md` and all relevant Accepted ADRs and their amendments.
-- [ ] The change stays within the browsing-to-Cart scope.
+- [ ] The change stays within the browsing-to-Cart scope (plus the demo Checkout of PRD 6.9).
 - [ ] The five logical modules remain distinct, correctly responsible, and follow the allowed dependency directions.
 - [ ] React uses REST/JSON to communicate with Express; frontend code does not access MongoDB.
 - [ ] MongoDB is used for Product/catalogue data (including availability), and Local Storage is used for Cart contents only.

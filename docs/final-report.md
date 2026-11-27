@@ -25,8 +25,9 @@ Coffee Craft is an online coffee store that helps coffee drinkers understand cof
 | Visual design improvement: theme, icons, fonts, decorative photos, Cart count | NFR-01, NFR-04, NFR-06 | S-10 | Done |
 | Accessories page (instructor addition after D4): twelve accessories by category, sort, add to the same Cart | FR-11, FR-12, BR-23 to BR-25 (PRD v1.2) | S-12 | Done; manual steps AC-1 to AC-6 to record |
 | About Us page: what Coffee Craft is, what users can do, its promises and the team | FR-13 (PRD v1.3) | S-13 | Done; manual steps AB-1 to AB-3 to record |
+| Demo Checkout (instructor addition): contact details, demo order, no payment, nothing saved | FR-14, BR-26, BR-27 (PRD v1.4) | S-14 | Built; manual steps CO-1 to CO-9 to record |
 
-**Out of scope, as the PRD says (CON-01 to CON-07):** checkout, payment, orders, delivery, accounts and login, admin panel, inventory software, cross-device Cart. Adding an item to the Cart is not an order.
+**Out of scope, as the PRD says (CON-01 to CON-07):** real checkout, payment, orders, delivery, accounts and login, admin panel, inventory software, cross-device Cart. Adding an item to the Cart is not an order, and the demo Checkout (PRD v1.4) takes no payment and sends or saves nothing.
 
 ---
 
@@ -162,7 +163,7 @@ See section 2, "How the modules work together".
 
 ### 5.8 Ethical and societal impact
 - **Privacy:**
-  - No personal data is collected; there are no accounts and no tracking (BR-20, NFR-07).
+  - No personal data is stored or sent; there are no accounts and no tracking (BR-20, NFR-07). The demo Checkout details stay in page memory and are gone after the demo order (ADR-003 Amendment 3).
   - Local Storage holds only the Cart.
   - The D4 design makes the browser load fonts from Google and photos from Unsplash, which can see the visitor's IP address. ADR-005 Amendment 3 records this, and fonts can be self-hosted if that is not acceptable.
 - **Honesty to the customer:**

@@ -1,9 +1,9 @@
 # Coffee Craft — Product Requirements Document (PRD)
 
-**Document status:** Final validated PRD — Version 1.3  
+**Document status:** Final validated PRD — Version 1.4  
 **Project:** Coffee Craft  
 **Team:** Rabbia Akhtar (25i-2523), Bismah Chaudhry (25i-2079), Hafza Naz (25i-2086) — Section SE-3C  
-**Last updated:** 21 November 2026 (Version 1.1: decisions D3-OI-1 to D3-OI-4, Section 10.3; Version 1.2: Accessories, Sections 6.8 and 10.4; Version 1.3: About Us page, FR-13)  
+**Last updated:** 21 November 2026 (Version 1.1: decisions D3-OI-1 to D3-OI-4, Section 10.3; Version 1.2: Accessories, Sections 6.8 and 10.4; Version 1.3: About Us page, FR-13; Version 1.4, 27 November 2026: demo Checkout page, FR-14, Sections 6.9 and 10.5)  
 **Supersedes:** Draft 0.3 (Deliverable 2, 23 Oct 2026) and Draft 0.4 (8 Nov 2026)  
 **Source of truth:** Deliverable 1 prototype, Deliverable 2 requirements discovery, the TA/client feedback after the Deliverable 2 demo, and the team decisions recorded in Section 10.  
 **Approval status:** Approved by the project team as the final baseline for Deliverable 3 (architecture) and the final AI-assisted build. Acceptance by the TAs (acting as clients) is shown at the demo using the acceptance criteria in Section 9. See Section 15.
@@ -49,10 +49,10 @@ Coffee Craft helps users browse and filter coffee Products, understand their cha
 ### 2.2 Non-Goals (decided: excluded from this project)
 | ID | Capability |
 |---|---|
-| NG-01 | Checkout |
-| NG-02 | Payment processing |
+| NG-01 | Real checkout (Version 1.4 adds only the demo Checkout page in Section 6.9) |
+| NG-02 | Payment processing (the demo Checkout takes no card and no payment) |
 | NG-03 | Customer accounts and login |
-| NG-04 | Order placement, order confirmation, and order tracking |
+| NG-04 | Real order placement, order confirmation, and order tracking (a demo order is not sent or saved anywhere) |
 | NG-05 | Delivery management |
 | NG-06 | Inventory-management software, stock counts, and external inventory integration |
 | NG-07 | Administrative panel and in-app product management |
@@ -63,7 +63,7 @@ Coffee Craft helps users browse and filter coffee Products, understand their cha
 | NG-12 | Cross-device or cross-browser Cart synchronization |
 | NG-13 | Taxes, delivery fees, discounts, and coupons |
 
-**Boundary:** The product flow ends at the Cart. Adding to the Cart is not an order. The Cart-level availability recheck (FR-10) shows whether the Cart is ready for a future order-confirmation stage; it does not add that stage.
+**Boundary:** The product flow ends at the Cart, followed only by the demo Checkout page (Version 1.4, Section 6.9). Adding to the Cart is not an order. The Cart-level availability recheck (FR-10) shows whether the Cart is ready for confirmation; the demo Checkout uses that status, but it takes no payment and places no real order: nothing is sent to the server or saved.
 
 ---
 
@@ -81,6 +81,7 @@ Coffee Craft helps users browse and filter coffee Products, understand their cha
 - The documented edge cases (Section 8).
 - Accessories (Version 1.2, instructor-directed addition): browse the accessories by category and add them to the same Cart (Section 6.8). No customization.
 - About Us page (Version 1.3): a static page about Coffee Craft and the team (FR-13).
+- Demo Checkout page (Version 1.4, instructor-directed addition): the user enters name, phone number, email and delivery address and places a demo order for the Cart total. No card, no payment, nothing sent or saved (FR-14, Section 6.9).
 
 ### 3.2 Out of Scope
 Everything in Section 2.2.
@@ -128,7 +129,7 @@ This is the reference flow. It is not a rule that users must move in a straight 
 
 ## 5. Functional Requirements (FR)
 
-All ten FRs are **final**.
+All FRs (FR-01 to FR-14) are **final**.
 
 | ID | Functional requirement | Status |
 |---|---|---|
@@ -145,6 +146,7 @@ All ten FRs are **final**.
 | FR-11 | The system shall show the accessories (Section 6.8) on an Accessories page, with a category filter (All, Mugs & Cups, Brewing Tools, Grinders, Kettles, Scales, Gift Sets) and a sort (Featured, Price: Low to High, Price: High to Low). | Final |
 | FR-12 | The system shall let the user add an available accessory to the Cart, review it there with its price, Cart Quantity and line total, change its Cart Quantity, and remove it (BR-24, BR-25). | Final |
 | FR-13 | The system shall show an About Us page with what Coffee Craft is and the problem it solves (1.1 to 1.3), what users can do, its promises (no account, no personal data, clear prices and availability: BR-12, BR-17, BR-19, BR-20) and the team. It shows only these facts and calls no API. | Final |
+| FR-14 | The system shall offer a demo Checkout page, opened from a Cart that is "Ready for confirmation" (or holds only accessory lines), that shows the Cart lines and total, asks for full name, phone number, email address and delivery address, checks them (BR-27), and on "Place demo order" empties the Cart and shows a demo confirmation. It takes no card and no payment, and sends or saves no contact details (BR-26). | Final |
 
 ### 5.1 Acceptance Criteria for Core FRs
 
@@ -176,7 +178,7 @@ The six-Product catalogue and its seed availability are in Section 6.5.
 | BR-04 | **Product Details** means broader information about one Product. |
 | BR-05 | **Amount** means the package size selected during customization (250g, 500g, 1kg). |
 | BR-06 | **Cart Quantity** means the number of configured packages in the Cart; it is not Amount. |
-| BR-07 | Adding an item to the Cart does not place an order or confirm payment. |
+| BR-07 | Adding an item to the Cart does not place an order or confirm payment. The demo Checkout (6.9) shows a demo confirmation only; no real order or payment exists. |
 
 ### 6.2 Availability Rules (final)
 | ID | Rule |
@@ -256,7 +258,7 @@ The catalogue below is the final sample catalogue for this project. The client's
 |---|---|
 | BR-18 | Every Product record must contain: name, base price, strength, taste tags, Bean Type options, Roast Level options, grind options, Amount options, availability status, and "last updated" date. Description, origin, and brewing suggestion are optional; if empty, the screen shows "Not available". Values are never invented (EC-03). |
 | BR-19 | The Cart is kept in the browser's Local Storage and survives a page reload in the same browser until the user removes items or clears browser data. It is not shared between browsers or devices. Customization selections that are not yet in the Cart are not kept after a reload. Nothing else is stored. |
-| BR-20 | The application collects no personal data, has no accounts, and uses no tracking. Local Storage holds only the Cart. |
+| BR-20 | The application stores no personal data, has no accounts, and uses no tracking. Local Storage holds only the Cart. The contact details typed on the demo Checkout (6.9) are kept only in the page's memory until the demo order is placed or the page is left; they are never sent to the server, saved in Local Storage, or saved anywhere else. |
 | BR-21 | Filters work like this: the three filters are combined with AND; several values inside one filter are combined with OR. Bean Type and Roast Level match any **supported** option of the Product (even if currently unavailable). Strength groups: Mild = 1–2, Medium = 3, Strong = 4–5. "Available only" hides Products that are unavailable. The screen always shows the number of Products found. |
 | BR-22 | The catalogue maintainer is responsible for correcting incorrect or outdated Product information (EC-04). The Product Details view shows the "last updated" date. |
 
@@ -284,19 +286,27 @@ Accessories are not Products: they have no Bean Type, Roast Level, grind or Amou
 | A11 | Reusable Coffee Filter | Brewing Tools | Rs. 650 |
 | A12 | Coffee Lover Gift Set | Gift Sets | Rs. 5,900 |
 
+### 6.9 Demo Checkout (Version 1.4, instructor-directed addition)
+The instructor asked for a payment page that takes the user's details. The team decided (27 November 2026) on a **demo** page: it shows how a checkout would look, without real payment or real orders.
+
+| ID | Rule |
+|---|---|
+| BR-26 | The Cart shows "Proceed to Checkout" only when its summary is shown and it is "Ready for confirmation", or it holds only accessory lines. The Checkout page (`/checkout`) checks the coffee lines again with the Cart check (BR-11) when it opens; the form is shown only if the Cart is still ready. The total is the Cart subtotal (BR-15, BR-25); no tax, fee or delivery charge (NG-13). "Place demo order" empties the Cart and shows "Thank you, {name}!", "Your demo order has been placed.", the order total, and "This is a demo: no payment was taken, and your details were not sent or saved." No card or payment detail is asked for. Nothing is sent to the server or saved, except that the emptied Cart is saved in Local Storage. |
+| BR-27 | Contact details: **full name**, **phone number**, **email address** and **delivery address** are all required (spaces only count as empty). The phone number has 10 to 15 digits and may contain spaces, dashes and one leading "+". The email address has the form `name@domain.ext` with no spaces. A field with a problem shows its message (Appendix A) under the field, and the order is not placed until every field is valid. These checks run in the browser, because the details never reach the server. |
+
 ---
 
 ## 7. Constraints (CON)
 
 | ID | Constraint |
 |---|---|
-| CON-01 | The current scope ends at adding to and reviewing items in the Cart. |
-| CON-02 | Checkout, payment, order placement/confirmation, and delivery are excluded. |
+| CON-01 | The current scope ends at adding to and reviewing items in the Cart, followed only by the demo Checkout (6.9). |
+| CON-02 | Real checkout, payment, order placement/confirmation, and delivery are excluded. The demo Checkout (6.9) takes no payment and sends or saves no order. |
 | CON-03 | Customer accounts, login, order tracking, and delivery management are excluded. |
 | CON-04 | Inventory-management software, stock counts, and external inventory integration are excluded. Availability is a status stored in the catalogue. |
 | CON-05 | No administrative panel is built. The maintainer changes catalogue data outside the application. |
 | CON-06 | Technology, frameworks, hosting and integrations are not set by this PRD. They are set by the architecture decisions (ADR-002 and later). The application runs locally for the demo; no cloud hosting is required. |
-| CON-07 | The availability recheck (FR-10) defines required behaviour at the Cart only. It shows readiness for a future order-confirmation stage and does not build checkout, payment, or order placement. |
+| CON-07 | The availability recheck (FR-10) defines required behaviour at the Cart only. It shows readiness for confirmation; the demo Checkout (6.9) uses that status but does not build real checkout, payment, or order placement. |
 | CON-08 | **Schedule and resources:** a team of three students; the final AI-assisted build is due 27 November 2026; no budget; Git is mandatory for all three members. |
 | CON-09 | The application language is English; currency is Pakistani rupees (Rs.); weights are in grams and kilograms. |
 
@@ -332,6 +342,10 @@ All edge cases are decided.
 | EC-22 | Cart is empty | Show "Your Cart is empty." with a link to Home; do not call the server; show no readiness status. | Decided |
 | EC-23 | Accessories fail to load | Show "Accessories could not be loaded." with Retry; show no accessories; no false success. | Decided |
 | EC-24 | Adding an accessory fails (Cart Quantity 10 reached, 20 lines, or the Cart cannot be saved) | Show the limit message (Appendix A) or "Your Cart could not be saved. Please try again."; the Cart is unchanged. | Decided |
+| EC-25 | The Checkout page is opened with an empty Cart, or reloaded after the demo order was placed | Show "Your Cart is empty." with a link to Home; no form. | Decided |
+| EC-26 | The Checkout check finds a line that is not ok, or cannot be completed | Not ok: show "Needs attention" and "Your Cart needs attention. Please review it in the Cart before placing the order." with a "Back to Cart" link; no form. Cannot be completed: "Availability could not be checked." with Retry; no form (EC-21). A changed price shows "Price updated from Rs. X to Rs. Y" (BR-17). | Decided |
+| EC-27 | A contact detail is missing or invalid | Show the field's message (Appendix A) under it, move focus to the first field with a problem, keep what the user typed, and do not place the order. | Decided |
+| EC-28 | The emptied Cart cannot be saved when placing the demo order | Show "Your demo order could not be placed. Please try again."; the Cart and the form stay; no confirmation (no false success). | Decided |
 
 ---
 
@@ -415,6 +429,15 @@ The maintainer changes the Classic Blend base price from Rs. 1,200 to Rs. 1,300.
 | AC-AC-03 | BR-25 | Cart: Example 1 (Classic Blend, Rs. 1,200) and Premium Ceramic Mug × 2. | Mug line total Rs. 2,100; only the coffee line is checked; subtotal Rs. 3,300. |
 | AC-AC-04 | EC-23 | The accessories cannot be loaded. | "Accessories could not be loaded." with Retry. |
 
+### 9.7 Demo Checkout Checks (Version 1.4)
+| ID | Rule | Check | Expected |
+|---|---|---|---|
+| AC-CO-01 | FR-14, BR-26 | Cart: Example 1 (Classic Blend, Rs. 1,200) and Premium Ceramic Mug × 2; the Cart is "Ready for confirmation"; press "Proceed to Checkout". | Checkout lists both lines; total Rs. 3,300; the form asks for full name, phone number, email address and delivery address; no card field. |
+| AC-CO-02 | BR-26 | Continue AC-CO-01 with valid details; press "Place demo order". | "Thank you, {name}!", "Your demo order has been placed.", order total Rs. 3,300 and the demo note; the Cart is empty; the navigation bar count is gone; Local Storage holds no contact detail. |
+| AC-CO-03 | BR-27, EC-27 | Press "Place demo order" with every field empty. | The four "Please enter …" messages; not placed. |
+| AC-CO-04 | BR-27, EC-27 | Phone "12345" or email "ayesha@example". | "Please enter a valid phone number (10 to 15 digits)." / "Please enter a valid email address."; not placed. |
+| AC-CO-05 | BR-26, EC-26 | Example 7 (Arabica–Robusta unavailable for Classic Blend). | The Cart shows "Needs attention" and no "Proceed to Checkout"; `/checkout` shows "Needs attention" and no form. |
+
 ---
 
 ## 10. Decision Register — Former Open Questions, All Closed
@@ -494,6 +517,17 @@ Decided by the project team on 21 November 2026, after the instructor asked for 
 | D4-AC-3 | Are accessory lines checked by the server? | No: they are not sent to the Cart check and have no readiness status. | BR-24 |
 | D4-AC-4 | How are accessory totals calculated? | Price × Cart Quantity in the browser, added to the server's coffee subtotal. | BR-25 |
 
+### 10.5 Demo Checkout (Version 1.4), prefixed D5-CO
+
+Decided by Rabbia Akhtar on 27 November 2026, after the instructor asked for a payment page that takes the user's details. Confirmation by Bismah Chaudhry and Hafza Naz is still needed (Section 15, change control).
+
+| ID | Question | Decision | Where |
+|---|---|---|---|
+| D5-CO-1 | Real payment or demo? | Demo only: no payment gateway, no card details, no real order. | 6.9, NG-01, NG-02 |
+| D5-CO-2 | Which user details? | Full name, phone number, email address, delivery address. No card. | BR-27 |
+| D5-CO-3 | Where are the details kept? | Nowhere: only in the page's memory; not sent to the server, not saved. Placing the demo order empties the Cart. | BR-20, BR-26 |
+| D5-CO-4 | Which total? | The Cart subtotal (coffee lines from the Cart check plus accessory lines). | BR-26 |
+
 ---
 
 ## 11. Non-Functional Requirements (final)
@@ -506,7 +540,7 @@ Decided by the project team on 21 November 2026, after the instructor asked for 
 | NFR-04 | Compatibility (layout) | The main flow is readable and usable without horizontal scrolling at 360px and 1280px widths. | Test at both widths. |
 | NFR-05 | Compatibility (browsers) | The main flow works in the latest versions of Chrome, Edge, and Firefox on desktop. | Run the main flow in each. |
 | NFR-06 | Accessibility | Every control can be used with the keyboard, has a visible focus, and has a text label; information is never shown by colour alone; images have alternative text. | Manual checklist on the main flow. |
-| NFR-07 | Privacy and security | No personal data is collected; Local Storage holds only the Cart; no secrets are stored in the code repository; incoming data is validated on the server. | Inspection of storage and repository; invalid-input tests. |
+| NFR-07 | Privacy and security | No personal data is stored or sent (the demo Checkout details stay in page memory, BR-20); Local Storage holds only the Cart; no secrets are stored in the code repository; incoming data is validated on the server. | Inspection of storage and repository; invalid-input tests. |
 
 ---
 
@@ -536,6 +570,8 @@ Decided by the project team on 21 November 2026, after the instructor asked for 
 | Accessory | A cup, mug, brewing tool or gift set sold as it is, without customization (6.8). Not a Product. |
 | Accessory line | A Cart line for one accessory, with its price and Cart Quantity (BR-24). |
 | Ready for confirmation / Needs attention | The Cart readiness status shown after an availability recheck. |
+| Demo Checkout | The page where the user enters contact details and places a demo order; no payment, nothing sent or saved (6.9). |
+| Demo order | What "Place demo order" produces: a confirmation on the screen only. Not a real order. |
 
 ---
 
@@ -638,6 +674,18 @@ Accessory identifier (`accessoryId`: A1 to A12); name; description; price in who
 | Scope | Coffee and accessories | About Us page added (3.1) |
 | Requirements | FR-01 to FR-12 | FR-13 (About Us page) |
 
+### 16.6 Changes from Version 1.3 to Version 1.4
+| Area | Version 1.3 | Version 1.4 |
+|---|---|---|
+| Scope | Ends at the Cart | Demo Checkout page added (3.1, 6.9; instructor-directed) |
+| Non-goals and constraints | Checkout, payment and orders excluded | Real checkout, payment and orders still excluded; demo only (NG-01, NG-02, NG-04, CON-01, CON-02, CON-07) |
+| Requirements | FR-01 to FR-13 | FR-14 (demo Checkout) |
+| Business rules | BR-01 to BR-25 | BR-26, BR-27; BR-07 and BR-20 clarified |
+| Edge cases | EC-01 to EC-24 | EC-25 to EC-28 |
+| Acceptance checks | 9.1 to 9.6 | 9.7 (AC-CO-01 to AC-CO-05) |
+| Messages | Appendix A | Checkout texts added |
+| NFR-07 | No personal data collected | No personal data stored or sent |
+
 Versions 1.2 and 1.3 were confirmed by all three members (Rabbia Akhtar, Bismah Chaudhry, Hafza Naz) on 21 November 2026 (Section 15, change control).
 
 ---
@@ -682,3 +730,12 @@ The application shows these texts exactly. `{Option}`, `{Product}`, `{field}`, `
 | Accessories cannot be loaded (EC-23) | "Accessories could not be loaded." with a "Retry" button |
 | No accessories in the chosen category | "No accessories found" |
 | An accessory was added (FR-12) | "Added to your Cart." |
+| Cart link to the Checkout (BR-26) | "Proceed to Checkout" |
+| Checkout: Cart not ready (EC-26) | "Your Cart needs attention. Please review it in the Cart before placing the order." with a "Back to Cart" link |
+| Checkout: full name missing (BR-27) | "Please enter your full name." |
+| Checkout: phone missing / invalid (BR-27) | "Please enter your phone number." / "Please enter a valid phone number (10 to 15 digits)." |
+| Checkout: email missing / invalid (BR-27) | "Please enter your email address." / "Please enter a valid email address." |
+| Checkout: address missing (BR-27) | "Please enter your delivery address." |
+| Checkout button (BR-26) | "Place demo order" |
+| Demo order placed (BR-26) | "Thank you, {name}!", "Your demo order has been placed.", "Order total Rs. X", "This is a demo: no payment was taken, and your details were not sent or saved." |
+| Demo order cannot be placed (EC-28) | "Your demo order could not be placed. Please try again." |

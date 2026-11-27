@@ -17,6 +17,7 @@ import HomePage from './pages/HomePage.jsx';
 import CustomizationPage from './pages/CustomizationPage.jsx';
 import AccessoriesPage from './pages/AccessoriesPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
+import CheckoutPage from './pages/CheckoutPage.jsx';
 
 export default function App() {
   return (
@@ -87,6 +88,8 @@ export default function App() {
             <Route path="/accessories" element={<AccessoriesPage />} />
             {/* S-13: About Us (static page). */}
             <Route path="/about" element={<AboutPage />} />
+            {/* S-14: demo Checkout (PRD v1.4 FR-14): contact details, no payment, nothing saved. */}
+            <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>

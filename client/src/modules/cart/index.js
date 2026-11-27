@@ -8,4 +8,12 @@ export { useEditCartLine } from './useEditCartLine.js';
 export { default as CartScreen } from './CartScreen.jsx';
 export { default as CartCount } from './CartCount.jsx';
 export { default as CartQuantityStepper } from './CartQuantityStepper.jsx';
-export { CartLimitError, SAVE_FAILED_MESSAGE } from './cartLines.js';
+export {
+  CartLimitError,
+  SAVE_FAILED_MESSAGE,
+  accessoriesSubtotal,
+  accessoryLineTotal,
+  findPriceChanges,
+} from './cartLines.js';
+// S-14: the demo Checkout page (app/pages/) shows the same lines and totals as the Cart.
+export { isAccessoryLine } from './cartStorage.js';

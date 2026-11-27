@@ -257,3 +257,20 @@ Closes the last minor questions from the third validation round.
 **Decision:** two files are added in `client/src/app/pages/`: `AboutPage.jsx` and `AboutPage.css`, with the route `/about` and an "About" link in the navigation bar. The page is static: no API call, no new module, no new dependency. It reuses the bundled Home hero image (Amendment 6) and the Lucide icons (Amendment 5).
 
 **Consequences:** none for the server, the modules, the API or the data.
+
+
+---
+
+## Amendment 9 — Demo Checkout Page Files (S-14)
+
+**Status:** Accepted; decided by Rabbia Akhtar on 27 November 2026 after the instructor asked for a payment page that takes the user's details (PRD v1.4, Section 10.5). Confirmation by Bismah Chaudhry and Hafza Naz is still needed (AGENTS.md section 16).
+
+**Decision:** these files are added. No new dependency, tool or framework.
+
+| Where | Files |
+|---|---|
+| `client/src/app/pages/` | `CheckoutPage.jsx`, `CheckoutPage.css`, `checkoutForm.js` (the contact-details checks, BR-27) and `checkoutForm.test.js` |
+
+The route `/checkout` is added in `App.jsx`. The Cart screen gets a "Proceed to Checkout" link and the Cart context a `clearCart` action (both in the `cart` module).
+
+**Consequences:** none for the server, the API or MongoDB.

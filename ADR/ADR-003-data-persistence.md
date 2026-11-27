@@ -144,3 +144,17 @@ The decision also respects the project boundary:
 4. **Price snapshot:** an accessory line keeps the price shown when it was added; it is not rechecked (PRD BR-25).
 
 **Consequences:** the Cart limits (Cart Quantity 1 to 10, at most 20 lines) count coffee and accessory lines together.
+
+
+---
+
+## Amendment 3 — Demo Checkout Contact Details (S-14)
+
+**Status:** Accepted; decided by Rabbia Akhtar on 27 November 2026 after the instructor asked for a payment page that takes the user's details (PRD v1.4, Section 10.5). Confirmation by Bismah Chaudhry and Hafza Naz is still needed (AGENTS.md section 16).
+
+**Decision:**
+1. **Contact details are not persisted.** The full name, phone number, email address and delivery address typed on the demo Checkout (PRD BR-27) live only in React state on that page. They are not saved in Local Storage, not sent to the server, and not stored in MongoDB. They are gone when the demo order is placed, the page is left or the page is reloaded.
+2. **Placing the demo order empties the Cart:** the empty Cart is saved under `coffeeCraftCart` like any other Cart change. If saving fails, the demo order is not placed (PRD EC-28).
+3. **No order data:** no order, payment or customer record is created anywhere. No new collection and no new Local Storage key.
+
+**Consequences:** ADR-003's split is unchanged: MongoDB holds the catalogue and accessories, Local Storage holds only the Cart (PRD BR-19, BR-20).
