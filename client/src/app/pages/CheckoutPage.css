@@ -9,6 +9,12 @@
   gap: var(--space-2);
 }
 
+/* The title keeps its own width; stretched by the grid, its flourish would make the page scroll
+   sideways (NFR-04). */
+.checkout-page .page-title {
+  justify-self: start;
+}
+
 .checkout-page__subtitle {
   margin: 0;
   color: var(--cream-muted);
@@ -129,6 +135,11 @@ textarea.checkout-field__input {
 
 .checkout-summary__line p {
   margin: 0;
+}
+
+/* A line total never breaks between "Rs." and the number. */
+.checkout-summary__line .price {
+  white-space: nowrap;
 }
 
 .checkout-summary__name {

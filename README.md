@@ -5,7 +5,9 @@ Coffee Craft is an online coffee store. It helps coffee drinkers understand coff
 - browse the coffee Products and filter them by Bean Type, Roast Level, Strength, or available only;
 - read a Product's Taste Information and Product Details;
 - configure Bean Type, Roast Level, grind and Amount, and see the configured price;
-- add a valid, available configuration to the Cart, then change, edit, remove and recheck the items.
+- add a valid, available configuration to the Cart, then change, edit, remove and recheck the items;
+- browse accessories (cups, brewing tools, grinders, kettles, scales, gift sets) and add them to the same Cart;
+- read the About Us page.
 
 The Cart is kept in the browser's Local Storage. The flow ends at the Cart, followed only by a demo Checkout (PRD v1.4, section 6.9): the user enters name, phone, email and address and places a demo order. There is no real payment or order placement, and the details are not sent or saved.
 

@@ -3,7 +3,7 @@
 **Project:** Coffee Craft  
 **Course:** SE-3C, FAST-NUCES  
 **Team:** Bismah Chaudhry (25i-2079), Hafza Naz (25i-2086), Rabbia Akhtar (25i-2523)  
-**Last updated:** 21 November 2026
+**Last updated:** 27 November 2026
 
 > Slice leads, commits and PRs come from the Git history of `main` (commit authors and merge commits). The work, decisions and AI sessions were written by the members on 21 Nov 2026. A decision that changes a PRD rule or the architecture is recorded in the PRD or an ADR, not here (ADR-002 Amendment 4). Details per slice are in `docs/workflow-evidence.md`.
 
@@ -12,10 +12,10 @@
 | Member | Slices led | PRs merged | Other contributions |
 |---|---|---|---|
 | Bismah Chaudhry | S-01, S-02, S-08 | #1, #3, #9 | ADR-002 Amendment 4 (`d20aa93`); D4 completeness check, `plan.md` v1.2, v1.3 and v1.9, removal of `refrence image/`; owner of the GitHub repository |
-| Hafza Naz | S-05, S-06, S-07 | #4, #6, #7, #8 | Project documents `AGENTS.md`, `PRD.md`, ADRs (PR #4, `f6b7276`); verified the seed fields in S-01 |
-| Rabbia Akhtar | S-03, S-04, S-09, S-10 | #2, #5, #10 | S-02/S-03 merge fix (`65cb696`); `plan.md` v1.0 and later versions; README; PRD v1.1 decisions; manual check results |
+| Hafza Naz | S-05, S-06, S-07, S-12 | #4, #6, #7, #8 | Project documents `AGENTS.md`, `PRD.md`, ADRs (PR #4, `f6b7276`); verified the seed fields in S-01 |
+| Rabbia Akhtar | S-03, S-04, S-09, S-10, S-13, S-14 | #2, #5, #10, #11, #12 | S-02/S-03 merge fix (`65cb696`); `plan.md` v1.0 and later versions; README; PRD v1.1 decisions; manual check results |
 
-Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `main` (no PR).
+Each slice PR was merged by its lead, except #11 (S-12, led by Hafza, merged by Rabbia). S-01, S-10 and S-14 were committed directly to `main` (no PR).
 
 ---
 
@@ -143,7 +143,7 @@ Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `
 - **Decisions made:** only facts from the PRD (1.1 to 1.3, BR-12, BR-17, BR-19, BR-20) and the team list; no invented history or claims; recorded in PRD v1.3 (FR-13) and ADR-002 Amendment 8
 - **AI sessions:** Claude Code (Claude Opus 5.5), 21 Nov 2026
 
-### S-14 — Demo Checkout (lead)
+### S-14 — Demo Checkout (lead) — `482d157`
 - "Proceed to Checkout" in the Cart; `/checkout` with the Cart check, order summary and the contact form (name, phone, email, address); demo confirmation; Cart emptied
 - **Decisions made (27 Nov 2026):** demo only, no card and no payment; the four details; nothing sent or saved; total = Cart subtotal; recorded in PRD v1.4 (10.5) and the S-14 ADR amendments
 - **AI sessions:** Claude Code (Claude Opus 5.5), 27 Nov 2026
@@ -151,6 +151,14 @@ Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `
 ### Documents (21 Nov 2026)
 - PRD v1.1 and `plan.md` v1.1, v1.5 to v1.7; manual check results in `MANUAL_TESTS.md`; Unsplash photo pages; `architecture.md` and `AGENTS.md` alignment
 - **AI sessions:** Claude Code (Claude Opus 5.5)
+
+---
+
+## Final check and fixes (27 November 2026)
+- Checked the project against the three D4 course PDFs, then fixed the findings: the sideways scrolling on `/checkout` and in narrow desktop windows (NFR-04), line totals breaking on `/checkout`, `loading="lazy"` on two photos (ADR-005 Amendment 3), the root reference image removed from Git, and out-of-date documents
+- Ran CO-1 to CO-9 and the layout check in headless Chrome and recorded them in `MANUAL_TESTS.md`
+- **Member who ran the session:** to be filled in
+- **AI sessions:** Claude Code, 27 Nov 2026, on the team laptop
 
 ---
 
@@ -162,7 +170,7 @@ Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `
 | MERN stack (ADR-002) | Nov 2026 | All three |
 | Local Storage for the Cart, MongoDB for the catalogue (ADR-003) | Nov 2026 | All three |
 | Five modules: Product Catalog, Filtering, Customization, Pricing, Cart (ADR-004) | Nov 2026 | All three |
-| REST/JSON communication, only the 4 API operations (ADR-005) | Nov 2026 | All three |
+| REST/JSON communication, only the 4 API operations (ADR-005; Amendment 4 later added a fifth, `GET /api/accessories`) | Nov 2026 | All three |
 | Server-only rules: validation, pricing, availability (ADR-006) | Nov 2026 | All three |
 | D3-OI-1: "Your Cart could not be saved. Please try again." | 21 Nov 2026 | All three |
 | D3-OI-2: unknown `lineId` → "Page not found", no code change | 21 Nov 2026 | All three |
@@ -177,4 +185,4 @@ Each slice PR was merged by its lead. S-01 and S-10 were committed directly to `
 
 ---
 
-*Log prepared: 21 November 2026*
+*Log prepared: 21 November 2026; updated 27 November 2026*

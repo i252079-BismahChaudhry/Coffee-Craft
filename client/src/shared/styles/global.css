@@ -265,6 +265,13 @@
     gap: var(--space-4);
   }
 
+  /* Closer links on small phones, so the Cart badge stays on screen (NFR-04). */
+  @media (max-width: 400px) {
+    .site-header__nav {
+      gap: var(--space-3);
+    }
+  }
+
   /* Serif links with a gold underline under the active one. */
   .site-header__link {
     position: relative;

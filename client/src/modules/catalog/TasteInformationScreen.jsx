@@ -86,7 +86,7 @@ export default function TasteInformationScreen() {
         <article>
           {/* Hero: decorative photo (alt=""); the text carries the meaning. */}
           <header className="tasting__hero">
-            <img className="tasting__hero-image" src={cardImageFor(product.productId)} alt="" referrerPolicy="no-referrer" />
+            <img className="tasting__hero-image" src={cardImageFor(product.productId)} alt="" loading="lazy" referrerPolicy="no-referrer" />
             <div className="tasting__hero-content">
               <p className="eyebrow eyebrow--rule">Taste Information</p>
               <h1 className="tasting__title">{product.name}</h1>

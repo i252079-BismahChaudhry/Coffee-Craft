@@ -2,7 +2,7 @@
 
 **Team:** Rabbia Akhtar (25i-2523), Bismah Chaudhry (25i-2079), Hafza Naz (25i-2086), Section SE-3C
 **Course:** SE-1001 Introduction to Software Engineering
-**Status of this report:** Final (21 November 2026). The measured results are in `MANUAL_TESTS.md` ("Results"), and all three members confirmed Section 7.
+**Status of this report:** Final, updated 27 November 2026 (S-14 and the final check). The measured results are in `MANUAL_TESTS.md` ("Results"). All three members confirmed Section 7 on 21 November; the entries for S-12 to S-14 added since then are still to be confirmed.
 
 > This report records the product and the process (ADR-002 Amendment 4). `PRD.md`, `architecture.md` and the ADRs decide; if this report disagrees with them, they win.
 
@@ -23,9 +23,9 @@ Coffee Craft is an online coffee store that helps coffee drinkers understand cof
 | Recheck availability and prices; "Price updated from Rs. X to Rs. Y"; "Needs attention" / "Ready for confirmation" | FR-10, BR-11, BR-12, BR-17 | S-07 | Done |
 | Edit a Cart line (with the merge and the merge limit) | BR-13, BR-16, EC-14, AC-AV-05 | S-09 | Done |
 | Visual design improvement: theme, icons, fonts, decorative photos, Cart count | NFR-01, NFR-04, NFR-06 | S-10 | Done |
-| Accessories page (instructor addition after D4): twelve accessories by category, sort, add to the same Cart | FR-11, FR-12, BR-23 to BR-25 (PRD v1.2) | S-12 | Done; manual steps AC-1 to AC-6 to record |
-| About Us page: what Coffee Craft is, what users can do, its promises and the team | FR-13 (PRD v1.3) | S-13 | Done; manual steps AB-1 to AB-3 to record |
-| Demo Checkout (instructor addition): contact details, demo order, no payment, nothing saved | FR-14, BR-26, BR-27 (PRD v1.4) | S-14 | Built; manual steps CO-1 to CO-9 to record |
+| Accessories page (instructor addition after D4): twelve accessories by category, sort, add to the same Cart | FR-11, FR-12, BR-23 to BR-25 (PRD v1.2) | S-12 | Done |
+| About Us page: what Coffee Craft is, what users can do, its promises and the team | FR-13 (PRD v1.3) | S-13 | Done |
+| Demo Checkout (instructor addition): contact details, demo order, no payment, nothing saved | FR-14, BR-26, BR-27 (PRD v1.4) | S-14 | Built; CO-1 to CO-9 passed (27 Nov); team acceptance pending |
 
 **Out of scope, as the PRD says (CON-01 to CON-07):** real checkout, payment, orders, delivery, accounts and login, admin panel, inventory software, cross-device Cart. Adding an item to the Cart is not an order, and the demo Checkout (PRD v1.4) takes no payment and sends or saves nothing.
 
@@ -61,9 +61,9 @@ Coffee Craft is an online coffee store that helps coffee drinkers understand cof
 
 ## 3. Development Process (summary)
 
-- **Vertical slices:** the product was built as 9 feature slices plus one improvement slice (S-10). Each slice runs from the screen through the API to the module rules (`plan.md` section 3). Each feature slice was built on its own `slice/…` branch and merged through a pull request (PRs #1 to #10). The exceptions are S-01 and S-10, which went directly to `main` (`plan.md` A-5, OI-9).
-- **AI-native loop:** every slice prompt told the coding agent (Claude Code) to read `AGENTS.md` and `PRD.md` first. The agent implemented the slice and ran the tests. A team member then reviewed the result and decided Accept, Revise or Reject before merging. The details per slice are in `docs/workflow-evidence.md`.
-- **Plan history:** `plan.md` v1.0, v1.1 and v1.2 are in Git (ADR-002 Amendment 4). `plan.md` was written after the slices were built, so the earlier planning is reconstructed from the Git history and the PRs. This is stated openly in the plan.
+- **Vertical slices:** the product was built as 12 feature slices (S-01 to S-09 and S-12 to S-14), one improvement slice (S-10) and a final validation slice (S-11). Each feature slice delivers one user-visible capability through the parts of the system it needs (`plan.md` section 3). Slices were built on `slice/…` branches and merged through pull requests (PRs #1 to #12; #4 holds the project documents). The exceptions are S-01, S-10 and S-14, which went directly to `main` (`plan.md` A-5, OI-9; S-14 in `docs/workflow-evidence.md`).
+- **AI-native loop:** the slice prompts told the coding agent (Claude Code) to read the context files first. The agent implemented the slice and ran the tests. A team member then reviewed the result and decided Accept, Revise or Reject before merging. The details per slice are in `docs/workflow-evidence.md`.
+- **Plan history:** `plan.md` v1.0 to v3.0 are in the Git history (ADR-002 Amendment 4), except v2.0, v2.2 and v2.3, which were committed together with later versions (`plan.md` section 5). `plan.md` v1.0 was written after S-01 to S-09 were built, so the earlier planning is reconstructed from the Git history and the PRs. This is stated openly in the plan.
 - **AI output revised or rejected (examples for the demo):**
 
 | Case | What the AI or the prompt proposed | Human decision and reason |
@@ -72,6 +72,7 @@ Coffee Craft is an online coffee store that helps coffee drinkers understand cof
 | S-05 Cart line shape | `{ productId, name, grindType, bagSize, quantity, unitPrice, totalPrice }` (from the task prompt) | Rejected. The approved Local Storage format (ADR-002 Amendment 3, AGENTS.md 7.2) was kept, and the browser stores no line total, because the browser does no price arithmetic (ADR-006). |
 | S-06 "Clear entire Cart" | Requested in the slice prompt | Left out. It is not in PRD v1.0, and AGENTS.md section 14 says a feature that is not in the PRD needs a new PRD version first. |
 | S-02 after the S-03 merge | The merge brought in a second Product card in `HomePage` | Revised (`a0824ac`): the page uses S-02's `ProductCard`, so "Available" shows correctly, and the unused `ProductListScreen` was removed. |
+| S-14 Checkout layout | The generated page passed the automated tests but scrolled sideways at 360px and 1280px | Revised after the 27 Nov browser check failed CO-9 (NFR-04); fixed and retested. |
 | Deliverable documents | `plan.md` and `docs/` would break "no other root files or folders" | Context update: ADR-002 Amendment 4 and AGENTS.md section 3 were changed before the files were added. |
 
 ---
@@ -144,7 +145,8 @@ See section 2, "How the modules work together".
 | Metric | Result | Evidence |
 |---|---|---|
 | Correctness of the rules against the PRD worked examples | All 8 PRD 9.1 examples give the exact expected values (for example Example 2 = Rs. 2,600 / Rs. 5,200; Example 6 subtotal Rs. 12,800; Example 7 Rs. 7,600 "needs attention", then Rs. 12,400 "ready") | `server/tests/quote.api.test.js`, `server/tests/cart.api.test.js` |
-| Automated tests | 239 passing (server 118, client 121) on `00d2ba3`, after S-12 and S-13 (222 on `7ef0616`, after S-10) | `npx vitest run` in `server/` and `client/`; `docs/workflow-evidence.md` |
+| Automated tests | 246 passing (server 118, client 128) on 27 Nov 2026, after S-14 and the fixes (239 after S-13; 222 after S-10) | `npx vitest run` in `server/` and `client/`; `docs/workflow-evidence.md` |
+| Layout (NFR-04: 360px and 1280px, no horizontal scrolling) | First check on 27 Nov failed on `/checkout`; after the fix, no sideways scrolling on 10 routes at both widths | `MANUAL_TESTS.md` CO-9 and NFR-04 (Results) |
 | Boundary cases (BVA) | Cart Quantity 0/1/10/11, 20 versus 21 lines, merge 10 versus 11 all behave as the PRD says | `MANUAL_TESTS.md`, section "Equivalence partitions and boundary values" |
 | Exact message texts | Every PRD Appendix A text is used unchanged | Code search for each Appendix A text |
 | Response time (NFR-02: ≥ 95% of 20 actions within 2 s) | API part measured: 20 of 20 list and filter requests answered in 0.022 s or less (local server and MongoDB). In Chrome, including rendering: all 20 actions within 2 s (reported 21 Nov 2026; slowest time not recorded) | `MANUAL_TESTS.md` N-2 |
@@ -177,15 +179,16 @@ See section 2, "How the modules work together".
   - Images have suitable alt text.
   - Layouts work at 360 px (NFR-04).
 - **Security:** input is validated on the server, there are no secrets in the repository (`.env` is ignored), and error responses contain no internal details.
-- **Licensing:** the Unsplash photos are used under the Unsplash License. Their pages still have to be recorded (`plan.md` OI-8). The Home hero image was generated by the team with an AI image tool (ADR-002 Amendment 6).
+- **Licensing:** the Unsplash photos are used under the Unsplash License; the Product card photos are credited in `cardImages.js` (`plan.md` OI-8) and the Unsplash accessory photos in `server/seedAccessories.js`. The Home hero image was generated by the team with an AI image tool (ADR-002 Amendment 6).
 
 ---
 
 ## 6. Limitations and Known Issues
 
-- The four questions found during S-09 (save-failure text, unknown `lineId`, unknown saved option, Edit on a line no longer offered) were decided in PRD v1.1, Section 10.3 (D3-OI-1 to D3-OI-4). Confirmation by Bismah and Hafza is still pending (PRD 15 change control).
-- The manual checks, including the S-10 design checks U-1 to U-9, and the NFR-01, NFR-02 and NFR-05 measurements have not been run or recorded yet (OI-5, S-11).
-- The Unsplash photo pages are not recorded yet (OI-8). The `refrence image/` folder was removed from Git (OI-7, closed).
+- The demo Checkout is a screen only: no payment, no order record, and the details are not sent or saved. PRD v1.4 and its ADR amendments still need confirmation by Bismah and Hafza (PRD 15 change control).
+- Most manual checks of 21 November are recorded as reported, in one row without per-check details; N-1 times and the slowest N-2 time were not recorded.
+- The 27 November checks (CO-1 to CO-9, layout) were run by the AI agent in headless Chrome only.
+- The Home hero image is small (673 × 354) and can look soft on large screens (ADR-002 Amendment 6).
 - The photos and fonts need internet access. Without it the app still works, with fallback fonts and empty image areas (U-1).
 - The Cart is per browser and is lost if the browser's data is cleared (ADR-003).
 - `plan.md` was written after the slices were built, so its earlier history is reconstructed from Git.
@@ -199,10 +202,10 @@ Full details are in `docs/contribution-log.md`.
 | Member | Slices led | Other work |
 |---|---|---|
 | Bismah Chaudhry | S-01 Setup and seed, S-02 Browse and Product Details, S-08 Taste Information | ADR-002 Amendment 4; D4 completeness check and `plan.md` v1.2; repository owner |
-| Rabbia Akhtar | S-03 Filtering, S-04 Customization and quote, S-09 Edit Cart line, S-10 UI design | S-02/S-03 merge fix; `plan.md` v1.0; README; the evidence and contribution logs |
-| Hafza Naz | S-05 Add to Cart, S-06 Cart management, S-07 Cart recheck | Project documents PR #4 (`AGENTS.md`, `PRD.md`, ADRs) |
+| Rabbia Akhtar | S-03 Filtering, S-04 Customization and quote, S-09 Edit Cart line, S-10 UI design, S-13 About Us, S-14 demo Checkout | S-02/S-03 merge fix; `plan.md` v1.0; README; the evidence and contribution logs |
+| Hafza Naz | S-05 Add to Cart, S-06 Cart management, S-07 Cart recheck, S-12 Accessories | Project documents PR #4 (`AGENTS.md`, `PRD.md`, ADRs) |
 
-Every member must be able to explain the whole product, the architecture, the plan and the main decisions (D4, Group Work). All three members confirmed their rows on 21 November 2026.
+Every member must be able to explain the whole product, the architecture, the plan and the main decisions (D4, Group Work). All three members confirmed their rows on 21 November 2026; S-12 to S-14 were added afterwards and are still to be confirmed.
 
 ---
 
@@ -220,16 +223,16 @@ Where to find the evidence for each item in the D4 Final Demo list. Every answer
 |---|---|---|
 | "Show the working product and the main flow." | `npm run seed` and `npm run seed:accessories`, then `npm run dev` in `server/` and `client/`; Home → filter → Product → Customize → Add to Cart → Cart → Recheck → Edit | Everything is checked on the server; the browser only shows the answer (ADR-006) |
 | "Are the promised requirements met?" | PRD 9.5 cases: AC-AV-01, AC-AV-02 / Example 7 (Rs. 7,600 "Needs attention", then edit to Arabica → Rs. 12,400 "Ready for confirmation"), AC-CU-01 to AC-CU-03 (Rs. 1,200; Rs. 2,600 / Rs. 5,200; Espresso Blend + Light Roast invalid) | Automated tests use the same PRD numbers: `server/tests/quote.api.test.js`, `cart.api.test.js` |
-| "How did `plan.md` evolve?" | `git log --oneline -- plan.md`, then `git show <commit>:plan.md`; `plan.md` §5 | v1.0 → v2.6; v1.0 was written after S-01 to S-09, and §5 says so |
-| "Show the vertical slices." | `plan.md` §3.1: S-01 to S-13 with order, dependencies and status | Each slice goes from screen to API to module rule, and each was merged by a PR |
+| "How did `plan.md` evolve?" | `git log --oneline -- plan.md`, then `git show <commit>:plan.md`; `plan.md` §5 | v1.0 → v3.0; v1.0 was written after S-01 to S-09, and §5 says so |
+| "Show the vertical slices." | `plan.md` §3.1: S-01 to S-14 with order, dependencies and status | Slices follow user capabilities; most were merged by a PR (S-01, S-10 and S-14 went directly to `main`) |
 | "Show one complete implementation loop." | `docs/workflow-evidence.md`, S-05: prompt → agent asks about the Cart shape → team decision → tests (112 + 74) → Accept → PR #6 → v1.0 | The loop is select → context → criteria → mode → AI → tests → review → integrate → update plan |
 | "Show an AI output you revised or rejected." | Section 3 of this report; `docs/workflow-evidence.md` S-01, S-05, S-06 | S-05: the requested Cart shape stored a total in the browser, which breaks ADR-006, so it was rejected |
 | "How did you integrate the slices?" | PRs #1 to #12 (`git log --merges`); `docs/workflow-evidence.md` "Integration check on `main`" | All earlier tests ran again at each merge (Gate 4) |
-| "Show your testing." | `npx vitest run` in `server/` (118) and `client/` (121); `MANUAL_TESTS.md`: EP/BVA table and Results | BVA: Cart Quantity 0/1/10/11, 20 versus 21 lines, merge 10 versus 11 |
+| "Show your testing." | `npx vitest run` in `server/` (118) and `client/` (128); `MANUAL_TESTS.md`: EP/BVA table and Results | BVA: Cart Quantity 0/1/10/11, 20 versus 21 lines, merge 10 versus 11 |
 | "How did a slice pass its quality gates?" | The "Quality gates" row of that slice in `docs/workflow-evidence.md` | G1 criteria, G2 tests, G3 ADR check, G4 regression |
 | "Show one CCP trade-off." | Section 5.3 of this report; ADR-006 §6 | Server-only rules cost one request per change, but the price shown is always the price enforced |
 | "Who did what?" | `docs/contribution-log.md`; `git log --format="%h %an %s"` | Each member led their slices and merged their PRs |
-| "Which prompt and context did you give the agent?" | `docs/workflow-evidence.md`: the "Task prompt" and "Context provided" rows of that slice | Every slice prompt started with "Read AGENTS.md and PRD.md carefully before writing any code", plus only the PRD items, ADRs and earlier code that slice needed |
+| "Which prompt and context did you give the agent?" | `docs/workflow-evidence.md`: the "Task prompt" and "Context provided" rows of that slice | The recorded slice prompts start by telling the agent to read the context files; the "Context provided" row lists the PRD items, ADRs and earlier code for that slice |
 | "Did you review the context for gaps first?" | `plan.md` §2.3; `Architecture_Process_Evidence.md` | Three AI review rounds (33 → 20 → 12 items), all closed before S-01 |
 | "What if the server or the photos are down?" | Stop the server: "Products could not be loaded." / "Accessories could not be loaded." with Retry; block the image hosts (U-1) | Never a false success (NFR-03, EC-08, EC-23) |
 

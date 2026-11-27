@@ -3,7 +3,7 @@
 **Project:** Coffee Craft  
 **Course:** SE-3C, FAST-NUCES  
 **Team:** Bismah Chaudhry (25i-2079), Hafza Naz (25i-2086), Rabbia Akhtar (25i-2523)  
-**Last updated:** 21 November 2026
+**Last updated:** 27 November 2026
 
 > This log records how each slice was built (ADR-002 Amendment 4). It does not add or change requirements. `PRD.md`, `architecture.md` and the ADRs decide.
 >
@@ -34,7 +34,7 @@
 | **Major issue / change** | The task prompt (`index.js`) conflicted with AGENTS.md (`app.js`, `server.js`); AGENTS.md was followed (AGENTS.md §2.3) |
 | **Plan version** | Built before `plan.md` existed; recorded in v1.0 (reconstructed from the Git history) |
 | **Integration status** | Committed directly to `main` (`c986ec4`, 20 Nov 2026); no PR, because the branch workflow started with S-02 (`plan.md` A-5) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
+| **Quality gates** | G1 acceptance criteria from the PRD (`plan.md` §3.2 lists them; Git does not show the plan entry before the code) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
@@ -57,7 +57,7 @@
 | **Major issue / change** | The S-03 merge replaced the S-02 product card; fixed in `a0824ac` (PR #3) |
 | **Plan version** | Built before `plan.md` existed; recorded in v1.0 (reconstructed from the Git history) |
 | **Integration status** | Merged to `main` by PR #1 (`6d42c77`), and the fix by PR #3 (`4b4b6bd`), 20 Nov 2026 |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
+| **Quality gates** | G1 acceptance criteria from the PRD (`plan.md` §3.2 lists them; Git does not show the plan entry before the code) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
@@ -80,7 +80,7 @@
 | **Major issue / change** | AND between filter types and OR within a type corrected (BR-21); merge conflicts with S-02 (`65cb696`) |
 | **Plan version** | Built before `plan.md` existed; recorded in v1.0 (reconstructed from the Git history) |
 | **Integration status** | Merged to `main` by PR #2 (`c68fdb0`, 20 Nov 2026) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
+| **Quality gates** | G1 acceptance criteria from the PRD (`plan.md` §3.2 lists them; Git does not show the plan entry before the code) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
@@ -103,7 +103,7 @@
 | **Major issue / change** | The first draft priced in the browser; it was moved to the server (ADR-006) |
 | **Plan version** | Built before `plan.md` existed; recorded in v1.0 (reconstructed from the Git history) |
 | **Integration status** | Merged to `main` by PR #5 (`7f89445`, 20 Nov 2026) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
+| **Quality gates** | G1 acceptance criteria from the PRD (`plan.md` §3.2 lists them; Git does not show the plan entry before the code) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
@@ -126,7 +126,7 @@
 | **Major issue / change** | The requested Cart shape was rejected in favour of the approved format (the demo example of a rejected AI task output) |
 | **Plan version** | Built before `plan.md` existed; recorded in v1.0 (reconstructed from the Git history) |
 | **Integration status** | Merged to `main` by PR #6 (`3de2244`, 20 Nov 2026) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
+| **Quality gates** | G1 acceptance criteria from the PRD (`plan.md` §3.2 lists them; Git does not show the plan entry before the code) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
@@ -149,7 +149,7 @@
 | **Major issue / change** | "Clear entire Cart" rejected as outside the PRD |
 | **Plan version** | Built before `plan.md` existed; recorded in v1.0 (reconstructed from the Git history) |
 | **Integration status** | Merged to `main` by PR #7 (`35ab4e0`, 21 Nov 2026) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
+| **Quality gates** | G1 acceptance criteria from the PRD (`plan.md` §3.2 lists them; Git does not show the plan entry before the code) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
@@ -172,7 +172,7 @@
 | **Major issue / change** | The prompt shortened a PRD message; the exact PRD text was kept |
 | **Plan version** | Built before `plan.md` existed; recorded in v1.0 (reconstructed from the Git history) |
 | **Integration status** | Merged to `main` by PR #8 (`aa49bbf`, 21 Nov 2026) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
+| **Quality gates** | G1 acceptance criteria from the PRD (`plan.md` §3.2 lists them; Git does not show the plan entry before the code) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
@@ -195,7 +195,7 @@
 | **Major issue / change** | Back behaviour for a page opened directly (not in the PRD): it opens the Product page |
 | **Plan version** | Built before `plan.md` existed; recorded in v1.0 (reconstructed from the Git history) |
 | **Integration status** | Merged to `main` by PR #9 (`ba5b227`, 21 Nov 2026) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
+| **Quality gates** | G1 acceptance criteria from the PRD (`plan.md` §3.2 lists them; Git does not show the plan entry before the code) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
@@ -218,7 +218,7 @@
 | **Major issue / change** | Four questions the PRD did not answer (OI-1 to OI-4) → PRD v1.1 (D3-OI-1 to D3-OI-4) |
 | **Plan version** | Built before `plan.md` existed; recorded in v1.0 (reconstructed from the Git history); decisions in v1.1 |
 | **Integration status** | Merged to `main` by PR #10 (`9d9dd73`, 21 Nov 2026) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
+| **Quality gates** | G1 acceptance criteria from the PRD (`plan.md` §3.2 lists them; Git does not show the plan entry before the code) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
@@ -241,7 +241,7 @@
 | **Major issue / change** | No PR (OI-9); the `lucide-react` range fixed to an exact version (OI-10); the reference image removed from Git (OI-7) |
 | **Plan version** | Added in v1.2; Done in v1.7 |
 | **Integration status** | Committed directly to `main` (`0169511`, `82149c1`, `7ef0616`, 21 Nov 2026) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
+| **Quality gates** | G1 acceptance criteria from the PRD (`plan.md` §3.2 lists them; Git does not show the plan entry before the code) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
@@ -287,7 +287,7 @@
 | **Major issue / change** | Instructor-requested feature → PRD v1.2 and ADR-002 A7, ADR-003 A2, ADR-004 A2, ADR-005 A4, ADR-006 A1. The local `accessories` collection was empty until `npm run seed:accessories` was run |
 | **Plan version** | Added in v2.0; PRD and ADRs in v2.1; results in v2.5 |
 | **Integration status** | Merged to `main` by PR #11 (`c025744`, 21 Nov 2026) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
+| **Quality gates** | G1 acceptance criteria from the PRD (`plan.md` §3.2 lists them; Git does not show the plan entry before the code) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ---
 
@@ -310,7 +310,7 @@
 | **Major issue / change** | New page → PRD v1.3 (FR-13) and ADR-002 Amendment 8 |
 | **Plan version** | Added in v2.2; confirmed in v2.4 |
 | **Integration status** | Merged to `main` by PR #12 (`00d2ba3`, 21 Nov 2026) |
-| **Quality gates** | G1 criteria set before coding (`plan.md` §3.2) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
+| **Quality gates** | G1 acceptance criteria from the PRD (`plan.md` §3.2 lists them; Git does not show the plan entry before the code) · G2 tests above pass · G3 no ADR / AGENTS.md violation found in review · G4 all earlier tests still pass at the merge |
 
 ## S-14 — Demo Checkout (instructor addition)
 
@@ -319,19 +319,19 @@
 | **Lead member** | Rabbia Akhtar |
 | **PRD items** | FR-14, BR-26, BR-27, EC-25 to EC-28, AC-CO-01 to AC-CO-05 (PRD v1.4) |
 | **HITL/AFK** | HITL — reason: payment and checkout were out of scope, so the AI stopped and asked before building; Rabbia decided demo only, the four details, nothing saved, total = Cart subtotal |
-| **AI Chat ref** | Claude Code (Claude Opus 5.5), 27 Nov 2026 session |
-| **Task prompt** | "mam … keh ri thi ke payment page bhi bano or usme user ki info lelo" — then the answers: demo payment; name, phone, email, address; no card; option (a) nothing saved; total of the Cart; update all documents |
-| **Context provided** | `AGENTS.md`, `PRD.md` v1.3, `architecture.md`, ADR-002 to ADR-006 with amendments, `plan.md`, the Cart module code |
-| **Iterations** | 1 (one clarification round before coding) |
-| **Commits** | To be filled in by the lead |
-| **Test result** | Server 118/118, client 128/128 (new `checkoutForm.test.js`, 7 tests), build passes; CO-1 to CO-9 still to run |
-| **Accept/Revise** | To be filled in by the lead |
-| **PR** | To be filled in |
+| **AI Chat ref** | Claude Code (Claude Opus 5.5), 27 Nov 2026: the build session, and a later session on the team laptop that checked the project against the D4 course PDFs and fixed the findings |
+| **Task prompt** | "mam … keh ri thi ke payment page bhi bano or usme user ki info lelo" — then the answers: demo payment; name, phone, email, address; no card; option (a) nothing saved; total of the Cart; update all documents. Fix prompt, after the check report: "chalo ye sara fix kro seubmission ready krna h h" |
+| **Context provided** | `AGENTS.md`, `PRD.md` v1.3, `architecture.md`, ADR-002 to ADR-006 with amendments, `plan.md`, the Cart module code. For the check: the three D4 course PDFs, the repository and the running application |
+| **Iterations** | 2 — (1) one clarification round before coding, then the build. (2) The 27 Nov check **failed CO-9**: `/checkout` scrolled sideways (91px at 1280, 22 to 24px at 360) because the title's flourish was stretched by the grid; line totals broke over two lines at 360; in a 360px desktop window the Cart badge added 8px of sideways scrolling. Fixed in `CheckoutPage.css` and `global.css`, then retested |
+| **Commits** | `482d157` (committed from Rabbia Akhtar's Git account; its message says "S-13", but the work is S-14). The 27 Nov fixes are in the commit that adds this text |
+| **Test result** | Server 118/118, client 128/128 (including `checkoutForm.test.js`, 7 tests), build passes. CO-1 to CO-9 pass after the fix (32 of 32 headless Chrome checks, `MANUAL_TESTS.md` Results) |
+| **Accept/Revise** | **Revise** (27 Nov 2026): the team asked for the fix after the check reported the failures. Final Accept / Reject: to be filled in by the lead after the team's own review |
+| **PR** | None: committed directly to `main` |
 | **Acceptance criteria** | AC-CO-01 to AC-CO-05; CO-1 to CO-9 — `plan.md` §3.2 S-14 |
-| **Major issue / change** | Conflict found: PRD v1.3 excluded checkout and payment (NG-01, NG-02, CON-02) → PRD v1.4 and ADR-002 A9, ADR-003 A3, ADR-004 A3, ADR-005 A5, ADR-006 A2 before the code |
-| **Plan version** | Added in v2.9 |
-| **Integration status** | On branch, not merged yet |
-| **Quality gates** | G1 criteria set before coding (PRD 9.7) · G2 automated tests pass · G3 no server change, no new endpoint or dependency · G4 all earlier tests still pass |
+| **Major issue / change** | Conflict found: PRD v1.3 excluded checkout and payment (NG-01, NG-02, CON-02) → PRD v1.4 and ADR-002 A9, ADR-003 A3, ADR-004 A3, ADR-005 A5, ADR-006 A2. Later: the NFR-04 failure above |
+| **Plan version** | Added in v2.9; check results in v3.0 |
+| **Integration status** | On `main`, with no slice branch or PR. Team confirmation of PRD v1.4 by Bismah and Hafza: still needed |
+| **Quality gates** | G1 criteria in PRD 9.7 · G2 CO-1 to CO-9 and automated tests pass after the fix · G3 no server change, no new endpoint or dependency · G4 all earlier tests pass; no sideways scrolling on 10 routes at 360 and 1280px |
 
 ---
 
@@ -342,6 +342,8 @@
 | 21 Nov 2026 | `31b04d1` (after `plan.md` v1.0 and the README update) | 115/115 passed (5 files) | 107/107 passed (11 files) |
 | 21 Nov 2026 | `7ef0616` (after the S-10 UI redesign) | 115/115 passed (5 files) | 107/107 passed (11 files); `vite build` passes |
 | 21 Nov 2026 | `dff5560` (after S-12 and S-13) | 118/118 passed (6 files) | 121/121 passed (13 files); `vite build` passes |
+| 27 Nov 2026 | `482d157` (after S-14) | 118/118 passed (6 files) | 128/128 passed (14 files); `vite build` passes; CO-9 failed in the browser check |
+| 27 Nov 2026 | The fixes after the check (committed with this log) | 118/118 passed (6 files) | 128/128 passed (14 files); `vite build` passes; 32/32 browser checks |
 
 Manual and NFR checks are recorded in the "Results" table of `MANUAL_TESTS.md`.
 
@@ -359,4 +361,4 @@ Manual and NFR checks are recorded in the "Results" table of `MANUAL_TESTS.md`.
 
 ---
 
-*Log prepared: 21 November 2026*
+*Log prepared: 21 November 2026; updated 27 November 2026*

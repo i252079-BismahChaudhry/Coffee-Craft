@@ -63,6 +63,7 @@ export default function ProductDetailsScreen() {
                   srcSet={cardImageSrcSetFor(product.productId)}
                   sizes="(min-width: 900px) 560px, 100vw"
                   alt={CARD_IMAGE_ALT}
+                  loading="lazy"
                   referrerPolicy="no-referrer"
                   width="800"
                   height="560"
