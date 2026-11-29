@@ -238,3 +238,64 @@ Fill in one row per check when it is run (Testing guide: Actual result and Pass/
 | CO-8 | 27 Nov 2026 | Claude Code (headless Chrome via the DevTools Protocol) | Chrome (headless), 1280 px | Accessory line only: "Proceed to Checkout" with no readiness; form and Total Rs. 1,050; no `/api` request | Pass | — |
 | CO-9, retest | 27 Nov 2026 | Claude Code (headless Chrome via the DevTools Protocol) | Chrome (headless), 360 px and 1280 px, desktop and phone emulation | No sideways scrolling; stacked at 360, side by side at 1280; line totals on one line; Tab reached every field and "Place demo order" with a visible focus; an invalid field had a text message, a 2 px border and its label | Pass | After the fix |
 | NFR-04, all screens | 27 Nov 2026 | Claude Code (headless Chrome via the DevTools Protocol) | Chrome (headless), 360 px and 1280 px, desktop and phone emulation | No sideways scrolling on 10 routes (Home, Accessories, About, Checkout, Cart, Product, Customize, Taste, Details, Page not found) with items in the Cart | Pass | After the fix; the two photos made `loading="lazy"` still load |
+
+## Automated test evidence (expected, actual, pass/fail)
+
+The automated tests check the PRD worked examples (PRD 9.1) and the acceptance criteria with exact expected values. A Vitest test passes only when every actual value equals the expected value; when one differs, Vitest prints "expected … received …" and the test fails. So for a passing test the actual result is the expected result.
+
+**How to reproduce:** `npx vitest run --reporter=verbose` in `server/` and in `client/`. The output lists every test with ✓ (pass) or × (fail).
+
+### Test runs
+
+| Date | Commit | Server | Client | Who |
+|---|---|---|---|---|
+| 29 Nov 2026 | `e78722c` | 6 files, **118/118 passed**, 0 failed | 14 files, **128/128 passed**, 0 failed | Claude Code, run for the team (Node 26.13.1, Vitest 5) |
+
+Earlier runs are listed in `docs/workflow-evidence.md` (test run log).
+
+### Important tests
+
+All rows below: run 29 Nov 2026 at `e78722c`.
+
+| Req. | Test (file › name) | Expected | Actual | Pass / Fail |
+|---|---|---|---|---|
+| Example 1, AC-CU-01 | `server/tests/quote.api.test.js` › Example 1 / AC-CU-01 | Classic Blend defaults, 250g, Cart Quantity 1 → package Rs. 1,200, line total Rs. 1,200 | Rs. 1,200 / Rs. 1,200 | Pass |
+| Example 2, AC-CU-02 | `quote.api.test.js` › Example 2 / AC-CU-02 | Arabica–Robusta, Dark, Espresso, 500g, Cart Quantity 2 → Rs. 2,600 / Rs. 5,200 | Rs. 2,600 / Rs. 5,200 | Pass |
+| Example 3, AC-06 | `quote.api.test.js` › Example 3 / AC-06 | Espresso Blend + Light → invalid, "Light Roast is not offered for Espresso Blend.", no price; after Medium → Rs. 1,400 | Invalid, same text, no price; then Rs. 1,400 | Pass |
+| Example 4 | `quote.api.test.js` › Example 4 | Espresso Blend, Arabica, Dark, Espresso, 1kg → Rs. 6,400 | Rs. 6,400 | Pass |
+| Example 5 | `quote.api.test.js` › Example 5 | Highland Single Origin, Light, Filter, 500g, Cart Quantity 3 → Rs. 3,600 / Rs. 10,800 | Rs. 3,600 / Rs. 10,800 | Pass |
+| Example 6 | `server/tests/cart.api.test.js` › Example 6 | Examples 1, 2, 4 in the Cart → subtotal Rs. 12,800, "ready" | Rs. 12,800, ready | Pass |
+| Example 7, AC-AV-02 | `cart.api.test.js` › Example 7 / AC-AV-02 | Arabica–Robusta unavailable for Classic Blend → line unavailable, subtotal Rs. 7,600, needs attention | Unavailable, Rs. 7,600, needs attention | Pass |
+| Example 7, AC-AV-05 | `cart.api.test.js` › Example 7 continued / AC-AV-05 | Line edited to Arabica → Rs. 4,800, subtotal Rs. 12,400, ready | Rs. 4,800, Rs. 12,400, ready | Pass |
+| Example 8, AC-CA-06 | `cart.api.test.js` › Example 8; `client/src/modules/cart/cartLines.test.js` › findPriceChanges › Example 8 | Base price 1300 → Rs. 1,300; "Price updated from Rs. 1,200 to Rs. 1,300" for that line only | Rs. 1,300; change reported for that line only | Pass |
+| AC-CU-05, EC-16 | `quote.api.test.js` › AC-CU-05; Pricing module › multipliers 1, 2 and 4 | Base price and surcharge both × 1 / 2 / 4 for 250g / 500g / 1kg | × 1 / 2 / 4 | Pass |
+| AC-CU-03 | `quote.api.test.js` › AC-CU-03 | Espresso Blend + French Press → invalid, "French Press is not offered for Espresso Blend." | Invalid, same text | Pass |
+| AC-CU-08 | `quote.api.test.js` › AC-CU-08 | Highland Single Origin + 1kg → "1kg is not offered for Highland Single Origin." | Same text | Pass |
+| AC-AV-03 | `quote.api.test.js` › AC-AV-03; `cart.api.test.js` › AC-AV-03 | Decaf Smooth valid but unavailable; excluded from the subtotal | Unavailable; not in the subtotal | Pass |
+| AC-AV-04 | `quote.api.test.js` › AC-AV-04 | Highland + Dark → valid but unavailable, "Dark Roast is currently unavailable for Highland Single Origin.", price Rs. 1,800 | Unavailable, same text, Rs. 1,800 | Pass |
+| AC-CU-06, EC-15 | `quote.api.test.js` › missing selections (16 tests); `cart.api.test.js` › a missing selection is invalid | Absent / null / empty / blank selection → 200 with `MISSING_SELECTION`, field named; not 400 | 200, `MISSING_SELECTION`, field named | Pass |
+| AC-01 | `server/tests/filtering.test.js` › AC-01; `products.api.test.js` › AC-01 | No filter → 6 Products in catalogue order; Decaf Smooth unavailable | 6 Products, same order; Decaf Smooth unavailable | Pass |
+| AC-02 | `filtering.test.js` › AC-02 (4 tests) | Dark → 4 (Classic, Espresso, Midnight Dark, Highland); Dark + Strong → Espresso, Midnight Dark; Robusta → Midnight Dark; Available only → 5 (no Decaf Smooth) | Same Products | Pass |
+| EC-01 | `filtering.test.js` › EC-01 | Nothing matches → empty list | Empty list | Pass |
+| BR-21 | `filtering.test.js` › groups strength | Mild 1–2, Medium 3, Strong 4–5 | Same bands | Pass |
+| EC-03 | `products.api.test.js` › EC-03; `client/src/shared/format/displayText.test.js` › orNotAvailable | Empty optional field → `null` from the API, "Not available" on screen, never an invented value | `null`; "Not available" | Pass |
+| AC-05 | `seedProducts.test.js` › AC-05; `client/src/modules/customization/selectionState.test.js` › defaultSelections | Classic Blend defaults Arabica, Medium, Whole Bean, 250g; no invented default | Same defaults; empty field left empty | Pass |
+| PRD 6.5 | `seedProducts.test.js` (7 tests) | Six Products P1–P6 with the PRD names, prices, surcharges, strengths; only Decaf Smooth and Highland Dark unavailable | Same data | Pass |
+| AC-CA-01 | `cartLines.test.js` › AC-CA-01 | Example 1 added twice → one line, Cart Quantity 2 | One line, Cart Quantity 2 | Pass |
+| AC-CA-02 | `cartLines.test.js` › AC-CA-02 | Different Roast Level → a new line | New line | Pass |
+| AC-CA-03, EC-20 | `cartLines.test.js` › AC-CA-03 and changeCartQuantity (BVA 0, 1, 10, 11, 2.5, "3", null); `cart.api.test.js` › cartQuantity 0 / 11 / not whole | 1 and 10 accepted; others blocked with "Cart Quantity must be between 1 and 10." (client) and 400 (server) | Same | Pass |
+| BR-16 (20 lines) | `cart.api.test.js` › 21 lines / exactly 20 lines; `cartLines.test.js` › 21st line | 20 accepted; 21 → 400 and "Your Cart can hold at most 20 different items." | Same | Pass |
+| BR-16 (merge) | `cartLines.test.js` › editLine (10 tests) | Identical lines merge; merge to 10 allowed; above 10 blocked with the exact message, Cart unchanged | Same | Pass |
+| AC-CA-04 | `cartStorage.test.js` › a valid saved Cart is restored | Saved Cart restored as it was | Restored unchanged | Pass |
+| AC-CA-05, EC-18 | `cartStorage.test.js` › parseSavedCart (11 tests) and damaged accessory line | Not JSON, not a list, missing field, wrong type, empty / duplicate `lineId`, Cart Quantity 0 / 11 / 2.5, > 20 lines → whole Cart unreadable, no false restore | Unreadable in every case | Pass |
+| EC-10 | `selectionState.test.js` › areUsableSelections, selectionsReducer (9 tests) | Kept selections accepted; damaged ones detected; an edit kept apart from a new configuration | Same | Pass |
+| EC-08, EC-09, EC-11, EC-21 (server) | `products.api.test.js` › 500; `cart.api.test.js` › 500 SERVER_ERROR; `accessories.api.test.js` › 500 | Failure → 500 with `{ error: { code, message } }`, no internal details | Same | Pass |
+| EC-08, EC-09, EC-11 (client) | `client/src/services/api/*.test.js` | A failed or 400/500 answer throws; no success value returned | Throws | Pass |
+| Malformed input | `quote.api.test.js` (11 tests), `cart.api.test.js` (10 tests), `filtering.test.js` (7 tests) | Wrong types, missing `productId`, bad filter values → 400 `BAD_REQUEST` | 400 `BAD_REQUEST` | Pass |
+| FR-11, FR-12 | `accessories.api.test.js`; `cartLines.test.js` › S-12; `accessorySort.test.js` | 12 accessories A1–A12; line total = price × Cart Quantity; subtotal adds accessory lines | Same | Pass |
+| BR-27, AC-CO-03, AC-CO-04 | `client/src/app/pages/checkoutForm.test.js` (7 tests) | Every missing field named; phone 10 and 15 digits accepted, 9 and 16 rejected; invalid email rejected | Same | Pass |
+
+### Gaps in the evidence
+
+- The manual checks M-01 to U-9 are recorded only as one summary row in Results ("Per-check details not recorded"). For full evidence, each check needs its own row with the actual result.
+- The screenshots named in Results are not in the repository.
